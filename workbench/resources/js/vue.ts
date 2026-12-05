@@ -1,5 +1,5 @@
 import { createApp } from "vue";
 import "../css/demo.css";
-import Demo from "./Demo.vue";
+import App from "./vue/App.vue";
 
-createApp(Demo).mount("#app");
+createApp(App).mount("#app");

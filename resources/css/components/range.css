@@ -67,9 +67,29 @@
         }
     }
 
+    /*
+     * A rail as wide as the track. Being a size container, it lets the tooltip
+     * measure the track (100cqw) against its own width (100%) to stay inside it.
+     */
     .el-range-tooltip-container {
-        @apply absolute bottom-full pb-2.5 -translate-x-1/2 left-0 min-w-3;
-        will-change: left;
+        @apply absolute inset-x-0 bottom-full flex pb-2.5 pointer-events-none;
+        container-type: inline-size;
+        /* Must match the thumb size: the thumb center travels from size/2 to 100% - size/2. */
+        --el-range-thumb-size: --spacing(5);
+    }
+
+    /*
+     * Centered on the thumb, then clamped so it never leaves the track:
+     * near either end it stops at the edge while the thumb keeps sliding under it.
+     */
+    .el-range-tooltip-position {
+        @apply min-w-3 pointer-events-auto;
+        --el-range-thumb-center: calc(
+            var(--el-range-thumb-size) / 2 + var(--el-range-progress, 0) *
+                (100cqw - var(--el-range-thumb-size))
+        );
+        translate: clamp(0px, calc(var(--el-range-thumb-center) - 50%), calc(100cqw - 100%)) 0;
+        will-change: translate;
     }
 
     .el-range-tooltip {

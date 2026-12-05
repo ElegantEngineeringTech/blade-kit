@@ -1,0 +1,282 @@
+<x-demo.layout>
+
+    <header class="flex items-center justify-between gap-3 border-b border-gray-200 px-4 py-3">
+        <div class="flex items-baseline gap-2">
+            <h1 class="font-bold">Blade Kit</h1>
+            <span class="text-sm text-gray-500">{{ count($demoComponents) }} components</span>
+        </div>
+
+        <div class="flex rounded-lg bg-gray-200/70 p-1 text-sm *:rounded-md">
+            <x-kit::button tag="a" href="/" size="sm" color="white" class="shadow-sm">Blade</x-kit::button>
+            <x-kit::button tag="a" href="/vue" size="sm" color="transparent" class="text-gray-600 hover:text-gray-900">Vue</x-kit::button>
+        </div>
+    </header>
+
+    <div class="overflow-hidden">
+        <div class="-mr-px grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+
+            <x-demo.cell title="Button" :href="route('blade.show', 'button')">
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                    <x-kit::button color="black" class="rounded-md ring-1 ring-inset">
+                        <x-slot:icon>
+                            <iconify-icon icon="heroicons:plus"></iconify-icon>
+                        </x-slot:icon>
+                        New project
+                    </x-kit::button>
+
+                    <x-kit::button color="white" class="rounded-md ring-1 ring-inset">
+                        Cancel
+                    </x-kit::button>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                    <x-kit::button color="rose-light" size="sm" class="rounded-md ring-1 ring-inset">
+                        <x-slot:icon>
+                            <iconify-icon icon="heroicons:trash"></iconify-icon>
+                        </x-slot:icon>
+                        Delete
+                    </x-kit::button>
+
+                    <x-kit::button color="white" size="sm" class="rounded-md ring-1 ring-inset" data-loading>
+                        Saving
+                    </x-kit::button>
+
+                    <x-kit::button color="white" size="sm" class="rounded-full ring-1 ring-inset" tooltip="Settings"
+                        aria-label="Settings">
+                        <x-slot:icon>
+                            <iconify-icon icon="heroicons:cog-6-tooth"></iconify-icon>
+                        </x-slot:icon>
+                    </x-kit::button>
+                </div>
+            </x-demo.cell>
+
+            <x-demo.cell title="Popover" :href="route('blade.show', 'popover')">
+                <x-kit::popover>
+                    <x-kit::button color="white" class="rounded-md ring-1 ring-inset" x-ref="trigger"
+                        x-on:click="toggle" x-bind:aria-expanded="open">
+                        Options
+                        <x-slot:icon-right>
+                            <iconify-icon icon="heroicons:chevron-down"></iconify-icon>
+                        </x-slot:icon-right>
+                    </x-kit::button>
+
+                    <x-kit::popover.backdrop />
+
+                    <x-kit::popover.content placement="bottom-start" class="w-48">
+                        <div class="flex flex-col gap-0.5 rounded-lg border border-gray-200 bg-white p-1 shadow-lg">
+                            <x-kit::button size="sm" color="transparent" class="w-full rounded-md hover:bg-gray-100"
+                                x-on:click="hide">
+                                <x-slot:icon>
+                                    <iconify-icon icon="heroicons:pencil-square"></iconify-icon>
+                                </x-slot:icon>
+                                Edit
+                            </x-kit::button>
+                            <x-kit::button size="sm" color="transparent" class="w-full rounded-md hover:bg-gray-100"
+                                x-on:click="hide">
+                                <x-slot:icon>
+                                    <iconify-icon icon="heroicons:document-duplicate"></iconify-icon>
+                                </x-slot:icon>
+                                Duplicate
+                            </x-kit::button>
+                            <x-kit::button size="sm" color="transparent"
+                                class="w-full rounded-md text-rose-600 hover:bg-rose-50" x-on:click="hide">
+                                <x-slot:icon>
+                                    <iconify-icon icon="heroicons:trash"></iconify-icon>
+                                </x-slot:icon>
+                                Delete
+                            </x-kit::button>
+                        </div>
+                    </x-kit::popover.content>
+                </x-kit::popover>
+            </x-demo.cell>
+
+            <x-demo.cell title="Accordion" :href="route('blade.show', 'accordion')">
+                <div class="w-full max-w-64 divide-y divide-gray-200 rounded-lg bg-white ring-1 ring-gray-200">
+                    @foreach (['What is Blade Kit?' => 'Blade components built on Tailwind CSS and Alpine.js.', 'Does it need Alpine?' => 'Interactive components such as popovers and accordions do.'] as $question => $answer)
+                        <x-kit::accordion :expanded="$loop->first">
+                            <x-slot:button>
+                                <x-kit::accordion.button color="transparent" class="w-full font-semibold">
+                                    {{ $question }}
+                                    <x-slot:icon-right class="ml-auto transition-transform"
+                                        x-bind:class="expanded && 'rotate-180'">
+                                        <iconify-icon icon="heroicons:chevron-down"></iconify-icon>
+                                    </x-slot:icon-right>
+                                </x-kit::accordion.button>
+                            </x-slot:button>
+
+                            <p class="px-3 pb-3 text-sm text-gray-600">{{ $answer }}</p>
+                        </x-kit::accordion>
+                    @endforeach
+                </div>
+            </x-demo.cell>
+
+            <x-demo.cell title="Input" :href="route('blade.show', 'input')">
+                <x-kit::input color="white" class="w-full max-w-64 items-center rounded-md ring-1 ring-inset">
+                    <x-kit::input.icon>
+                        <iconify-icon icon="heroicons:magnifying-glass"></iconify-icon>
+                    </x-kit::input.icon>
+
+                    <input type="search" placeholder="Search" aria-label="Search" />
+
+                    <x-slot:end>
+                        <x-kit::tag color="gray" class="mr-2 rounded font-mono">⌘K</x-kit::tag>
+                    </x-slot:end>
+                </x-kit::input>
+
+                <x-kit::input.base color="gray" class="w-full max-w-64 rounded-md ring-1 ring-inset"
+                    placeholder="you@example.com" aria-label="Email" />
+            </x-demo.cell>
+
+            <x-demo.cell title="Textarea" :href="route('blade.show', 'textarea')">
+                <x-kit::textarea color="white" autosized placeholder="Write a comment…"
+                    class="w-full max-w-64 rounded-md ring-1 ring-inset" aria-label="Comment" />
+            </x-demo.cell>
+
+            <x-demo.cell title="Select" :href="route('blade.show', 'select')">
+                <x-kit::select color="white" class="w-full max-w-48 rounded-md ring-1 ring-inset" aria-label="Country">
+                    <option>France</option>
+                    <option>Germany</option>
+                    <option>Italy</option>
+                    <option>Spain</option>
+                </x-kit::select>
+            </x-demo.cell>
+
+            <x-demo.cell title="Checkbox" :href="route('blade.show', 'checkbox')">
+                <div class="flex flex-col gap-2">
+                    <label class="flex gap-2">
+                        <x-kit::checkbox checked />
+                        Email notifications
+                    </label>
+                    <label class="flex gap-2">
+                        <x-kit::checkbox />
+                        Push notifications
+                    </label>
+                    <label class="flex gap-2 text-gray-400">
+                        <x-kit::checkbox disabled />
+                        SMS (unavailable)
+                    </label>
+                </div>
+            </x-demo.cell>
+
+            <x-demo.cell title="Radio" :href="route('blade.show', 'radio')">
+                <div class="flex flex-col gap-2">
+                    @foreach (['Daily', 'Weekly', 'Monthly'] as $frequency)
+                        <label class="flex gap-2">
+                            <x-kit::radio name="index-frequency" :value="$frequency" :checked="$loop->index === 1" />
+                            {{ $frequency }}
+                        </label>
+                    @endforeach
+                </div>
+            </x-demo.cell>
+
+            <x-demo.cell title="Switch" :href="route('blade.show', 'switch')">
+                <div class="flex flex-col gap-3">
+                    <label class="flex items-center gap-3">
+                        <x-kit::switch checked />
+                        Wi-Fi
+                    </label>
+                    <label class="flex items-center gap-3">
+                        <x-kit::switch color="sky" />
+                        Bluetooth
+                    </label>
+                    <label class="flex items-center gap-3 text-gray-400">
+                        <x-kit::switch checked disabled />
+                        Airplane mode
+                    </label>
+                </div>
+            </x-demo.cell>
+
+            <x-demo.cell title="Range" :href="route('blade.show', 'range')">
+                <x-kit::range.container class="w-52 rounded-full">
+                    <x-kit::range min="0" max="100" step="10" value="40" class="mb-1 w-full" x-model="value"
+                        x-ref="input" aria-label="Volume" />
+
+                    <x-kit::range.ticks class="px-2.5" />
+
+                    <x-kit::range.tooltip.container>
+                        <x-kit::range.tooltip class="rounded" />
+                    </x-kit::range.tooltip.container>
+
+                    <x-kit::range.progress />
+                </x-kit::range.container>
+            </x-demo.cell>
+
+            <x-demo.cell title="Input card" :href="route('blade.show', 'input-card')">
+                <div class="flex w-full max-w-64 flex-col gap-2">
+                    @foreach (['Hobby' => 'Free forever', 'Pro' => '€12 / month'] as $plan => $price)
+                        <x-kit::input.card class="rounded-lg ring-1 ring-inset">
+                            <x-kit::radio name="index-plan" :value="$plan" :checked="$loop->last" />
+                            <div class="-mt-0.5">
+                                <p class="font-semibold">{{ $plan }}</p>
+                                <p class="text-sm text-gray-500">{{ $price }}</p>
+                            </div>
+                        </x-kit::input.card>
+                    @endforeach
+                </div>
+            </x-demo.cell>
+
+            <x-demo.cell title="Field" :href="route('blade.show', 'field')">
+                <x-kit::field label="Username" for="index-username" help="Visible on your public profile."
+                    class="w-full max-w-64">
+                    <x-kit::input.base id="index-username" color="white" class="rounded-md ring-1 ring-inset"
+                        placeholder="jane_doe" />
+                </x-kit::field>
+            </x-demo.cell>
+
+            <x-demo.cell title="Alert" :href="route('blade.show', 'alert')">
+                <x-kit::alert color="emerald-light" size="base" class="w-full rounded-md">
+                    <x-slot:icon>
+                        <iconify-icon icon="heroicons:check-circle"></iconify-icon>
+                    </x-slot:icon>
+                    Your changes have been saved.
+                </x-kit::alert>
+
+                <x-kit::alert color="rose-light" size="base" class="w-full rounded-md">
+                    <x-slot:icon>
+                        <iconify-icon icon="heroicons:exclamation-triangle"></iconify-icon>
+                    </x-slot:icon>
+                    Payment failed. Please update your card.
+                </x-kit::alert>
+            </x-demo.cell>
+
+            <x-demo.cell title="Badge" :href="route('blade.show', 'badge')">
+                <div class="flex items-center gap-4">
+                    <x-kit::button color="white" class="rounded-full ring-1 ring-inset" :badge="1"
+                        aria-label="Notifications (unread)">
+                        <x-slot:icon>
+                            <iconify-icon icon="heroicons:bell"></iconify-icon>
+                        </x-slot:icon>
+                    </x-kit::button>
+
+                    <x-kit::badge :count="3" label="3 unread messages" />
+                    <x-kit::badge :count="42" color="sky" label="42 new" />
+                    <x-kit::badge :count="128" color="black" label="128 notifications" />
+                </div>
+            </x-demo.cell>
+
+            <x-demo.cell title="Tag" :href="route('blade.show', 'tag')">
+                <div class="flex max-w-64 flex-wrap justify-center gap-2">
+                    <x-kit::tag color="emerald-light" class="rounded-full">Active</x-kit::tag>
+                    <x-kit::tag color="amber-light" class="rounded-full">Pending</x-kit::tag>
+                    <x-kit::tag color="rose-light" class="rounded-full">Failed</x-kit::tag>
+                    <x-kit::tag color="white" class="rounded-full ring-1 ring-inset">
+                        <x-slot:icon>
+                            <iconify-icon icon="heroicons:hashtag"></iconify-icon>
+                        </x-slot:icon>
+                        design
+                        <x-slot:button>
+                            <x-kit::button color="transparent" size="2xs" class="rounded-full hover:bg-gray-100"
+                                aria-label="Remove design">
+                                <x-slot:icon>
+                                    <iconify-icon icon="heroicons:x-mark"></iconify-icon>
+                                </x-slot:icon>
+                            </x-kit::button>
+                        </x-slot:button>
+                    </x-kit::tag>
+                </div>
+            </x-demo.cell>
+
+        </div>
+    </div>
+
+</x-demo.layout>

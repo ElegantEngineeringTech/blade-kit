@@ -15,7 +15,13 @@ export default defineConfig({
         },
     },
     plugins: [
-        vue(),
+        vue({
+            template: {
+                compilerOptions: {
+                    isCustomElement: (tag) => tag === "iconify-icon",
+                },
+            },
+        }),
         tailwindcss(),
         laravel({
             hotFile: "public/vendor/blade-kit/blade-kit.hot",

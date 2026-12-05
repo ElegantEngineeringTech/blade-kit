@@ -1,0 +1,335 @@
+<script setup lang="ts">
+import {
+    Alert,
+    Badge,
+    Button,
+    ButtonCopy,
+    Checkbox,
+    Input,
+    InputCard,
+    InputGroup,
+    InputIcon,
+    Popover,
+    Radio,
+    Select,
+    Switch,
+    Tag,
+    Textarea,
+    Tooltip,
+} from "@/vue/index";
+import DemoCell from "../demo/DemoCell.vue";
+import { components, url } from "../registry";
+
+const plans = [
+    { name: "Hobby", price: "Free forever" },
+    { name: "Pro", price: "€12 / month" },
+];
+</script>
+
+<template>
+    <header class="flex items-center justify-between gap-3 border-b border-gray-200 px-4 py-3">
+        <div class="flex items-baseline gap-2">
+            <h1 class="font-bold">Blade Kit</h1>
+            <span class="text-sm text-gray-500">{{ components.length }} Vue components</span>
+        </div>
+
+        <div class="flex rounded-lg bg-gray-200/70 p-1 text-sm *:rounded-md">
+            <Button
+                tag="a"
+                href="/"
+                size="sm"
+                color="transparent"
+                class="text-gray-600 hover:text-gray-900"
+            >
+                Blade
+            </Button>
+            <Button tag="a" :href="url()" size="sm" color="white" class="shadow-sm">Vue</Button>
+        </div>
+    </header>
+
+    <div class="overflow-hidden">
+        <div class="-mr-px grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+            <DemoCell title="Button" :href="url('button')">
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                    <Button color="black" class="rounded-md ring-1 ring-inset">
+                        <template #icon>
+                            <iconify-icon icon="heroicons:plus"></iconify-icon>
+                        </template>
+                        New project
+                    </Button>
+                    <Button color="white" class="rounded-md ring-1 ring-inset">Cancel</Button>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                    <Button color="rose-light" size="sm" class="rounded-md ring-1 ring-inset">
+                        <template #icon>
+                            <iconify-icon icon="heroicons:trash"></iconify-icon>
+                        </template>
+                        Delete
+                    </Button>
+                    <Button color="white" size="sm" class="rounded-md ring-1 ring-inset" loading>
+                        Saving
+                    </Button>
+                    <ButtonCopy
+                        copy="npm install"
+                        color="white"
+                        size="sm"
+                        class="rounded-full ring-1 ring-inset"
+                        aria-label="Copy"
+                    >
+                        <template #icon="{ copied }">
+                            <iconify-icon
+                                :icon="copied ? 'heroicons:check' : 'heroicons:clipboard'"
+                            ></iconify-icon>
+                        </template>
+                        <template #tooltip="{ copied }">{{ copied ? "Copied!" : "Copy" }}</template>
+                    </ButtonCopy>
+                </div>
+            </DemoCell>
+
+            <DemoCell title="Popover" :href="url('popover')">
+                <Popover placement="bottom-start" role="menu" class="w-48">
+                    <template #default="{ trigger, toggle }">
+                        <Button
+                            v-bind="trigger"
+                            color="white"
+                            class="rounded-md ring-1 ring-inset"
+                            @click="toggle"
+                        >
+                            Options
+                            <template #icon-right>
+                                <iconify-icon icon="heroicons:chevron-down"></iconify-icon>
+                            </template>
+                        </Button>
+                    </template>
+
+                    <template #popover="{ hide }">
+                        <div
+                            class="flex flex-col gap-0.5 rounded-lg border border-gray-200 bg-white p-1 shadow-lg"
+                        >
+                            <Button
+                                v-for="item in [
+                                    { icon: 'heroicons:pencil-square', label: 'Edit' },
+                                    { icon: 'heroicons:document-duplicate', label: 'Duplicate' },
+                                ]"
+                                :key="item.label"
+                                size="sm"
+                                color="transparent"
+                                role="menuitem"
+                                class="w-full rounded-md hover:bg-gray-100"
+                                @click="hide"
+                            >
+                                <template #icon>
+                                    <iconify-icon :icon="item.icon"></iconify-icon>
+                                </template>
+                                {{ item.label }}
+                            </Button>
+                            <Button
+                                size="sm"
+                                color="transparent"
+                                role="menuitem"
+                                class="w-full rounded-md text-rose-600 hover:bg-rose-50"
+                                @click="hide"
+                            >
+                                <template #icon>
+                                    <iconify-icon icon="heroicons:trash"></iconify-icon>
+                                </template>
+                                Delete
+                            </Button>
+                        </div>
+                    </template>
+                </Popover>
+            </DemoCell>
+
+            <DemoCell title="Tooltip" :href="url('tooltip')">
+                <div class="flex gap-1 rounded-lg bg-white p-1 shadow-sm ring-1 ring-gray-200">
+                    <Tooltip
+                        v-for="item in [
+                            { icon: 'lucide:bold', label: 'Bold' },
+                            { icon: 'lucide:italic', label: 'Italic' },
+                            { icon: 'lucide:underline', label: 'Underline' },
+                        ]"
+                        :key="item.label"
+                    >
+                        <template #default="{ trigger }">
+                            <Button
+                                v-bind="trigger"
+                                color="transparent"
+                                size="sm"
+                                class="rounded-md hover:bg-gray-100"
+                                :aria-label="item.label"
+                            >
+                                <template #icon>
+                                    <iconify-icon :icon="item.icon"></iconify-icon>
+                                </template>
+                            </Button>
+                        </template>
+                        <template #tooltip>{{ item.label }}</template>
+                    </Tooltip>
+                </div>
+            </DemoCell>
+
+            <DemoCell title="Input" :href="url('input')">
+                <InputGroup class="w-full max-w-64 items-center rounded-md ring-1 ring-inset">
+                    <InputIcon>
+                        <iconify-icon icon="heroicons:magnifying-glass"></iconify-icon>
+                    </InputIcon>
+                    <input type="search" placeholder="Search" aria-label="Search" />
+                    <template #end>
+                        <Tag color="gray" class="mr-2 rounded font-mono">⌘K</Tag>
+                    </template>
+                </InputGroup>
+
+                <Input
+                    color="gray"
+                    class="w-full max-w-64 rounded-md ring-1 ring-inset"
+                    placeholder="you@example.com"
+                    aria-label="Email"
+                />
+            </DemoCell>
+
+            <DemoCell title="Textarea" :href="url('textarea')">
+                <Textarea
+                    color="white"
+                    autosized
+                    placeholder="Write a comment…"
+                    class="w-full max-w-64 rounded-md ring-1 ring-inset"
+                    aria-label="Comment"
+                />
+            </DemoCell>
+
+            <DemoCell title="Select" :href="url('select')">
+                <Select class="w-full max-w-48 rounded-md ring-1 ring-inset" aria-label="Country">
+                    <option>France</option>
+                    <option>Germany</option>
+                    <option>Italy</option>
+                    <option>Spain</option>
+                </Select>
+            </DemoCell>
+
+            <DemoCell title="Checkbox" :href="url('checkbox')">
+                <div class="flex flex-col gap-2">
+                    <label class="flex gap-2">
+                        <Checkbox checked />
+                        Email notifications
+                    </label>
+                    <label class="flex gap-2">
+                        <Checkbox />
+                        Push notifications
+                    </label>
+                    <label class="flex gap-2 text-gray-400">
+                        <Checkbox disabled />
+                        SMS (unavailable)
+                    </label>
+                </div>
+            </DemoCell>
+
+            <DemoCell title="Radio" :href="url('radio')">
+                <div class="flex flex-col gap-2">
+                    <label
+                        v-for="(frequency, i) in ['Daily', 'Weekly', 'Monthly']"
+                        :key="frequency"
+                        class="flex gap-2"
+                    >
+                        <Radio name="index-frequency" :value="frequency" :checked="i === 1" />
+                        {{ frequency }}
+                    </label>
+                </div>
+            </DemoCell>
+
+            <DemoCell title="Switch" :href="url('switch')">
+                <div class="flex flex-col gap-3">
+                    <label class="flex items-center gap-3">
+                        <Switch checked />
+                        Wi-Fi
+                    </label>
+                    <label class="flex items-center gap-3">
+                        <Switch color="sky" />
+                        Bluetooth
+                    </label>
+                    <label class="flex items-center gap-3 text-gray-400">
+                        <Switch checked disabled />
+                        Airplane mode
+                    </label>
+                </div>
+            </DemoCell>
+
+            <DemoCell title="Input card" :href="url('input-card')">
+                <div class="flex w-full max-w-64 flex-col gap-2">
+                    <InputCard
+                        v-for="(plan, i) in plans"
+                        :key="plan.name"
+                        class="rounded-lg ring-1 ring-inset"
+                    >
+                        <Radio name="index-plan" :value="plan.name" :checked="i === 1" />
+                        <div class="-mt-0.5">
+                            <p class="font-semibold">{{ plan.name }}</p>
+                            <p class="text-sm text-gray-500">{{ plan.price }}</p>
+                        </div>
+                    </InputCard>
+                </div>
+            </DemoCell>
+
+            <DemoCell title="Alert" :href="url('alert')">
+                <Alert color="emerald-light" size="base" class="w-full rounded-md">
+                    <template #icon>
+                        <iconify-icon icon="heroicons:check-circle"></iconify-icon>
+                    </template>
+                    Your changes have been saved.
+                </Alert>
+
+                <Alert color="rose-light" size="base" class="w-full rounded-md">
+                    <template #icon>
+                        <iconify-icon icon="heroicons:exclamation-triangle"></iconify-icon>
+                    </template>
+                    Payment failed. Please update your card.
+                </Alert>
+            </DemoCell>
+
+            <DemoCell title="Badge" :href="url('badge')">
+                <div class="flex items-center gap-4">
+                    <Button
+                        color="white"
+                        class="rounded-full ring-1 ring-inset"
+                        :badge="1"
+                        aria-label="Notifications (unread)"
+                    >
+                        <template #icon>
+                            <iconify-icon icon="heroicons:bell"></iconify-icon>
+                        </template>
+                    </Button>
+
+                    <Badge :count="3" label="3 unread messages" />
+                    <Badge :count="42" color="sky" label="42 new" />
+                    <Badge :count="128" color="black" label="128 notifications" />
+                </div>
+            </DemoCell>
+
+            <DemoCell title="Tag" :href="url('tag')">
+                <div class="flex max-w-64 flex-wrap justify-center gap-2">
+                    <Tag color="emerald-light" class="rounded-full">Active</Tag>
+                    <Tag color="amber-light" class="rounded-full">Pending</Tag>
+                    <Tag color="rose-light" class="rounded-full">Failed</Tag>
+                    <Tag color="white" class="rounded-full ring-1 ring-inset">
+                        <template #icon>
+                            <iconify-icon icon="heroicons:hashtag"></iconify-icon>
+                        </template>
+                        design
+                        <template #button>
+                            <Button
+                                color="transparent"
+                                size="2xs"
+                                class="rounded-full hover:bg-gray-100"
+                                aria-label="Remove design"
+                            >
+                                <template #icon>
+                                    <iconify-icon icon="heroicons:x-mark"></iconify-icon>
+                                </template>
+                            </Button>
+                        </template>
+                    </Tag>
+                </div>
+            </DemoCell>
+        </div>
+    </div>
+</template>

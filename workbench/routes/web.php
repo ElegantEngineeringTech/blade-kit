@@ -1,11 +1,45 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\View;
+
+/**
+ * Every Blade component showcased in the demo.
+ * Each entry gets a square on the index grid and a dedicated page at /blade/{slug},
+ * rendered from workbench/resources/views/blade/{slug}.blade.php.
+ */
+$components = [
+    'button' => 'Button',
+    'popover' => 'Popover',
+    'accordion' => 'Accordion',
+    'input' => 'Input',
+    'textarea' => 'Textarea',
+    'select' => 'Select',
+    'checkbox' => 'Checkbox',
+    'radio' => 'Radio',
+    'switch' => 'Switch',
+    'range' => 'Range',
+    'input-card' => 'Input card',
+    'field' => 'Field',
+    'alert' => 'Alert',
+    'badge' => 'Badge',
+    'tag' => 'Tag',
+];
+
+View::share('demoComponents', $components);
 
 Route::get('/', function () {
-    return view('blade');
-});
+    return view('blade.index');
+})->name('blade.index');
 
-Route::get('/vue', function () {
+Route::get('/blade/{component}', function (string $component) {
+    return view("blade.{$component}");
+})->whereIn('component', array_keys($components))->name('blade.show');
+
+/**
+ * The Vue demo is a single app: it reads the URL and renders the index grid
+ * or the page of a component (see workbench/resources/js/vue/registry.ts).
+ */
+Route::get('/vue/{component?}', function () {
     return view('vue');
-});
+})->where('component', '[a-z-]+')->name('vue');

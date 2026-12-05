@@ -13,9 +13,9 @@ const props = defineProps<{
 
 const slots = defineSlots<{
     default?(props: {}): any;
-    icon?(props: {}): any;
-    "icon-right"?(props: {}): any;
-    "tooltip"?(props: {}): any;
+    icon?(props: { copied: boolean }): any;
+    "icon-right"?(props: { copied: boolean }): any;
+    "tooltip"?(props: { copied: boolean }): any;
 }>();
 
 const copied = ref(false);

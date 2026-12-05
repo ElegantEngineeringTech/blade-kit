@@ -1,5 +1,5 @@
 <div {{ $attributes->class(['el-range-tooltip']) }}>
-    @if ($slot)
+    @if ($slot->isEmpty())
         <span x-text="value"></span>
     @else
         {{ $slot }}
