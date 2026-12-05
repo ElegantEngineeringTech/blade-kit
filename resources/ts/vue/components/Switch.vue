@@ -1,30 +1,38 @@
 <script setup lang="ts">
-withDefaults(
+const props = withDefaults(
     defineProps<{
         disabled?: boolean;
-        checked?: boolean;
         required?: boolean;
         color?: string;
         type?: string;
+        value?: unknown;
+        defaultChecked?: boolean;
     }>(),
     {
         disabled: false,
-        checked: false,
         required: false,
         color: "emerald",
         type: "checkbox",
+        value: () => "on",
     },
 );
+
+const model = defineModel<unknown>();
+
+if (props.defaultChecked && model.value === undefined) {
+    model.value = props.type === "radio" ? props.value : true;
+}
 </script>
 
 <template>
     <input
+        v-model="model"
         class="el-switch"
         :data-color="color"
         :type="type"
         :role="type === 'checkbox' ? 'switch' : undefined"
+        :value="value"
         :disabled="disabled"
-        :checked="checked"
         :required="required"
     />
 </template>

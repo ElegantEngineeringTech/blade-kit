@@ -1,16 +1,25 @@
 <script setup lang="ts">
 import {
+    Accordion,
+    AccordionButton,
     Alert,
     Badge,
     Button,
     ButtonCopy,
     Checkbox,
+    Field,
     Input,
     InputCard,
     InputGroup,
     InputIcon,
     Popover,
     Radio,
+    Range,
+    RangeContainer,
+    RangeProgress,
+    RangeTicks,
+    RangeTooltip,
+    RangeTooltipContainer,
     Select,
     Switch,
     Tag,
@@ -19,6 +28,17 @@ import {
 } from "@/vue/index";
 import DemoCell from "../demo/DemoCell.vue";
 import { components, url } from "../registry";
+
+const faq = [
+    {
+        question: "What is Blade Kit?",
+        answer: "Blade and Vue components built on Tailwind CSS.",
+    },
+    {
+        question: "Does it need Alpine?",
+        answer: "Only the Blade flavor, for interactive components.",
+    },
+];
 
 const plans = [
     { name: "Hobby", price: "Free forever" },
@@ -169,6 +189,29 @@ const plans = [
                 </div>
             </DemoCell>
 
+            <DemoCell title="Accordion" :href="url('accordion')">
+                <div
+                    class="w-full max-w-64 divide-y divide-gray-200 rounded-lg bg-white ring-1 ring-gray-200"
+                >
+                    <Accordion v-for="(item, i) in faq" :key="item.question" :expanded="i === 0">
+                        <template #button>
+                            <AccordionButton color="transparent" class="w-full font-semibold">
+                                {{ item.question }}
+                                <template #icon-right="{ expanded }">
+                                    <iconify-icon
+                                        icon="heroicons:chevron-down"
+                                        class="transition-transform"
+                                        :class="{ 'rotate-180': expanded }"
+                                    ></iconify-icon>
+                                </template>
+                            </AccordionButton>
+                        </template>
+
+                        <p class="px-3 pb-3 text-sm text-gray-600">{{ item.answer }}</p>
+                    </Accordion>
+                </div>
+            </DemoCell>
+
             <DemoCell title="Input" :href="url('input')">
                 <InputGroup class="w-full max-w-64 items-center rounded-md ring-1 ring-inset">
                     <InputIcon>
@@ -210,7 +253,7 @@ const plans = [
             <DemoCell title="Checkbox" :href="url('checkbox')">
                 <div class="flex flex-col gap-2">
                     <label class="flex gap-2">
-                        <Checkbox checked />
+                        <Checkbox default-checked />
                         Email notifications
                     </label>
                     <label class="flex gap-2">
@@ -231,7 +274,11 @@ const plans = [
                         :key="frequency"
                         class="flex gap-2"
                     >
-                        <Radio name="index-frequency" :value="frequency" :checked="i === 1" />
+                        <Radio
+                            name="index-frequency"
+                            :value="frequency"
+                            :default-checked="i === 1"
+                        />
                         {{ frequency }}
                     </label>
                 </div>
@@ -240,7 +287,7 @@ const plans = [
             <DemoCell title="Switch" :href="url('switch')">
                 <div class="flex flex-col gap-3">
                     <label class="flex items-center gap-3">
-                        <Switch checked />
+                        <Switch default-checked />
                         Wi-Fi
                     </label>
                     <label class="flex items-center gap-3">
@@ -248,10 +295,21 @@ const plans = [
                         Bluetooth
                     </label>
                     <label class="flex items-center gap-3 text-gray-400">
-                        <Switch checked disabled />
+                        <Switch default-checked disabled />
                         Airplane mode
                     </label>
                 </div>
+            </DemoCell>
+
+            <DemoCell title="Range" :href="url('range')">
+                <RangeContainer class="w-52 rounded-full">
+                    <Range :step="10" :model-value="40" class="mb-1 w-full" aria-label="Volume" />
+                    <RangeTicks class="px-2.5" />
+                    <RangeTooltipContainer>
+                        <RangeTooltip class="rounded" />
+                    </RangeTooltipContainer>
+                    <RangeProgress />
+                </RangeContainer>
             </DemoCell>
 
             <DemoCell title="Input card" :href="url('input-card')">
@@ -261,13 +319,28 @@ const plans = [
                         :key="plan.name"
                         class="rounded-lg ring-1 ring-inset"
                     >
-                        <Radio name="index-plan" :value="plan.name" :checked="i === 1" />
+                        <Radio name="index-plan" :value="plan.name" :default-checked="i === 1" />
                         <div class="-mt-0.5">
                             <p class="font-semibold">{{ plan.name }}</p>
                             <p class="text-sm text-gray-500">{{ plan.price }}</p>
                         </div>
                     </InputCard>
                 </div>
+            </DemoCell>
+
+            <DemoCell title="Field" :href="url('field')">
+                <Field
+                    label="Username"
+                    for="index-username"
+                    help="Visible on your public profile."
+                    class="w-full max-w-64"
+                >
+                    <Input
+                        id="index-username"
+                        class="rounded-md ring-1 ring-inset"
+                        placeholder="jane_doe"
+                    />
+                </Field>
             </DemoCell>
 
             <DemoCell title="Alert" :href="url('alert')">

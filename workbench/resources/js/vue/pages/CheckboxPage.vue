@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { Checkbox } from "@/vue/index";
+import { Checkbox, FieldInline } from "@/vue/index";
 import DemoItem from "../demo/DemoItem.vue";
 import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
@@ -25,18 +25,15 @@ const notifications = [
 ];
 const enabled = ref<string[]>(["Comments", "Mentions"]);
 
-function toggle(list: string[], value: string, checked: boolean): string[] {
-    return checked ? [...list, value] : list.filter((item) => item !== value);
-}
-
 const fruits = ["Apples", "Bananas", "Cherries"];
 const selected = ref<string[]>(["Apples"]);
-const all = computed(() => selected.value.length === fruits.length);
+const all = computed({
+    get: () => selected.value.length === fruits.length,
+    set: (checked: boolean) => {
+        selected.value = checked ? [...fruits] : [];
+    },
+});
 const some = computed(() => selected.value.length > 0 && !all.value);
-
-function toggleAll() {
-    selected.value = all.value ? [] : [...fruits];
-}
 
 const terms = ref(false);
 </script>
@@ -52,7 +49,7 @@ const terms = ref(false);
                 <Checkbox aria-label="Unchecked" />
             </DemoItem>
             <DemoItem label="checked">
-                <Checkbox checked aria-label="Checked" />
+                <Checkbox default-checked aria-label="Checked" />
             </DemoItem>
             <DemoItem label="indeterminate">
                 <Checkbox :indeterminate="true" aria-label="Indeterminate" />
@@ -63,7 +60,7 @@ const terms = ref(false);
             <DemoItem label="disabled + checked">
                 <Checkbox
                     disabled
-                    checked
+                    default-checked
                     class="disabled:opacity-50"
                     aria-label="Disabled and checked"
                 />
@@ -72,7 +69,7 @@ const terms = ref(false);
 
         <DemoSection title="Colors" description="Set a text color class on the checkbox.">
             <DemoItem v-for="color in colors" :key="color" :label="color">
-                <Checkbox checked :class="color" :aria-label="color" />
+                <Checkbox default-checked :class="color" :aria-label="color" />
             </DemoItem>
         </DemoSection>
 
@@ -82,7 +79,7 @@ const terms = ref(false);
         >
             <DemoItem v-for="size in sizes" :key="size" :label="size">
                 <label :class="size" class="flex gap-2">
-                    <Checkbox checked />
+                    <Checkbox default-checked />
                     Label
                 </label>
             </DemoItem>
@@ -90,35 +87,24 @@ const terms = ref(false);
 
         <DemoSection title="Shapes">
             <DemoItem label="rounded-none">
-                <Checkbox checked class="rounded-none" aria-label="Square" />
+                <Checkbox default-checked class="rounded-none" aria-label="Square" />
             </DemoItem>
             <DemoItem label="rounded (default)">
-                <Checkbox checked aria-label="Rounded" />
+                <Checkbox default-checked aria-label="Rounded" />
             </DemoItem>
             <DemoItem label="rounded-full">
-                <Checkbox checked class="rounded-full" aria-label="Round" />
+                <Checkbox default-checked class="rounded-full" aria-label="Round" />
             </DemoItem>
         </DemoSection>
 
         <DemoSection
             title="With description"
-            description="The box stays aligned with the first line of a multi-line label. Checkbox renders a native input: bind checked and listen to change."
+            description="The box stays aligned with the first line of a multi-line label. v-model on an array collects the values of the checked boxes."
         >
             <fieldset class="flex max-w-md flex-col gap-4">
                 <legend class="sr-only">Notifications</legend>
                 <label v-for="item in notifications" :key="item.title" class="flex gap-3">
-                    <Checkbox
-                        name="notifications[]"
-                        :value="item.title"
-                        :checked="enabled.includes(item.title)"
-                        @change="
-                            enabled = toggle(
-                                enabled,
-                                item.title,
-                                ($event.target as HTMLInputElement).checked,
-                            )
-                        "
-                    />
+                    <Checkbox v-model="enabled" name="notifications[]" :value="item.title" />
                     <span>
                         <span class="block font-semibold">{{ item.title }}</span>
                         <span class="block text-sm text-gray-500">{{ item.help }}</span>
@@ -130,25 +116,15 @@ const terms = ref(false);
 
         <DemoSection
             title="Select all"
-            description="Drive a whole list from one box, with indeterminate for a partial selection."
+            description="Drive a whole list from one box: v-model on a writable computed, with indeterminate for a partial selection."
         >
             <div class="flex flex-col gap-2">
                 <label class="flex gap-2 font-semibold">
-                    <Checkbox :checked="all" :indeterminate="some" @change="toggleAll" />
+                    <Checkbox v-model="all" :indeterminate="some" />
                     Select all
                 </label>
                 <label v-for="fruit in fruits" :key="fruit" class="ml-6 flex gap-2">
-                    <Checkbox
-                        :value="fruit"
-                        :checked="selected.includes(fruit)"
-                        @change="
-                            selected = toggle(
-                                selected,
-                                fruit,
-                                ($event.target as HTMLInputElement).checked,
-                            )
-                        "
-                    />
+                    <Checkbox v-model="selected" :value="fruit" />
                     {{ fruit }}
                 </label>
             </div>
@@ -156,20 +132,16 @@ const terms = ref(false);
 
         <DemoSection
             title="Inline field"
-            description="Pair with a label and help text in one row; the box follows the label's font size."
+            description="Pair with FieldInline for a label, help text and error in one row."
         >
-            <div class="flex w-full max-w-md items-start justify-between gap-4">
-                <div>
-                    <label for="checkbox-terms" class="font-semibold">Accept the terms</label>
-                    <p class="text-sm text-gray-500">You can withdraw your consent at any time.</p>
-                </div>
-                <Checkbox
-                    id="checkbox-terms"
-                    class="text-lg"
-                    :checked="terms"
-                    @change="terms = ($event.target as HTMLInputElement).checked"
-                />
-            </div>
+            <FieldInline
+                label="Accept the terms"
+                help="You can withdraw your consent at any time."
+                for="checkbox-terms"
+                class="w-full max-w-md"
+            >
+                <Checkbox id="checkbox-terms" v-model="terms" class="text-lg" />
+            </FieldInline>
         </DemoSection>
     </DemoPage>
 </template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Switch } from "@/vue/index";
+import { FieldInline, Switch } from "@/vue/index";
 import DemoItem from "../demo/DemoItem.vue";
 import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
@@ -46,43 +46,44 @@ const billing = ref("Monthly billing");
                 <Switch aria-label="Off" />
             </DemoItem>
             <DemoItem label="on">
-                <Switch checked aria-label="On" />
+                <Switch default-checked aria-label="On" />
             </DemoItem>
             <DemoItem label="disabled">
                 <Switch disabled aria-label="Disabled" />
             </DemoItem>
             <DemoItem label="disabled + on">
-                <Switch disabled checked aria-label="Disabled and on" />
+                <Switch disabled default-checked aria-label="Disabled and on" />
             </DemoItem>
         </DemoSection>
 
         <DemoSection title="Colors" description="emerald by default.">
             <DemoItem v-for="color in colors" :key="color" :label="color">
-                <Switch :color="color" checked :aria-label="color" />
+                <Switch :color="color" default-checked :aria-label="color" />
             </DemoItem>
         </DemoSection>
 
         <DemoSection title="Sizes" description="Change the font size on the switch or its parent.">
             <DemoItem v-for="size in sizes" :key="size" :label="size">
-                <Switch checked :class="size" :aria-label="size" />
+                <Switch default-checked :class="size" :aria-label="size" />
             </DemoItem>
         </DemoSection>
 
         <DemoSection title="Shapes" description="The thumb radius follows the track radius.">
             <DemoItem v-for="shape in shapes" :key="shape.label" :label="shape.label">
-                <Switch checked :class="['text-lg', shape.class]" :aria-label="shape.label" />
+                <Switch
+                    default-checked
+                    :class="['text-lg', shape.class]"
+                    :aria-label="shape.label"
+                />
             </DemoItem>
         </DemoSection>
 
         <DemoSection
             title="With label"
-            description="checked is a prop: bind it and update your state on change."
+            description="Switch supports v-model. Without one, default-checked sets the initial state."
         >
             <label class="flex items-center gap-3">
-                <Switch
-                    :checked="wifi"
-                    @change="wifi = ($event.target as HTMLInputElement).checked"
-                />
+                <Switch v-model="wifi" />
                 Wi-Fi {{ wifi ? "on" : "off" }}
             </label>
 
@@ -94,26 +95,19 @@ const billing = ref("Monthly billing");
 
         <DemoSection
             title="Settings list"
-            description="Label and help on the left, switch on the right."
+            description="FieldInline puts the label and help on the left and the switch on the right."
         >
             <div class="flex w-full max-w-lg flex-col divide-y divide-gray-200">
-                <div
+                <FieldInline
                     v-for="(setting, i) in settings"
                     :key="setting.label"
-                    class="flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0"
+                    :label="setting.label"
+                    :help="setting.help"
+                    :for="`switch-setting-${i}`"
+                    class="py-3 first:pt-0 last:pb-0"
                 >
-                    <div>
-                        <label :for="`switch-setting-${i}`" class="font-semibold">
-                            {{ setting.label }}
-                        </label>
-                        <p class="text-sm text-gray-500">{{ setting.help }}</p>
-                    </div>
-                    <Switch
-                        :id="`switch-setting-${i}`"
-                        :checked="setting.checked"
-                        @change="setting.checked = ($event.target as HTMLInputElement).checked"
-                    />
-                </div>
+                    <Switch :id="`switch-setting-${i}`" v-model="setting.checked" />
+                </FieldInline>
             </div>
         </DemoSection>
 
@@ -124,11 +118,11 @@ const billing = ref("Monthly billing");
             <div class="flex flex-col gap-2">
                 <label v-for="option in billings" :key="option" class="flex items-center gap-3">
                     <Switch
+                        v-model="billing"
                         type="radio"
                         name="switch-billing"
                         color="purple"
-                        :checked="billing === option"
-                        @change="billing = option"
+                        :value="option"
                     />
                     {{ option }}
                 </label>

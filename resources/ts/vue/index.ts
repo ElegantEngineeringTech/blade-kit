@@ -17,6 +17,19 @@ import InputGroup from "./components/InputGroup.vue";
 import InputCard from "./components/InputCard.vue";
 import InputIcon from "./components/InputIcon.vue";
 import TagIcon from "./components/TagIcon.vue";
+import Accordion from "./components/Accordion.vue";
+import AccordionButton from "./components/AccordionButton.vue";
+import Field from "./components/Field.vue";
+import FieldInline from "./components/FieldInline.vue";
+import FieldLabel from "./components/FieldLabel.vue";
+import FieldHelp from "./components/FieldHelp.vue";
+import FieldError from "./components/FieldError.vue";
+import Range from "./components/Range.vue";
+import RangeContainer from "./components/RangeContainer.vue";
+import RangeProgress from "./components/RangeProgress.vue";
+import RangeTicks from "./components/RangeTicks.vue";
+import RangeTooltipContainer from "./components/RangeTooltipContainer.vue";
+import RangeTooltip from "./components/RangeTooltip.vue";
 
 export {
     Badge,
@@ -38,4 +51,17 @@ export {
     InputCard,
     InputIcon,
     TagIcon,
+    Accordion,
+    AccordionButton,
+    Field,
+    FieldInline,
+    FieldLabel,
+    FieldHelp,
+    FieldError,
+    Range,
+    RangeContainer,
+    RangeProgress,
+    RangeTicks,
+    RangeTooltipContainer,
+    RangeTooltip,
 };

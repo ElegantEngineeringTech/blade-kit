@@ -44,7 +44,7 @@ const privacy = ref("Team");
                 <Radio name="radio-states-1" aria-label="Unchecked" />
             </DemoItem>
             <DemoItem label="checked">
-                <Radio name="radio-states-2" checked aria-label="Checked" />
+                <Radio name="radio-states-2" default-checked aria-label="Checked" />
             </DemoItem>
             <DemoItem label="disabled">
                 <Radio
@@ -58,7 +58,7 @@ const privacy = ref("Team");
                 <Radio
                     name="radio-states-4"
                     disabled
-                    checked
+                    default-checked
                     class="disabled:opacity-50"
                     aria-label="Disabled and checked"
                 />
@@ -67,14 +67,19 @@ const privacy = ref("Team");
 
         <DemoSection title="Colors" description="Set a text color class on the radio.">
             <DemoItem v-for="(color, i) in colors" :key="color" :label="color">
-                <Radio :name="`radio-color-${i}`" checked :class="color" :aria-label="color" />
+                <Radio
+                    :name="`radio-color-${i}`"
+                    default-checked
+                    :class="color"
+                    :aria-label="color"
+                />
             </DemoItem>
         </DemoSection>
 
         <DemoSection title="Sizes" description="Size follows font-size.">
             <DemoItem v-for="(size, i) in sizes" :key="size" :label="size">
                 <label :class="size" class="flex gap-2">
-                    <Radio :name="`radio-size-${i}`" checked />
+                    <Radio :name="`radio-size-${i}`" default-checked />
                     Label
                 </label>
             </DemoItem>
@@ -82,17 +87,12 @@ const privacy = ref("Team");
 
         <DemoSection
             title="Group"
-            description="Same name, one value. Radio renders a native input: bind checked and update your state on change."
+            description="Same name, one value. v-model holds the value of the checked radio."
         >
             <fieldset class="flex flex-col gap-2">
                 <legend class="mb-2 text-sm font-semibold">Delivery</legend>
                 <label v-for="option in deliveries" :key="option.value" class="flex gap-2">
-                    <Radio
-                        name="radio-delivery"
-                        :value="option.value"
-                        :checked="delivery === option.value"
-                        @change="delivery = option.value"
-                    />
+                    <Radio v-model="delivery" name="radio-delivery" :value="option.value" />
                     {{ option.label }}
                 </label>
             </fieldset>
@@ -101,12 +101,7 @@ const privacy = ref("Team");
                 <legend class="mb-2 text-sm font-semibold">Theme</legend>
                 <div class="flex gap-4">
                     <label v-for="option in themes" :key="option" class="flex gap-2">
-                        <Radio
-                            name="radio-theme"
-                            :value="option"
-                            :checked="theme === option"
-                            @change="theme = option"
-                        />
+                        <Radio v-model="theme" name="radio-theme" :value="option" />
                         {{ option }}
                     </label>
                 </div>
@@ -121,12 +116,7 @@ const privacy = ref("Team");
             <fieldset class="flex max-w-md flex-col gap-4">
                 <legend class="sr-only">Privacy</legend>
                 <label v-for="option in privacies" :key="option.title" class="flex gap-3">
-                    <Radio
-                        name="radio-privacy"
-                        :value="option.title"
-                        :checked="privacy === option.title"
-                        @change="privacy = option.title"
-                    />
+                    <Radio v-model="privacy" name="radio-privacy" :value="option.title" />
                     <span>
                         <span class="block font-semibold">{{ option.title }}</span>
                         <span class="block text-sm text-gray-500">{{ option.help }}</span>

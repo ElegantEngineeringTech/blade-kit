@@ -54,12 +54,7 @@ const accents = [
                     :key="option.name"
                     class="rounded-lg ring-1 ring-inset"
                 >
-                    <Radio
-                        name="card-shipping"
-                        :value="option.name"
-                        :checked="shipping === option.name"
-                        @change="shipping = option.name"
-                    />
+                    <Radio v-model="shipping" name="card-shipping" :value="option.name" />
                     <div class="-mt-0.5 grow">
                         <p class="font-semibold">{{ option.name }}</p>
                         <p class="text-sm text-gray-500">{{ option.delay }}</p>
@@ -80,7 +75,11 @@ const accents = [
                 >
                     <div class="flex w-full items-start justify-between">
                         <iconify-icon :icon="addon.icon" class="text-2xl"></iconify-icon>
-                        <Checkbox name="card-addons[]" :value="addon.name" :checked="i === 1" />
+                        <Checkbox
+                            name="card-addons[]"
+                            :value="addon.name"
+                            :default-checked="i === 1"
+                        />
                     </div>
                     <p class="font-semibold">{{ addon.name }}</p>
                 </InputCard>
@@ -98,13 +97,7 @@ const accents = [
                     :key="option.name"
                     class="flex-col gap-1 rounded-xl p-4 ring-1 ring-inset has-checked:bg-sky-50 has-checked:ring-2 has-checked:ring-sky-500"
                 >
-                    <Radio
-                        name="card-plan"
-                        :value="option.name"
-                        :checked="plan === option.name"
-                        class="sr-only"
-                        @change="plan = option.name"
-                    />
+                    <Radio v-model="plan" name="card-plan" :value="option.name" class="sr-only" />
                     <p class="font-semibold">{{ option.name }}</p>
                     <p>
                         <span class="text-3xl font-bold">{{ option.price }}</span>
@@ -129,7 +122,7 @@ const accents = [
                     <Checkbox
                         name="card-colors[]"
                         :value="accent.name"
-                        checked
+                        default-checked
                         class="text-current"
                     />
                     {{ accent.name }}
