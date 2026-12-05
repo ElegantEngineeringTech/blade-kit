@@ -1,16 +1,24 @@
 <script setup lang="ts">
 import InputIcon from "./InputIcon.vue";
 
-withDefaults(
+const props = withDefaults(
     defineProps<{
         size?: string;
         color?: string;
+        defaultValue?: string | number;
     }>(),
     {
         size: "base",
         color: "white",
     },
 );
+
+// Bound to the built-in input. An input passed in the default slot carries its own v-model.
+const model = defineModel<string | number>();
+
+if (model.value === undefined) {
+    model.value = props.defaultValue;
+}
 </script>
 
 <template>
@@ -27,7 +35,7 @@ withDefaults(
             </InputIcon>
 
             <slot>
-                <input type="text" />
+                <input v-model="model" type="text" />
             </slot>
 
             <InputIcon v-if="$slots['icon-right']">

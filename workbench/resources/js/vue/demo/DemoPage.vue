@@ -74,13 +74,13 @@ function navigate(event: Event) {
                     size="sm"
                     class="grow rounded-md ring-1 ring-inset"
                     aria-label="Component"
+                    :default-value="url(current)"
                     @change="navigate"
                 >
                     <option
                         v-for="component in components"
                         :key="component.slug"
                         :value="url(component.slug)"
-                        :selected="component.slug === current"
                     >
                         {{ component.name }}
                     </option>

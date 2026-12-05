@@ -242,7 +242,11 @@ const plans = [
             </DemoCell>
 
             <DemoCell title="Select" :href="url('select')">
-                <Select class="w-full max-w-48 rounded-md ring-1 ring-inset" aria-label="Country">
+                <Select
+                    default-value="France"
+                    class="w-full max-w-48 rounded-md ring-1 ring-inset"
+                    aria-label="Country"
+                >
                     <option>France</option>
                     <option>Germany</option>
                     <option>Italy</option>

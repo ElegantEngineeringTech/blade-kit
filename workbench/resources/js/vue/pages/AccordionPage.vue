@@ -36,7 +36,7 @@ const openStep = ref<string | null>("Cart");
 <template>
     <DemoPage
         title="Accordion"
-        description="A disclosure that shows and hides its content with a height animation. Put your trigger in the button slot; slots receive expanded."
+        description="A disclosure that shows and hides its content with a height animation. Ctrl+F finds text inside collapsed panels and opens them. Put your trigger in the button slot; slots receive expanded."
         :tags="['Accordion', 'AccordionButton']"
     >
         <DemoSection

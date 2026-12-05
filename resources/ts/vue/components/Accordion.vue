@@ -62,15 +62,21 @@ defineSlots<{
 
         <!--
             Pure CSS collapse: interpolate-size lets height transition to and from auto
-            (browsers without it open and close instantly). visibility keeps collapsed
-            content out of the tab order and accessibility tree, and as a transitioned
-            property it stays visible until the collapse ends. flow-root contains child
+            (browsers without it open and close instantly). flow-root contains child
             margins so they are part of the animated height.
+
+            hidden="until-found" hides collapsed content with content-visibility: hidden,
+            which keeps it out of the tab order and accessibility tree but lets find in
+            page (and links to an id inside) match it: the browser then fires beforematch,
+            which expands the accordion. allow-discrete holds content-visibility visible
+            until the collapse ends. Browsers without until-found treat it as plain hidden.
         -->
         <div
             :id="id"
-            class="flow-root overflow-clip transition-[height,visibility] duration-250 ease-in-out [interpolate-size:allow-keywords] motion-reduce:transition-none"
-            :class="{ 'invisible h-0': !expanded }"
+            class="flow-root overflow-clip transition-[height,content-visibility] transition-discrete duration-250 ease-in-out [interpolate-size:allow-keywords] motion-reduce:transition-none"
+            :class="{ 'h-0': !expanded }"
+            :hidden="expanded ? false : 'until-found'"
+            @beforematch="expanded = true"
         >
             <slot :expanded="expanded" :toggle="toggle" />
         </div>

@@ -10,10 +10,6 @@ const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
 
 const country = ref("France");
 const countries = ["France", "Germany", "Italy", "Spain"];
-
-function onCountry(event: Event) {
-    country.value = (event.target as HTMLSelectElement).value;
-}
 </script>
 
 <template>
@@ -24,15 +20,10 @@ function onCountry(event: Event) {
     >
         <DemoSection
             title="Basic"
-            description="Select renders the native element: bind value and listen to change."
+            description="Select supports v-model. Without one, default-value picks the selected option."
         >
             <DemoItem :label="`selected: ${country}`">
-                <Select
-                    class="rounded-md ring-1 ring-inset"
-                    aria-label="Country"
-                    :value="country"
-                    @change="onCountry"
-                >
+                <Select v-model="country" class="rounded-md ring-1 ring-inset" aria-label="Country">
                     <option v-for="option in countries" :key="option">{{ option }}</option>
                 </Select>
             </DemoItem>
@@ -41,6 +32,7 @@ function onCountry(event: Event) {
         <DemoSection title="Colors" description="white by default.">
             <DemoItem v-for="color in colors" :key="color" :label="color">
                 <Select
+                    default-value="Option"
                     :color="color"
                     class="rounded-md ring-1 ring-inset"
                     :aria-label="`${color} select`"
@@ -54,6 +46,7 @@ function onCountry(event: Event) {
         <DemoSection title="Sizes">
             <DemoItem v-for="size in sizes" :key="size" :label="size">
                 <Select
+                    default-value="Option"
                     :size="size"
                     class="rounded-md ring-1 ring-inset"
                     :aria-label="`${size} select`"
@@ -66,14 +59,15 @@ function onCountry(event: Event) {
 
         <DemoSection
             title="Placeholder and groups"
-            description="A disabled, selected first option acts as a placeholder; optgroup works as usual."
+            description="An empty default-value selects a disabled first option as a placeholder; optgroup works as usual."
         >
             <Select
                 required
                 class="w-56 rounded-md ring-1 ring-inset invalid:text-gray-400"
+                default-value=""
                 aria-label="Timezone"
             >
-                <option value="" disabled selected>Choose a timezone</option>
+                <option value="" disabled>Choose a timezone</option>
                 <optgroup label="Europe">
                     <option>Europe/Paris</option>
                     <option>Europe/London</option>
@@ -89,6 +83,7 @@ function onCountry(event: Event) {
         <DemoSection title="States">
             <DemoItem label="disabled">
                 <Select
+                    default-value="Disabled"
                     disabled
                     class="rounded-md ring-1 ring-inset disabled:opacity-50"
                     aria-label="Disabled select"
@@ -101,6 +96,7 @@ function onCountry(event: Event) {
                 <Tooltip>
                     <template #default="{ trigger }">
                         <Select
+                            default-value="Newest first"
                             v-bind="trigger"
                             class="rounded-md ring-1 ring-inset"
                             aria-label="Sort"
@@ -115,16 +111,30 @@ function onCountry(event: Event) {
         </DemoSection>
 
         <DemoSection title="Shapes">
-            <Select class="ring-1 ring-inset" aria-label="Square select">
+            <Select
+                default-value="rounded-none"
+                class="ring-1 ring-inset"
+                aria-label="Square select"
+            >
                 <option>rounded-none</option>
             </Select>
-            <Select class="rounded-lg ring-1 ring-inset" aria-label="Rounded select">
+            <Select
+                default-value="rounded-lg"
+                class="rounded-lg ring-1 ring-inset"
+                aria-label="Rounded select"
+            >
                 <option>rounded-lg</option>
             </Select>
-            <Select color="gray" class="rounded-full" aria-label="Pill select">
+            <Select
+                default-value="rounded-full"
+                color="gray"
+                class="rounded-full"
+                aria-label="Pill select"
+            >
                 <option>rounded-full</option>
             </Select>
             <Select
+                default-value="transparent"
                 color="transparent"
                 class="rounded-md font-semibold hover:bg-gray-100"
                 aria-label="Inline select"

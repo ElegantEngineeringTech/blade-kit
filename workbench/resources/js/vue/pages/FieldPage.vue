@@ -69,7 +69,7 @@ const message = ref("");
                         type="email"
                         aria-invalid="true"
                         class="rounded-md ring-1 ring-inset ring-rose-500 outline-rose-500"
-                        value="jane@example.com"
+                        default-value="jane@example.com"
                     />
                 </Field>
 
@@ -84,7 +84,7 @@ const message = ref("");
                         type="password"
                         aria-invalid="true"
                         class="rounded-md ring-1 ring-inset ring-rose-500 outline-rose-500"
-                        value="password"
+                        default-value="password"
                     />
                 </Field>
             </div>
@@ -125,7 +125,7 @@ const message = ref("");
                 <Input
                     id="field-slots"
                     class="rounded-md ring-1 ring-inset ring-rose-500 outline-rose-500"
-                    value="htp://example"
+                    default-value="htp://example"
                 />
                 <template #help> Shown on your <a href="#slots">public profile</a>. </template>
                 <template #error>
@@ -146,7 +146,7 @@ const message = ref("");
                     color="gray"
                     readonly
                     class="rounded-md font-mono ring-1 ring-inset"
-                    value="sk_live_••••••••4242"
+                    default-value="sk_live_••••••••4242"
                 />
             </Field>
         </DemoSection>
@@ -169,7 +169,12 @@ const message = ref("");
                     help="Used for emails and the interface."
                     for="field-language"
                 >
-                    <Select id="field-language" size="sm" class="rounded-md ring-1 ring-inset">
+                    <Select
+                        id="field-language"
+                        default-value="English"
+                        size="sm"
+                        class="rounded-md ring-1 ring-inset"
+                    >
                         <option>English</option>
                         <option>Français</option>
                     </Select>
@@ -191,11 +196,19 @@ const message = ref("");
         <DemoSection title="Form" description="Everything together.">
             <form class="grid w-full max-w-xl gap-5 sm:grid-cols-2" @submit.prevent>
                 <Field label="First name" for="form-first-name">
-                    <Input id="form-first-name" class="rounded-md ring-1 ring-inset" value="Jane" />
+                    <Input
+                        id="form-first-name"
+                        class="rounded-md ring-1 ring-inset"
+                        default-value="Jane"
+                    />
                 </Field>
 
                 <Field label="Last name" for="form-last-name">
-                    <Input id="form-last-name" class="rounded-md ring-1 ring-inset" value="Doe" />
+                    <Input
+                        id="form-last-name"
+                        class="rounded-md ring-1 ring-inset"
+                        default-value="Doe"
+                    />
                 </Field>
 
                 <Field
@@ -213,7 +226,11 @@ const message = ref("");
                 </Field>
 
                 <Field label="Country" for="form-country">
-                    <Select id="form-country" class="rounded-md ring-1 ring-inset">
+                    <Select
+                        id="form-country"
+                        default-value="France"
+                        class="rounded-md ring-1 ring-inset"
+                    >
                         <option>France</option>
                         <option>Belgium</option>
                         <option>Switzerland</option>
@@ -224,7 +241,7 @@ const message = ref("");
                     <Input
                         id="form-postal-code"
                         class="rounded-md ring-1 ring-inset"
-                        value="75001"
+                        default-value="75001"
                     />
                 </Field>
 

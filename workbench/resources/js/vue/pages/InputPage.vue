@@ -63,17 +63,15 @@ const search = ref("");
 
         <DemoSection
             title="v-model"
-            description="Put your own input in the group's default slot to use v-model and native attributes."
+            description="Input supports v-model. Without one, default-value sets the initial value."
         >
             <DemoItem :label="`value: ${JSON.stringify(name)}`">
-                <InputGroup class="w-64 items-center rounded-md ring-1 ring-inset">
-                    <input
-                        v-model="name"
-                        type="text"
-                        placeholder="Type something"
-                        aria-label="Name"
-                    />
-                </InputGroup>
+                <Input
+                    v-model="name"
+                    class="w-64 rounded-md ring-1 ring-inset"
+                    placeholder="Type something"
+                    aria-label="Name"
+                />
             </DemoItem>
         </DemoSection>
 
@@ -151,6 +149,7 @@ const search = ref("");
                 <InputGroup class="w-72 items-center rounded-md ring-1 ring-inset">
                     <template #start>
                         <Select
+                            default-value="🇫🇷 +33"
                             color="transparent"
                             size="sm"
                             class="ml-1 rounded"
@@ -250,7 +249,7 @@ const search = ref("");
                 <Input
                     disabled
                     class="w-48 rounded-md ring-1 ring-inset disabled:opacity-50"
-                    value="Disabled"
+                    default-value="Disabled"
                     aria-label="Disabled"
                 />
             </DemoItem>
@@ -260,7 +259,7 @@ const search = ref("");
                     color="gray"
                     readonly
                     class="w-48 rounded-md ring-1 ring-inset"
-                    value="Read only"
+                    default-value="Read only"
                     aria-label="Read only"
                 />
             </DemoItem>
@@ -269,7 +268,7 @@ const search = ref("");
                 <Input
                     aria-invalid="true"
                     class="w-48 rounded-md ring-1 ring-inset ring-rose-500 outline-rose-500"
-                    value="not-an-email"
+                    default-value="not-an-email"
                     aria-label="Invalid"
                 />
             </DemoItem>
