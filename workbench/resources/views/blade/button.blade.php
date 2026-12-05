@@ -26,7 +26,7 @@
             <x-demo.item :label="$size">
                 <x-kit::button :size="$size" color="white" class="rounded-md ring-1 ring-inset">
                     <x-slot:icon>
-                        <iconify-icon icon="heroicons:sparkles"></iconify-icon>
+                        <iconify-icon icon="lucide:sparkles"></iconify-icon>
                     </x-slot:icon>
                     Button
                 </x-kit::button>
@@ -48,7 +48,7 @@
         <x-demo.item label="icon">
             <x-kit::button color="white" class="rounded-md ring-1 ring-inset">
                 <x-slot:icon>
-                    <iconify-icon icon="heroicons:arrow-down-tray"></iconify-icon>
+                    <iconify-icon icon="lucide:download"></iconify-icon>
                 </x-slot:icon>
                 Download
             </x-kit::button>
@@ -58,7 +58,7 @@
             <x-kit::button color="white" class="rounded-md ring-1 ring-inset">
                 Continue
                 <x-slot:icon-right>
-                    <iconify-icon icon="heroicons:arrow-right"></iconify-icon>
+                    <iconify-icon icon="lucide:arrow-right"></iconify-icon>
                 </x-slot:icon-right>
             </x-kit::button>
         </x-demo.item>
@@ -66,11 +66,11 @@
         <x-demo.item label="both">
             <x-kit::button color="white" class="rounded-md ring-1 ring-inset">
                 <x-slot:icon>
-                    <iconify-icon icon="heroicons:globe-alt"></iconify-icon>
+                    <iconify-icon icon="lucide:globe"></iconify-icon>
                 </x-slot:icon>
                 English
                 <x-slot:icon-right>
-                    <iconify-icon icon="heroicons:chevron-up-down"></iconify-icon>
+                    <iconify-icon icon="lucide:chevrons-up-down"></iconify-icon>
                 </x-slot:icon-right>
             </x-kit::button>
         </x-demo.item>
@@ -78,7 +78,7 @@
         <x-demo.item label="icon only">
             <x-kit::button color="white" class="rounded-md ring-1 ring-inset" aria-label="Edit">
                 <x-slot:icon>
-                    <iconify-icon icon="heroicons:pencil"></iconify-icon>
+                    <iconify-icon icon="lucide:pencil"></iconify-icon>
                 </x-slot:icon>
             </x-kit::button>
         </x-demo.item>
@@ -86,7 +86,7 @@
         <x-demo.item label="icon only, round">
             <x-kit::button color="black" class="rounded-full" aria-label="Add">
                 <x-slot:icon>
-                    <iconify-icon icon="heroicons:plus"></iconify-icon>
+                    <iconify-icon icon="lucide:plus"></iconify-icon>
                 </x-slot:icon>
             </x-kit::button>
         </x-demo.item>
@@ -94,7 +94,7 @@
         <x-demo.item label=':offset="false"'>
             <x-kit::button color="white" :offset="false" class="gap-1 rounded-md ring-1 ring-inset">
                 <x-slot:icon>
-                    <iconify-icon icon="heroicons:arrow-down-tray"></iconify-icon>
+                    <iconify-icon icon="lucide:download"></iconify-icon>
                 </x-slot:icon>
                 Download
             </x-kit::button>
@@ -105,7 +105,7 @@
         <x-demo.item label="dot">
             <x-kit::button color="white" class="rounded-full ring-1 ring-inset" :badge="1" aria-label="Notifications">
                 <x-slot:icon>
-                    <iconify-icon icon="heroicons:bell"></iconify-icon>
+                    <iconify-icon icon="lucide:bell"></iconify-icon>
                 </x-slot:icon>
             </x-kit::button>
         </x-demo.item>
@@ -113,7 +113,7 @@
         <x-demo.item label="count on icon">
             <x-kit::button color="white" size="lg" class="rounded-full ring-1 ring-inset" :badge="4" aria-label="Cart">
                 <x-slot:icon>
-                    <iconify-icon icon="heroicons:shopping-bag"></iconify-icon>
+                    <iconify-icon icon="lucide:shopping-bag"></iconify-icon>
                 </x-slot:icon>
             </x-kit::button>
         </x-demo.item>
@@ -160,7 +160,7 @@
                     x-on:click="loading = true; setTimeout(() => loading = false, 2000)"
                     x-bind:data-loading="loading" x-bind:aria-busy="loading">
                     <x-slot:icon>
-                        <iconify-icon icon="heroicons:paper-airplane"></iconify-icon>
+                        <iconify-icon icon="lucide:send"></iconify-icon>
                     </x-slot:icon>
                     Send
                 </x-kit::button>
@@ -173,7 +173,7 @@
             <x-kit::button tag="a" href="#links-and-tags" color="white" class="rounded-md ring-1 ring-inset">
                 Read the docs
                 <x-slot:icon-right>
-                    <iconify-icon icon="heroicons:arrow-up-right"></iconify-icon>
+                    <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
                 </x-slot:icon-right>
             </x-kit::button>
         </x-demo.item>
@@ -182,7 +182,7 @@
             <x-kit::button tag="a" href="data:text/plain,Invoice" download="invoice.txt" color="white"
                 class="rounded-md ring-1 ring-inset">
                 <x-slot:icon>
-                    <iconify-icon icon="heroicons:document-arrow-down"></iconify-icon>
+                    <iconify-icon icon="lucide:file-down"></iconify-icon>
                 </x-slot:icon>
                 Invoice
             </x-kit::button>
@@ -268,7 +268,7 @@
         </div>
 
         <div class="flex rounded-full bg-gray-100 p-1 *:rounded-full">
-            @foreach (['heroicons:list-bullet' => 'List', 'heroicons:squares-2x2' => 'Grid'] as $icon => $view)
+            @foreach (['lucide:list' => 'List', 'lucide:layout-grid' => 'Grid'] as $icon => $view)
                 <x-kit::button color="transparent" color-checked="black" size="sm" aria-label="{{ $view }}">
                     <x-slot:input>
                         <input type="radio" name="segment-view" value="{{ $view }}" @checked($loop->first) />
@@ -292,7 +292,7 @@
             <x-kit::button color="black">Merge pull request</x-kit::button>
             <x-kit::button color="black" class="border-l border-white/20" aria-label="More merge options">
                 <x-slot:icon>
-                    <iconify-icon icon="heroicons:chevron-down"></iconify-icon>
+                    <iconify-icon icon="lucide:chevron-down"></iconify-icon>
                 </x-slot:icon>
             </x-kit::button>
         </div>
@@ -304,7 +304,7 @@
                 <input type="file" name="upload" multiple />
             </x-slot:input>
             <x-slot:icon>
-                <iconify-icon icon="heroicons:arrow-up-tray"></iconify-icon>
+                <iconify-icon icon="lucide:upload"></iconify-icon>
             </x-slot:icon>
             Select files
         </x-kit::button>
@@ -315,10 +315,10 @@
         <x-kit::button.copy copy="composer require elegantly/blade-kit" tooltip="Copy" tooltip-checked="Copied!"
             color="white" class="rounded-md ring-1 ring-inset">
             <x-slot:icon>
-                <iconify-icon icon="heroicons:clipboard"></iconify-icon>
+                <iconify-icon icon="lucide:clipboard"></iconify-icon>
             </x-slot:icon>
             <x-slot:icon-checked>
-                <iconify-icon icon="heroicons:check"></iconify-icon>
+                <iconify-icon icon="lucide:check"></iconify-icon>
             </x-slot:icon-checked>
             Copy install command
         </x-kit::button.copy>
@@ -326,10 +326,10 @@
         <x-kit::button.copy copy="sk_test_1234" tooltip="Copy key" tooltip-checked="Copied!" color="gray"
             size="sm" class="rounded-md ring-1 ring-inset" aria-label="Copy key">
             <x-slot:icon>
-                <iconify-icon icon="heroicons:clipboard"></iconify-icon>
+                <iconify-icon icon="lucide:clipboard"></iconify-icon>
             </x-slot:icon>
             <x-slot:icon-checked>
-                <iconify-icon icon="heroicons:check"></iconify-icon>
+                <iconify-icon icon="lucide:check"></iconify-icon>
             </x-slot:icon-checked>
         </x-kit::button.copy>
     </x-demo.section>

@@ -70,7 +70,7 @@ function onFiles(event: Event) {
             <DemoItem v-for="s in sizes" :key="s" :label="s">
                 <Button :size="s" color="white" class="rounded-md ring-1 ring-inset">
                     <template #icon>
-                        <iconify-icon icon="heroicons:sparkles"></iconify-icon>
+                        <iconify-icon icon="lucide:sparkles"></iconify-icon>
                     </template>
                     Button
                 </Button>
@@ -97,7 +97,7 @@ function onFiles(event: Event) {
             <DemoItem label="#icon">
                 <Button color="white" class="rounded-md ring-1 ring-inset">
                     <template #icon>
-                        <iconify-icon icon="heroicons:arrow-down-tray"></iconify-icon>
+                        <iconify-icon icon="lucide:download"></iconify-icon>
                     </template>
                     Download
                 </Button>
@@ -107,7 +107,7 @@ function onFiles(event: Event) {
                 <Button color="white" class="rounded-md ring-1 ring-inset">
                     Continue
                     <template #icon-right>
-                        <iconify-icon icon="heroicons:arrow-right"></iconify-icon>
+                        <iconify-icon icon="lucide:arrow-right"></iconify-icon>
                     </template>
                 </Button>
             </DemoItem>
@@ -115,11 +115,11 @@ function onFiles(event: Event) {
             <DemoItem label="both">
                 <Button color="white" class="rounded-md ring-1 ring-inset">
                     <template #icon>
-                        <iconify-icon icon="heroicons:globe-alt"></iconify-icon>
+                        <iconify-icon icon="lucide:globe"></iconify-icon>
                     </template>
                     English
                     <template #icon-right>
-                        <iconify-icon icon="heroicons:chevron-up-down"></iconify-icon>
+                        <iconify-icon icon="lucide:chevrons-up-down"></iconify-icon>
                     </template>
                 </Button>
             </DemoItem>
@@ -127,7 +127,7 @@ function onFiles(event: Event) {
             <DemoItem label="icon only">
                 <Button color="white" class="rounded-md ring-1 ring-inset" aria-label="Edit">
                     <template #icon>
-                        <iconify-icon icon="heroicons:pencil"></iconify-icon>
+                        <iconify-icon icon="lucide:pencil"></iconify-icon>
                     </template>
                 </Button>
             </DemoItem>
@@ -135,7 +135,7 @@ function onFiles(event: Event) {
             <DemoItem label="icon only, round">
                 <Button color="black" class="rounded-full" aria-label="Add">
                     <template #icon>
-                        <iconify-icon icon="heroicons:plus"></iconify-icon>
+                        <iconify-icon icon="lucide:plus"></iconify-icon>
                     </template>
                 </Button>
             </DemoItem>
@@ -143,7 +143,7 @@ function onFiles(event: Event) {
             <DemoItem label=':offset="false"'>
                 <Button color="white" :offset="false" class="gap-1 rounded-md ring-1 ring-inset">
                     <template #icon>
-                        <iconify-icon icon="heroicons:arrow-down-tray"></iconify-icon>
+                        <iconify-icon icon="lucide:download"></iconify-icon>
                     </template>
                     Download
                 </Button>
@@ -162,7 +162,7 @@ function onFiles(event: Event) {
                     aria-label="Notifications"
                 >
                     <template #icon>
-                        <iconify-icon icon="heroicons:bell"></iconify-icon>
+                        <iconify-icon icon="lucide:bell"></iconify-icon>
                     </template>
                 </Button>
             </DemoItem>
@@ -176,7 +176,7 @@ function onFiles(event: Event) {
                     aria-label="Cart"
                 >
                     <template #icon>
-                        <iconify-icon icon="heroicons:shopping-bag"></iconify-icon>
+                        <iconify-icon icon="lucide:shopping-bag"></iconify-icon>
                     </template>
                 </Button>
             </DemoItem>
@@ -225,7 +225,7 @@ function onFiles(event: Event) {
                     @click="send"
                 >
                     <template #icon>
-                        <iconify-icon icon="heroicons:paper-airplane"></iconify-icon>
+                        <iconify-icon icon="lucide:send"></iconify-icon>
                     </template>
                     Send
                 </Button>
@@ -245,7 +245,7 @@ function onFiles(event: Event) {
                 >
                     Read the docs
                     <template #icon-right>
-                        <iconify-icon icon="heroicons:arrow-up-right"></iconify-icon>
+                        <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
                     </template>
                 </Button>
             </DemoItem>
@@ -259,7 +259,7 @@ function onFiles(event: Event) {
                     class="rounded-md ring-1 ring-inset"
                 >
                     <template #icon>
-                        <iconify-icon icon="heroicons:document-arrow-down"></iconify-icon>
+                        <iconify-icon icon="lucide:file-down"></iconify-icon>
                     </template>
                     Invoice
                 </Button>
@@ -385,8 +385,8 @@ function onFiles(event: Event) {
                 <div class="flex rounded-full bg-gray-100 p-1 *:rounded-full">
                     <Button
                         v-for="option in [
-                            { icon: 'heroicons:list-bullet', label: 'List' },
-                            { icon: 'heroicons:squares-2x2', label: 'Grid' },
+                            { icon: 'lucide:list', label: 'List' },
+                            { icon: 'lucide:layout-grid', label: 'Grid' },
                         ]"
                         :key="option.label"
                         color="transparent"
@@ -428,7 +428,7 @@ function onFiles(event: Event) {
                     aria-label="More merge options"
                 >
                     <template #icon>
-                        <iconify-icon icon="heroicons:chevron-down"></iconify-icon>
+                        <iconify-icon icon="lucide:chevron-down"></iconify-icon>
                     </template>
                 </Button>
             </div>
@@ -444,7 +444,7 @@ function onFiles(event: Event) {
                         <input type="file" name="upload" multiple @change="onFiles" />
                     </template>
                     <template #icon>
-                        <iconify-icon icon="heroicons:arrow-up-tray"></iconify-icon>
+                        <iconify-icon icon="lucide:upload"></iconify-icon>
                     </template>
                     Select files
                 </Button>
@@ -462,7 +462,7 @@ function onFiles(event: Event) {
             >
                 <template #icon="{ copied }">
                     <iconify-icon
-                        :icon="copied ? 'heroicons:check' : 'heroicons:clipboard'"
+                        :icon="copied ? 'lucide:check' : 'lucide:clipboard'"
                     ></iconify-icon>
                 </template>
                 Copy install command
@@ -478,7 +478,7 @@ function onFiles(event: Event) {
             >
                 <template #icon="{ copied }">
                     <iconify-icon
-                        :icon="copied ? 'heroicons:check' : 'heroicons:clipboard'"
+                        :icon="copied ? 'lucide:check' : 'lucide:clipboard'"
                     ></iconify-icon>
                 </template>
                 <template #tooltip="{ copied }">{{ copied ? "Copied!" : "Copy key" }}</template>

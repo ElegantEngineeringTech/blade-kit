@@ -78,7 +78,7 @@ export default function Demo() {
                 <div className="flex grow flex-col items-center justify-center gap-2 border-b border-gray-200">
                     <Alert
                         className="rounded-md shadow-sm"
-                        icon={<iconify-icon icon="heroicons:check" />}
+                        icon={<iconify-icon icon="lucide:check" />}
                     >
                         Aliquip deserunt exercitation laboris culpa est do.
                     </Alert>
@@ -100,7 +100,7 @@ export default function Demo() {
                     <Tag
                         color="white"
                         className="rounded-full ring-1 ring-inset"
-                        icon={<iconify-icon icon="heroicons:check" />}
+                        icon={<iconify-icon icon="lucide:check" />}
                         button={
                             <Button color="white" size="2xs">
                                 x

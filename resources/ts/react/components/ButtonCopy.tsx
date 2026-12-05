@@ -3,7 +3,7 @@ import Button from "./Button";
 import Tooltip from "./Tooltip";
 
 type ButtonCopyProps = Omit<ComponentProps<typeof Button>, "icon" | "iconRight"> & {
-    copy?: string;
+    copy?: string | (() => string);
     icon?: (copied: boolean) => ReactNode;
     iconRight?: (copied: boolean) => ReactNode;
     tooltip?: (copied: boolean) => ReactNode;
@@ -21,10 +21,11 @@ export default function ButtonCopy({
 
     const onCopy = (event: MouseEvent<HTMLButtonElement | HTMLLabelElement>) => {
         onClick?.(event);
-        if (copy) {
+        const value = typeof copy === "function" ? copy() : copy;
+        if (value) {
             setCopied(true);
             window.setTimeout(() => setCopied(false), 2000);
-            navigator.clipboard.writeText(copy);
+            navigator.clipboard.writeText(value); // requires https
         }
     };
 

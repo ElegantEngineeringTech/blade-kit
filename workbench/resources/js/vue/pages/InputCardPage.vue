@@ -12,8 +12,8 @@ const shippings = [
 const shipping = ref("Standard");
 
 const addons = [
-    { icon: "heroicons:shield-check", name: "Insurance" },
-    { icon: "heroicons:gift", name: "Gift wrap" },
+    { icon: "lucide:shield-check", name: "Insurance" },
+    { icon: "lucide:gift", name: "Gift wrap" },
     { icon: "lucide:leaf", name: "Carbon offset" },
 ];
 

@@ -19,7 +19,7 @@
                 <div class="flex flex-wrap items-center justify-center gap-2">
                     <x-kit::button color="black" class="rounded-md ring-1 ring-inset">
                         <x-slot:icon>
-                            <iconify-icon icon="heroicons:plus"></iconify-icon>
+                            <iconify-icon icon="lucide:plus"></iconify-icon>
                         </x-slot:icon>
                         New project
                     </x-kit::button>
@@ -32,7 +32,7 @@
                 <div class="flex flex-wrap items-center justify-center gap-2">
                     <x-kit::button color="rose-light" size="sm" class="rounded-md ring-1 ring-inset">
                         <x-slot:icon>
-                            <iconify-icon icon="heroicons:trash"></iconify-icon>
+                            <iconify-icon icon="lucide:trash-2"></iconify-icon>
                         </x-slot:icon>
                         Delete
                     </x-kit::button>
@@ -44,7 +44,7 @@
                     <x-kit::button color="white" size="sm" class="rounded-full ring-1 ring-inset" tooltip="Settings"
                         aria-label="Settings">
                         <x-slot:icon>
-                            <iconify-icon icon="heroicons:cog-6-tooth"></iconify-icon>
+                            <iconify-icon icon="lucide:settings"></iconify-icon>
                         </x-slot:icon>
                     </x-kit::button>
                 </div>
@@ -56,7 +56,7 @@
                         x-on:click="toggle" x-bind:aria-expanded="open">
                         Options
                         <x-slot:icon-right>
-                            <iconify-icon icon="heroicons:chevron-down"></iconify-icon>
+                            <iconify-icon icon="lucide:chevron-down"></iconify-icon>
                         </x-slot:icon-right>
                     </x-kit::button>
 
@@ -67,21 +67,21 @@
                             <x-kit::button size="sm" color="transparent" class="w-full rounded-md hover:bg-gray-100"
                                 x-on:click="hide">
                                 <x-slot:icon>
-                                    <iconify-icon icon="heroicons:pencil-square"></iconify-icon>
+                                    <iconify-icon icon="lucide:square-pen"></iconify-icon>
                                 </x-slot:icon>
                                 Edit
                             </x-kit::button>
                             <x-kit::button size="sm" color="transparent" class="w-full rounded-md hover:bg-gray-100"
                                 x-on:click="hide">
                                 <x-slot:icon>
-                                    <iconify-icon icon="heroicons:document-duplicate"></iconify-icon>
+                                    <iconify-icon icon="lucide:copy"></iconify-icon>
                                 </x-slot:icon>
                                 Duplicate
                             </x-kit::button>
                             <x-kit::button size="sm" color="transparent"
                                 class="w-full rounded-md text-rose-600 hover:bg-rose-50" x-on:click="hide">
                                 <x-slot:icon>
-                                    <iconify-icon icon="heroicons:trash"></iconify-icon>
+                                    <iconify-icon icon="lucide:trash-2"></iconify-icon>
                                 </x-slot:icon>
                                 Delete
                             </x-kit::button>
@@ -99,7 +99,7 @@
                                     {{ $question }}
                                     <x-slot:icon-right class="ml-auto transition-transform"
                                         x-bind:class="expanded && 'rotate-180'">
-                                        <iconify-icon icon="heroicons:chevron-down"></iconify-icon>
+                                        <iconify-icon icon="lucide:chevron-down"></iconify-icon>
                                     </x-slot:icon-right>
                                 </x-kit::accordion.button>
                             </x-slot:button>
@@ -113,7 +113,7 @@
             <x-demo.cell title="Input" :href="route('blade.show', 'input')">
                 <x-kit::input color="white" class="w-full max-w-64 items-center rounded-md ring-1 ring-inset">
                     <x-kit::input.icon>
-                        <iconify-icon icon="heroicons:magnifying-glass"></iconify-icon>
+                        <iconify-icon icon="lucide:search"></iconify-icon>
                     </x-kit::input.icon>
 
                     <input type="search" placeholder="Search" aria-label="Search" />
@@ -226,14 +226,14 @@
             <x-demo.cell title="Alert" :href="route('blade.show', 'alert')">
                 <x-kit::alert color="emerald-light" size="base" class="w-full rounded-md">
                     <x-slot:icon>
-                        <iconify-icon icon="heroicons:check-circle"></iconify-icon>
+                        <iconify-icon icon="lucide:circle-check"></iconify-icon>
                     </x-slot:icon>
                     Your changes have been saved.
                 </x-kit::alert>
 
                 <x-kit::alert color="rose-light" size="base" class="w-full rounded-md">
                     <x-slot:icon>
-                        <iconify-icon icon="heroicons:exclamation-triangle"></iconify-icon>
+                        <iconify-icon icon="lucide:triangle-alert"></iconify-icon>
                     </x-slot:icon>
                     Payment failed. Please update your card.
                 </x-kit::alert>
@@ -244,7 +244,7 @@
                     <x-kit::button color="white" class="rounded-full ring-1 ring-inset" :badge="1"
                         aria-label="Notifications (unread)">
                         <x-slot:icon>
-                            <iconify-icon icon="heroicons:bell"></iconify-icon>
+                            <iconify-icon icon="lucide:bell"></iconify-icon>
                         </x-slot:icon>
                     </x-kit::button>
 
@@ -261,14 +261,14 @@
                     <x-kit::tag color="rose-light" class="rounded-full">Failed</x-kit::tag>
                     <x-kit::tag color="white" class="rounded-full ring-1 ring-inset">
                         <x-slot:icon>
-                            <iconify-icon icon="heroicons:hashtag"></iconify-icon>
+                            <iconify-icon icon="lucide:hash"></iconify-icon>
                         </x-slot:icon>
                         design
                         <x-slot:button>
                             <x-kit::button color="transparent" size="2xs" class="rounded-full hover:bg-gray-100"
                                 aria-label="Remove design">
                                 <x-slot:icon>
-                                    <iconify-icon icon="heroicons:x-mark"></iconify-icon>
+                                    <iconify-icon icon="lucide:x"></iconify-icon>
                                 </x-slot:icon>
                             </x-kit::button>
                         </x-slot:button>

@@ -93,7 +93,7 @@
 
     <x-demo.section title="Bound to a value" description="The container is x-modelable, so x-model on it syncs with outer state.">
         <div class="flex w-full max-w-sm items-center gap-4" x-data="{ volume: 40 }">
-            <iconify-icon icon="heroicons:speaker-wave" class="text-xl text-gray-500"></iconify-icon>
+            <iconify-icon icon="lucide:volume-2" class="text-xl text-gray-500"></iconify-icon>
             <x-kit::range.container class="grow rounded-full" x-model="volume">
                 <x-kit::range min="0" max="100" value="40" class="w-full" x-model="value" x-ref="input"
                     aria-label="Volume" />

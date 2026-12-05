@@ -25,7 +25,7 @@
             <x-demo.item :label="$size">
                 <x-kit::tag :size="$size" color="sky-light" class="rounded-md">
                     <x-slot:icon>
-                        <iconify-icon icon="heroicons:tag"></iconify-icon>
+                        <iconify-icon icon="lucide:tag"></iconify-icon>
                     </x-slot:icon>
                     Tag
                 </x-kit::tag>
@@ -45,7 +45,7 @@
         <x-demo.item label="icon">
             <x-kit::tag color="emerald-light" class="rounded-full">
                 <x-slot:icon>
-                    <iconify-icon icon="heroicons:check-circle"></iconify-icon>
+                    <iconify-icon icon="lucide:circle-check"></iconify-icon>
                 </x-slot:icon>
                 Paid
             </x-kit::tag>
@@ -55,7 +55,7 @@
             <x-kit::tag color="white" class="rounded-full ring-1 ring-inset">
                 Sort
                 <x-slot:icon-right>
-                    <iconify-icon icon="heroicons:arrows-up-down"></iconify-icon>
+                    <iconify-icon icon="lucide:arrow-up-down"></iconify-icon>
                 </x-slot:icon-right>
             </x-kit::tag>
         </x-demo.item>
@@ -72,7 +72,7 @@
         <x-demo.item label="unoffset">
             <x-kit::tag color="emerald-light" unoffset class="rounded-full">
                 <x-slot:icon>
-                    <iconify-icon icon="heroicons:check-circle"></iconify-icon>
+                    <iconify-icon icon="lucide:circle-check"></iconify-icon>
                 </x-slot:icon>
                 Paid
             </x-kit::tag>
@@ -88,7 +88,7 @@
                         <x-kit::button color="transparent" size="xs" class="rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-900"
                             x-on:click="tags = tags.filter((t) => t !== tag)" x-bind:aria-label="'Remove ' + tag">
                             <x-slot:icon>
-                                <iconify-icon icon="heroicons:x-mark"></iconify-icon>
+                                <iconify-icon icon="lucide:x"></iconify-icon>
                             </x-slot:icon>
                         </x-kit::button>
                     </x-slot:button>
@@ -105,7 +105,7 @@
         <div class="flex w-48 gap-2 rounded-md border border-dashed border-gray-300 p-2">
             <x-kit::tag color="purple-light" truncate class="min-w-0 rounded-md">
                 <x-slot:icon>
-                    <iconify-icon icon="heroicons:document"></iconify-icon>
+                    <iconify-icon icon="lucide:file"></iconify-icon>
                 </x-slot:icon>
                 quarterly-report-final-v3.pdf
             </x-kit::tag>
@@ -118,7 +118,7 @@
         </x-kit::tag>
         <x-kit::tag color="amber-light" tooltip="Waiting for review since 2 days" class="rounded-md">
             <x-slot:icon>
-                <iconify-icon icon="heroicons:clock"></iconify-icon>
+                <iconify-icon icon="lucide:clock"></iconify-icon>
             </x-slot:icon>
             Pending
         </x-kit::tag>

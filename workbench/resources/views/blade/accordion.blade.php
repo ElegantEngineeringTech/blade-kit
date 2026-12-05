@@ -16,7 +16,7 @@
                 <x-kit::accordion.button color="transparent" class="w-full font-semibold">
                     Shipping details
                     <x-slot:icon-right class="ml-auto transition-transform" x-bind:class="expanded && 'rotate-180'">
-                        <iconify-icon icon="heroicons:chevron-down"></iconify-icon>
+                        <iconify-icon icon="lucide:chevron-down"></iconify-icon>
                     </x-slot:icon-right>
                 </x-kit::accordion.button>
             </x-slot:button>
@@ -33,7 +33,7 @@
                 <x-kit::accordion.button color="transparent" class="w-full font-semibold">
                     Order summary
                     <x-slot:icon-right class="ml-auto transition-transform" x-bind:class="expanded && 'rotate-180'">
-                        <iconify-icon icon="heroicons:chevron-down"></iconify-icon>
+                        <iconify-icon icon="lucide:chevron-down"></iconify-icon>
                     </x-slot:icon-right>
                 </x-kit::accordion.button>
             </x-slot:button>
@@ -57,8 +57,8 @@
                         <x-kit::accordion.button color="transparent" size="lg" class="w-full text-left font-semibold">
                             {{ $question }}
                             <x-slot:icon-right class="ml-auto">
-                                <iconify-icon icon="heroicons:plus" x-show="!expanded"></iconify-icon>
-                                <iconify-icon icon="heroicons:minus" x-show="expanded" x-cloak></iconify-icon>
+                                <iconify-icon icon="lucide:plus" x-show="!expanded"></iconify-icon>
+                                <iconify-icon icon="lucide:minus" x-show="expanded" x-cloak></iconify-icon>
                             </x-slot:icon-right>
                         </x-kit::accordion.button>
                     </x-slot:button>
@@ -71,7 +71,7 @@
 
     <x-demo.section title="Separated cards" description="Same component, styled as individual cards with a leading icon.">
         <div class="flex w-full max-w-xl flex-col gap-2">
-            @foreach (['heroicons:user' => 'Account', 'heroicons:bell' => 'Notifications', 'heroicons:lock-closed' => 'Privacy'] as $icon => $title)
+            @foreach (['lucide:user' => 'Account', 'lucide:bell' => 'Notifications', 'lucide:lock' => 'Privacy'] as $icon => $title)
                 <x-kit::accordion class="rounded-lg bg-white shadow-sm ring-1 ring-gray-200" :expanded="$loop->first">
                     <x-slot:button>
                         <x-kit::accordion.button color="transparent" class="w-full rounded-lg font-semibold">
@@ -81,7 +81,7 @@
                             {{ $title }}
                             <x-slot:icon-right class="ml-auto text-gray-400 transition-transform"
                                 x-bind:class="expanded && 'rotate-90'">
-                                <iconify-icon icon="heroicons:chevron-right"></iconify-icon>
+                                <iconify-icon icon="lucide:chevron-right"></iconify-icon>
                             </x-slot:icon-right>
                         </x-kit::accordion.button>
                     </x-slot:button>

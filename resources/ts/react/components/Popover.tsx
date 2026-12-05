@@ -6,99 +6,128 @@ import {
     useDismiss,
     useFloating,
     useInteractions,
-    useRole,
+    type FlipOptions,
+    type OffsetOptions,
     type Placement,
+    type ShiftOptions,
 } from "@floating-ui/react";
-import { createFocusTrap, type FocusTrap } from "focus-trap";
+import { createFocusTrap } from "focus-trap";
 import { createPortal } from "react-dom";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type HTMLAttributes, type ReactNode } from "react";
 import clsx from "clsx";
+import { useControllableState } from "./utils";
 
-type RenderProps = {
+export type PopoverRenderProps = {
     trigger: Record<string, unknown>;
     show: () => void;
     hide: () => void;
     toggle: () => void;
     open: boolean;
 };
-type PopoverProps = {
-    children: (props: RenderProps) => ReactNode;
-    popover: (props: Omit<RenderProps, "trigger">) => ReactNode;
+
+// Like Vue's inheritAttrs: false, other attributes go to the floating element.
+export type PopoverProps = Omit<HTMLAttributes<HTMLDivElement>, "children" | "role" | "popover"> & {
+    children: (props: PopoverRenderProps) => ReactNode;
+    popover: (props: Omit<PopoverRenderProps, "trigger">) => ReactNode;
+    open?: boolean;
+    defaultOpen?: boolean;
+    onOpenChange?: (open: boolean) => void;
     trap?: boolean;
     placement?: Placement;
-    offset?: number;
+    offset?: OffsetOptions;
+    flip?: FlipOptions;
+    shift?: ShiftOptions;
     animation?: false | string;
     backdrop?: boolean;
     role?: "dialog" | "menu" | "tooltip" | "listbox";
-    className?: string;
 };
 
 export default function Popover({
     children,
     popover,
+    open: openProp,
+    defaultOpen = false,
+    onOpenChange,
     trap = true,
     placement: requestedPlacement = "bottom",
-    offset: offsetValue = 4,
+    offset: offsetOptions = 4,
+    flip: flipOptions,
+    shift: shiftOptions,
     animation = "default",
     backdrop = true,
     role = "dialog",
     className,
+    style,
+    ...attributes
 }: PopoverProps) {
     const id = useId();
-    const [open, setOpen] = useState(false);
+    const [open, setOpen] = useControllableState(openProp, defaultOpen, onOpenChange);
     const [floatingElement, setFloatingElement] = useState<HTMLDivElement | null>(null);
-    const focusTrap = useRef<FocusTrap | null>(null);
-    const floating = useFloating({
+
+    const { refs, context, floatingStyles, placement, isPositioned } = useFloating({
         open,
-        onOpenChange: setOpen,
+        onOpenChange: (next) => setOpen(next),
         placement: requestedPlacement,
-        middleware: [offset(offsetValue), flip({ crossAxis: false }), shift()],
+        middleware: [
+            offset(offsetOptions),
+            flip({ crossAxis: false, ...flipOptions }),
+            shift(shiftOptions),
+        ],
         whileElementsMounted: autoUpdate,
     });
-    const dismiss = useDismiss(floating.context, { outsidePress: true, escapeKey: true });
-    const roleProps = useRole(floating.context, { role });
-    const { getReferenceProps, getFloatingProps } = useInteractions([dismiss, roleProps]);
+
+    // Closes on Escape and on a press outside both the popover and its trigger.
+    const dismiss = useDismiss(context);
+    const { getReferenceProps, getFloatingProps } = useInteractions([dismiss]);
+
     const setFloating = (element: HTMLDivElement | null) => {
-        floating.refs.setFloating(element);
+        refs.setFloating(element);
         setFloatingElement(element);
     };
+
     const show = () => setOpen(true);
     const hide = () => setOpen(false);
-    const toggle = () => setOpen((value) => !value);
+    const toggle = () => setOpen(!open);
 
+    // Trap focus only once positioned, so focusing the first element cannot
+    // scroll the page to where the popover sat before floating-ui placed it.
     useEffect(() => {
-        if (!open) return;
-        if (trap && floatingElement) {
-            focusTrap.current = createFocusTrap(floatingElement, { allowOutsideClick: true });
-            focusTrap.current.activate();
-        }
+        if (!trap || !isPositioned || !floatingElement) return;
+
+        const focusTrap = createFocusTrap(floatingElement, {
+            allowOutsideClick: true,
+            // Without it, a popover with nothing focusable inside throws.
+            fallbackFocus: floatingElement,
+        });
+        focusTrap.activate();
+
         return () => {
-            focusTrap.current?.deactivate();
+            focusTrap.deactivate();
         };
-    }, [floatingElement, open, trap]);
+    }, [floatingElement, isPositioned, trap]);
 
     const triggerAttrs = getReferenceProps({
-        ref: floating.refs.setReference,
-        ...(role === "tooltip" ? { "aria-describedby": open ? id : undefined } : {}),
+        ref: refs.setReference,
+        ...(role === "tooltip"
+            ? { "aria-describedby": open ? id : undefined }
+            : { "aria-haspopup": role, "aria-expanded": open, "aria-controls": id }),
     });
-
-    const renderProps = { trigger: triggerAttrs, show, hide, toggle, open };
 
     return (
         <>
-            {children(renderProps)}
+            {children({ trigger: triggerAttrs, show, hide, toggle, open })}
             {open &&
                 createPortal(
                     <>
                         {backdrop && <div className="el-popover-backdrop" />}
                         <div
+                            {...getFloatingProps(attributes)}
                             ref={setFloating}
                             className={clsx("el-popover", className)}
                             id={id}
                             role={role}
-                            {...getFloatingProps()}
-                            style={floating.floatingStyles}
-                            data-placement={floating.placement}
+                            style={{ ...style, ...floatingStyles }}
+                            data-placement={placement}
                             data-animation={animation || undefined}
                         >
                             {popover({ show, hide, toggle, open })}

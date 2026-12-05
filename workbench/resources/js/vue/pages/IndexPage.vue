@@ -73,7 +73,7 @@ const plans = [
                 <div class="flex flex-wrap items-center justify-center gap-2">
                     <Button color="black" class="rounded-md ring-1 ring-inset">
                         <template #icon>
-                            <iconify-icon icon="heroicons:plus"></iconify-icon>
+                            <iconify-icon icon="lucide:plus"></iconify-icon>
                         </template>
                         New project
                     </Button>
@@ -83,7 +83,7 @@ const plans = [
                 <div class="flex flex-wrap items-center justify-center gap-2">
                     <Button color="rose-light" size="sm" class="rounded-md ring-1 ring-inset">
                         <template #icon>
-                            <iconify-icon icon="heroicons:trash"></iconify-icon>
+                            <iconify-icon icon="lucide:trash-2"></iconify-icon>
                         </template>
                         Delete
                     </Button>
@@ -99,7 +99,7 @@ const plans = [
                     >
                         <template #icon="{ copied }">
                             <iconify-icon
-                                :icon="copied ? 'heroicons:check' : 'heroicons:clipboard'"
+                                :icon="copied ? 'lucide:check' : 'lucide:clipboard'"
                             ></iconify-icon>
                         </template>
                         <template #tooltip="{ copied }">{{ copied ? "Copied!" : "Copy" }}</template>
@@ -118,7 +118,7 @@ const plans = [
                         >
                             Options
                             <template #icon-right>
-                                <iconify-icon icon="heroicons:chevron-down"></iconify-icon>
+                                <iconify-icon icon="lucide:chevron-down"></iconify-icon>
                             </template>
                         </Button>
                     </template>
@@ -129,8 +129,8 @@ const plans = [
                         >
                             <Button
                                 v-for="item in [
-                                    { icon: 'heroicons:pencil-square', label: 'Edit' },
-                                    { icon: 'heroicons:document-duplicate', label: 'Duplicate' },
+                                    { icon: 'lucide:square-pen', label: 'Edit' },
+                                    { icon: 'lucide:copy', label: 'Duplicate' },
                                 ]"
                                 :key="item.label"
                                 size="sm"
@@ -152,7 +152,7 @@ const plans = [
                                 @click="hide"
                             >
                                 <template #icon>
-                                    <iconify-icon icon="heroicons:trash"></iconify-icon>
+                                    <iconify-icon icon="lucide:trash-2"></iconify-icon>
                                 </template>
                                 Delete
                             </Button>
@@ -199,7 +199,7 @@ const plans = [
                                 {{ item.question }}
                                 <template #icon-right="{ expanded }">
                                     <iconify-icon
-                                        icon="heroicons:chevron-down"
+                                        icon="lucide:chevron-down"
                                         class="transition-transform"
                                         :class="{ 'rotate-180': expanded }"
                                     ></iconify-icon>
@@ -215,7 +215,7 @@ const plans = [
             <DemoCell title="Input" :href="url('input')">
                 <InputGroup class="w-full max-w-64 items-center rounded-md ring-1 ring-inset">
                     <InputIcon>
-                        <iconify-icon icon="heroicons:magnifying-glass"></iconify-icon>
+                        <iconify-icon icon="lucide:search"></iconify-icon>
                     </InputIcon>
                     <input type="search" placeholder="Search" aria-label="Search" />
                     <template #end>
@@ -350,14 +350,14 @@ const plans = [
             <DemoCell title="Alert" :href="url('alert')">
                 <Alert color="emerald-light" size="base" class="w-full rounded-md">
                     <template #icon>
-                        <iconify-icon icon="heroicons:check-circle"></iconify-icon>
+                        <iconify-icon icon="lucide:circle-check"></iconify-icon>
                     </template>
                     Your changes have been saved.
                 </Alert>
 
                 <Alert color="rose-light" size="base" class="w-full rounded-md">
                     <template #icon>
-                        <iconify-icon icon="heroicons:exclamation-triangle"></iconify-icon>
+                        <iconify-icon icon="lucide:triangle-alert"></iconify-icon>
                     </template>
                     Payment failed. Please update your card.
                 </Alert>
@@ -372,7 +372,7 @@ const plans = [
                         aria-label="Notifications (unread)"
                     >
                         <template #icon>
-                            <iconify-icon icon="heroicons:bell"></iconify-icon>
+                            <iconify-icon icon="lucide:bell"></iconify-icon>
                         </template>
                     </Button>
 
@@ -389,7 +389,7 @@ const plans = [
                     <Tag color="rose-light" class="rounded-full">Failed</Tag>
                     <Tag color="white" class="rounded-full ring-1 ring-inset">
                         <template #icon>
-                            <iconify-icon icon="heroicons:hashtag"></iconify-icon>
+                            <iconify-icon icon="lucide:hash"></iconify-icon>
                         </template>
                         design
                         <template #button>
@@ -400,7 +400,7 @@ const plans = [
                                 aria-label="Remove design"
                             >
                                 <template #icon>
-                                    <iconify-icon icon="heroicons:x-mark"></iconify-icon>
+                                    <iconify-icon icon="lucide:x"></iconify-icon>
                                 </template>
                             </Button>
                         </template>

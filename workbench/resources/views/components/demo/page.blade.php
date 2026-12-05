@@ -17,7 +17,7 @@
 
         <aside class="sticky top-0 hidden h-screen w-56 shrink-0 flex-col gap-4 overflow-y-auto border-r border-gray-200 p-3 md:flex">
             <a href="{{ route('blade.index') }}" class="flex items-center gap-2 px-3 py-2 font-semibold">
-                <iconify-icon icon="heroicons:arrow-left"></iconify-icon>
+                <iconify-icon icon="lucide:arrow-left"></iconify-icon>
                 Blade Kit
             </a>
 
@@ -43,7 +43,7 @@
                 <x-kit::button tag="a" :href="route('blade.index')" color="white" size="sm"
                     class="rounded-md ring-1 ring-inset" aria-label="All components">
                     <x-slot:icon>
-                        <iconify-icon icon="heroicons:arrow-left"></iconify-icon>
+                        <iconify-icon icon="lucide:arrow-left"></iconify-icon>
                     </x-slot:icon>
                 </x-kit::button>
 
@@ -82,7 +82,7 @@
                     <x-kit::button tag="a" :href="route('blade.show', $previous)" color="white"
                         class="rounded-md ring-1 ring-inset">
                         <x-slot:icon>
-                            <iconify-icon icon="heroicons:arrow-left"></iconify-icon>
+                            <iconify-icon icon="lucide:arrow-left"></iconify-icon>
                         </x-slot:icon>
                         {{ $demoComponents[$previous] }}
                     </x-kit::button>
@@ -95,7 +95,7 @@
                         class="rounded-md ring-1 ring-inset">
                         {{ $demoComponents[$next] }}
                         <x-slot:icon-right>
-                            <iconify-icon icon="heroicons:arrow-right"></iconify-icon>
+                            <iconify-icon icon="lucide:arrow-right"></iconify-icon>
                         </x-slot:icon-right>
                     </x-kit::button>
                 @endif

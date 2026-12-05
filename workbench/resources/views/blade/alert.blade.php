@@ -1,12 +1,12 @@
 @php
     $light = [
-        'sky-light' => ['heroicons:information-circle', 'A new version is available.'],
-        'emerald-light' => ['heroicons:check-circle', 'Your changes have been saved.'],
-        'amber-light' => ['heroicons:exclamation-triangle', 'Your trial ends in 3 days.'],
-        'rose-light' => ['heroicons:x-circle', 'We could not process your payment.'],
-        'purple-light' => ['heroicons:sparkles', 'Try the new AI assistant.'],
-        'yellow-light' => ['heroicons:light-bulb', 'Tip: press ⌘K to search.'],
-        'gray-light' => ['heroicons:archive-box', 'This project is archived.'],
+        'sky-light' => ['lucide:info', 'A new version is available.'],
+        'emerald-light' => ['lucide:circle-check', 'Your changes have been saved.'],
+        'amber-light' => ['lucide:triangle-alert', 'Your trial ends in 3 days.'],
+        'rose-light' => ['lucide:circle-x', 'We could not process your payment.'],
+        'purple-light' => ['lucide:sparkles', 'Try the new AI assistant.'],
+        'yellow-light' => ['lucide:lightbulb', 'Tip: press ⌘K to search.'],
+        'gray-light' => ['lucide:archive', 'This project is archived.'],
     ];
     $solid = ['sky', 'emerald', 'amber', 'rose', 'purple', 'black', 'white', 'gray'];
     $sizes = ['2xs', 'xs', 'sm', 'base', 'lg', 'xl'];
@@ -34,7 +34,7 @@
             @foreach ($solid as $color)
                 <x-kit::alert :color="$color" size="base" class="rounded-md ring-1 ring-inset">
                     <x-slot:icon>
-                        <iconify-icon icon="heroicons:bell-alert"></iconify-icon>
+                        <iconify-icon icon="lucide:bell-ring"></iconify-icon>
                     </x-slot:icon>
                     {{ $color }}
                 </x-kit::alert>
@@ -47,7 +47,7 @@
             @foreach ($sizes as $size)
                 <x-kit::alert :size="$size" class="rounded-md">
                     <x-slot:icon>
-                        <iconify-icon icon="heroicons:information-circle"></iconify-icon>
+                        <iconify-icon icon="lucide:info"></iconify-icon>
                     </x-slot:icon>
                     Size {{ $size }}
                 </x-kit::alert>
@@ -64,7 +64,7 @@
     <x-demo.section title="Title, description and actions" description="The content is a slot: compose freely. Links are underlined automatically.">
         <x-kit::alert color="amber-light" class="w-full rounded-lg ring-1 ring-inset">
             <x-slot:icon>
-                <iconify-icon icon="heroicons:exclamation-triangle"></iconify-icon>
+                <iconify-icon icon="lucide:triangle-alert"></iconify-icon>
             </x-slot:icon>
             <div class="flex grow flex-col gap-1">
                 <p class="font-semibold">Your subscription is about to expire</p>
@@ -81,13 +81,13 @@
         <div class="w-full" x-data="{ open: true }">
             <x-kit::alert color="sky-light" class="items-center rounded-md" x-show="open" x-transition.opacity>
                 <x-slot:icon>
-                    <iconify-icon icon="heroicons:information-circle"></iconify-icon>
+                    <iconify-icon icon="lucide:info"></iconify-icon>
                 </x-slot:icon>
                 <span class="grow">You can dismiss this message.</span>
                 <x-kit::button size="xs" color="transparent" class="-my-1 rounded-md hover:bg-sky-400/20"
                     x-on:click="open = false" aria-label="Dismiss">
                     <x-slot:icon>
-                        <iconify-icon icon="heroicons:x-mark"></iconify-icon>
+                        <iconify-icon icon="lucide:x"></iconify-icon>
                     </x-slot:icon>
                 </x-kit::button>
             </x-kit::alert>

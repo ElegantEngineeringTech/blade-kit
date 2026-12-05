@@ -22,9 +22,9 @@ function submit() {
 }
 
 const toolbar = [
-    { icon: "heroicons:paper-clip", label: "Attach" },
-    { icon: "heroicons:face-smile", label: "Emoji" },
-    { icon: "heroicons:at-symbol", label: "Mention" },
+    { icon: "lucide:paperclip", label: "Attach" },
+    { icon: "lucide:smile", label: "Emoji" },
+    { icon: "lucide:at-sign", label: "Mention" },
 ];
 </script>
 

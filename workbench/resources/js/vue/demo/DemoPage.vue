@@ -29,7 +29,7 @@ function navigate(event: Event) {
             class="sticky top-0 hidden h-screen w-56 shrink-0 flex-col gap-4 overflow-y-auto border-r border-gray-200 p-3 md:flex"
         >
             <a :href="url()" class="flex items-center gap-2 px-3 py-2 font-semibold">
-                <iconify-icon icon="heroicons:arrow-left"></iconify-icon>
+                <iconify-icon icon="lucide:arrow-left"></iconify-icon>
                 Blade Kit · Vue
             </a>
 
@@ -66,7 +66,7 @@ function navigate(event: Event) {
                     aria-label="All components"
                 >
                     <template #icon>
-                        <iconify-icon icon="heroicons:arrow-left"></iconify-icon>
+                        <iconify-icon icon="lucide:arrow-left"></iconify-icon>
                     </template>
                 </Button>
 
@@ -121,7 +121,7 @@ function navigate(event: Event) {
                     class="rounded-md ring-1 ring-inset"
                 >
                     <template #icon>
-                        <iconify-icon icon="heroicons:arrow-left"></iconify-icon>
+                        <iconify-icon icon="lucide:arrow-left"></iconify-icon>
                     </template>
                     {{ previous.name }}
                 </Button>
@@ -136,7 +136,7 @@ function navigate(event: Event) {
                 >
                     {{ next.name }}
                     <template #icon-right>
-                        <iconify-icon icon="heroicons:arrow-right"></iconify-icon>
+                        <iconify-icon icon="lucide:arrow-right"></iconify-icon>
                     </template>
                 </Button>
             </footer>

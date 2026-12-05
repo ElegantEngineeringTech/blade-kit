@@ -99,7 +99,7 @@ const unread = ref(3);
                         @click="unread--"
                     >
                         <template #icon>
-                            <iconify-icon icon="heroicons:minus"></iconify-icon>
+                            <iconify-icon icon="lucide:minus"></iconify-icon>
                         </template>
                     </Button>
                     <Badge :count="unread" :max="9" />
@@ -111,7 +111,7 @@ const unread = ref(3);
                         @click="unread++"
                     >
                         <template #icon>
-                            <iconify-icon icon="heroicons:plus"></iconify-icon>
+                            <iconify-icon icon="lucide:plus"></iconify-icon>
                         </template>
                     </Button>
                 </div>
@@ -130,7 +130,7 @@ const unread = ref(3);
                     aria-label="Notifications"
                 >
                     <template #icon>
-                        <iconify-icon icon="heroicons:bell"></iconify-icon>
+                        <iconify-icon icon="lucide:bell"></iconify-icon>
                     </template>
                 </Button>
             </DemoItem>
@@ -144,7 +144,7 @@ const unread = ref(3);
                     aria-label="Messages"
                 >
                     <template #icon>
-                        <iconify-icon icon="heroicons:chat-bubble-left-right"></iconify-icon>
+                        <iconify-icon icon="lucide:messages-square"></iconify-icon>
                     </template>
                 </Button>
             </DemoItem>
@@ -168,7 +168,7 @@ const unread = ref(3);
 
             <div class="relative">
                 <span class="flex size-12 items-center justify-center rounded-lg bg-gray-200">
-                    <iconify-icon icon="heroicons:shopping-cart" class="text-2xl"></iconify-icon>
+                    <iconify-icon icon="lucide:shopping-cart" class="text-2xl"></iconify-icon>
                 </span>
                 <Badge
                     :count="3"

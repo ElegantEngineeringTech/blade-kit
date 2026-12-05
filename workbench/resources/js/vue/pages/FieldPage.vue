@@ -101,7 +101,7 @@ const message = ref("");
                 >
                     <InputIcon>
                         <iconify-icon
-                            :icon="emailError ? 'heroicons:envelope' : 'heroicons:check-circle'"
+                            :icon="emailError ? 'lucide:mail' : 'lucide:circle-check'"
                         ></iconify-icon>
                     </InputIcon>
                     <input
@@ -219,7 +219,7 @@ const message = ref("");
                 >
                     <InputGroup class="items-center rounded-md ring-1 ring-inset ring-rose-500">
                         <InputIcon>
-                            <iconify-icon icon="heroicons:envelope"></iconify-icon>
+                            <iconify-icon icon="lucide:mail"></iconify-icon>
                         </InputIcon>
                         <input id="form-email" type="email" value="jane@" aria-invalid="true" />
                     </InputGroup>

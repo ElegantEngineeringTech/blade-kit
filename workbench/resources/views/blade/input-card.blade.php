@@ -25,7 +25,7 @@
     <x-demo.section title="Checkbox cards" description="Any number of choices.">
         <fieldset class="grid w-full gap-2 sm:grid-cols-3">
             <legend class="sr-only">Add-ons</legend>
-            @foreach (['heroicons:shield-check' => 'Insurance', 'heroicons:gift' => 'Gift wrap', 'heroicons:leaf' => 'Carbon offset'] as $icon => $name)
+            @foreach (['lucide:shield-check' => 'Insurance', 'lucide:gift' => 'Gift wrap', 'lucide:leaf' => 'Carbon offset'] as $icon => $name)
                 <x-kit::input.card class="flex-col rounded-lg ring-1 ring-inset">
                     <div class="flex w-full items-start justify-between">
                         <iconify-icon icon="{{ $icon }}" class="text-2xl"></iconify-icon>

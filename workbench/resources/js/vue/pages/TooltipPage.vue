@@ -94,7 +94,7 @@ const pinned = ref(false);
                             tabindex="0"
                             class="inline-flex rounded-full text-xl text-gray-400 outline-offset-2 hover:text-gray-900"
                         >
-                            <iconify-icon icon="heroicons:information-circle"></iconify-icon>
+                            <iconify-icon icon="lucide:info"></iconify-icon>
                         </span>
                     </template>
                     <template #tooltip>Prices include VAT.</template>
@@ -106,7 +106,7 @@ const pinned = ref(false);
                     <template #default="{ trigger }">
                         <Tag v-bind="trigger" tabindex="0" color="amber-light" class="rounded-md">
                             <template #icon>
-                                <iconify-icon icon="heroicons:clock"></iconify-icon>
+                                <iconify-icon icon="lucide:clock"></iconify-icon>
                             </template>
                             Pending
                         </Tag>

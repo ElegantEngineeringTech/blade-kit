@@ -72,7 +72,7 @@
                 </x-slot:icon>
                 Jane Cooper
                 <x-slot:icon-right>
-                    <iconify-icon icon="heroicons:chevron-down"></iconify-icon>
+                    <iconify-icon icon="lucide:chevron-down"></iconify-icon>
                 </x-slot:icon-right>
             </x-kit::button>
 
@@ -81,7 +81,7 @@
             <x-kit::popover.content placement="bottom-start" role="menu" class="w-56">
                 <div class="flex flex-col rounded-lg border border-gray-200 bg-white p-1 shadow-lg">
                     <p class="px-3 py-2 text-xs text-gray-500">jane@example.com</p>
-                    @foreach (['heroicons:user' => 'Profile', 'heroicons:cog-6-tooth' => 'Settings', 'heroicons:credit-card' => 'Billing'] as $icon => $label)
+                    @foreach (['lucide:user' => 'Profile', 'lucide:settings' => 'Settings', 'lucide:credit-card' => 'Billing'] as $icon => $label)
                         <x-kit::button size="sm" color="transparent" role="menuitem"
                             class="w-full rounded-md hover:bg-gray-100" x-on:click="hide">
                             <x-slot:icon>
@@ -94,7 +94,7 @@
                     <x-kit::button size="sm" color="transparent" role="menuitem"
                         class="w-full rounded-md text-rose-600 hover:bg-rose-50" x-on:click="hide">
                         <x-slot:icon>
-                            <iconify-icon icon="heroicons:arrow-right-start-on-rectangle"></iconify-icon>
+                            <iconify-icon icon="lucide:log-out"></iconify-icon>
                         </x-slot:icon>
                         Sign out
                     </x-kit::button>
@@ -108,7 +108,7 @@
         <x-kit::popover trap>
             <x-kit::button color="black" class="rounded-md ring-1 ring-inset" x-ref="trigger" x-on:click="toggle">
                 <x-slot:icon>
-                    <iconify-icon icon="heroicons:chat-bubble-left"></iconify-icon>
+                    <iconify-icon icon="lucide:message-square"></iconify-icon>
                 </x-slot:icon>
                 Send feedback
             </x-kit::button>
@@ -145,7 +145,7 @@
             <x-kit::button class="w-56 rounded-md ring-1 ring-inset" color="white" x-ref="trigger" x-on:click="toggle">
                 <span x-text="values.length ? values.join(', ') : 'Select options'" class="truncate"></span>
                 <x-slot:icon-right class="ml-auto">
-                    <iconify-icon icon="heroicons:chevron-up-down"></iconify-icon>
+                    <iconify-icon icon="lucide:chevrons-up-down"></iconify-icon>
                 </x-slot:icon-right>
             </x-kit::button>
 
@@ -203,7 +203,7 @@
             <x-kit::button color="white" class="rounded-md ring-1 ring-inset" x-ref="trigger" x-on:click="toggle">
                 Share
                 <x-slot:icon-right>
-                    <iconify-icon icon="heroicons:share"></iconify-icon>
+                    <iconify-icon icon="lucide:share-2"></iconify-icon>
                 </x-slot:icon-right>
             </x-kit::button>
 
@@ -218,10 +218,10 @@
                             <x-kit::button.copy copy="https://example.com/p/42" tooltip="Copy" tooltip-checked="Copied!"
                                 size="xs" color="white" class="mr-1 rounded ring-1 ring-inset">
                                 <x-slot:icon>
-                                    <iconify-icon icon="heroicons:clipboard"></iconify-icon>
+                                    <iconify-icon icon="lucide:clipboard"></iconify-icon>
                                 </x-slot:icon>
                                 <x-slot:icon-checked>
-                                    <iconify-icon icon="heroicons:check"></iconify-icon>
+                                    <iconify-icon icon="lucide:check"></iconify-icon>
                                 </x-slot:icon-checked>
                                 Copy
                             </x-kit::button.copy>

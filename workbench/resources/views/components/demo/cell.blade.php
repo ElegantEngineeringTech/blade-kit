@@ -9,7 +9,7 @@
         <h2 class="font-semibold">{{ $title }}</h2>
         <span class="flex items-center gap-1 text-sm text-gray-400 transition-colors group-hover:text-gray-900">
             View all
-            <iconify-icon icon="heroicons:arrow-right" class="transition-transform group-hover:translate-x-0.5"></iconify-icon>
+            <iconify-icon icon="lucide:arrow-right" class="transition-transform group-hover:translate-x-0.5"></iconify-icon>
         </span>
     </a>
 

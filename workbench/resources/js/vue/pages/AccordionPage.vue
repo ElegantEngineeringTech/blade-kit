@@ -21,9 +21,9 @@ const faq = [
 ];
 
 const sections = [
-    { icon: "heroicons:user", title: "Account" },
-    { icon: "heroicons:bell", title: "Notifications" },
-    { icon: "heroicons:lock-closed", title: "Privacy" },
+    { icon: "lucide:user", title: "Account" },
+    { icon: "lucide:bell", title: "Notifications" },
+    { icon: "lucide:lock", title: "Privacy" },
 ];
 
 const details = ref(false);
@@ -49,7 +49,7 @@ const openStep = ref<string | null>("Cart");
                         Shipping details
                         <template #icon-right="{ expanded }">
                             <iconify-icon
-                                icon="heroicons:chevron-down"
+                                icon="lucide:chevron-down"
                                 class="transition-transform"
                                 :class="{ 'rotate-180': expanded }"
                             ></iconify-icon>
@@ -65,7 +65,7 @@ const openStep = ref<string | null>("Cart");
 
         <DemoSection
             title="Button prop"
-            description="Pass a string as button for a default trigger with a chevron."
+            description="Pass a string as button for a default trigger. It has no icon; use the button slot for one."
         >
             <Accordion
                 button="What is included?"
@@ -84,7 +84,7 @@ const openStep = ref<string | null>("Cart");
                         Order summary
                         <template #icon-right="{ expanded }">
                             <iconify-icon
-                                icon="heroicons:chevron-down"
+                                icon="lucide:chevron-down"
                                 class="transition-transform"
                                 :class="{ 'rotate-180': expanded }"
                             ></iconify-icon>
@@ -143,7 +143,7 @@ const openStep = ref<string | null>("Cart");
                             {{ item.question }}
                             <template #icon-right="{ expanded }">
                                 <iconify-icon
-                                    :icon="expanded ? 'heroicons:minus' : 'heroicons:plus'"
+                                    :icon="expanded ? 'lucide:minus' : 'lucide:plus'"
                                 ></iconify-icon>
                             </template>
                         </AccordionButton>
@@ -205,7 +205,7 @@ const openStep = ref<string | null>("Cart");
                             {{ section.title }}
                             <template #icon-right="{ expanded }">
                                 <iconify-icon
-                                    icon="heroicons:chevron-right"
+                                    icon="lucide:chevron-right"
                                     class="text-gray-400 transition-transform"
                                     :class="{ 'rotate-90': expanded }"
                                 ></iconify-icon>

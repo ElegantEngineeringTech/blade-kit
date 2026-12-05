@@ -91,7 +91,7 @@
             <x-kit::field label="Email" for="form-email" error="form_email" class="sm:col-span-2">
                 <x-kit::input color="white" class="items-center rounded-md ring-1 ring-inset ring-rose-500">
                     <x-kit::input.icon>
-                        <iconify-icon icon="heroicons:envelope"></iconify-icon>
+                        <iconify-icon icon="lucide:mail"></iconify-icon>
                     </x-kit::input.icon>
                     <input id="form-email" type="email" value="jane@" aria-invalid="true" />
                 </x-kit::input>

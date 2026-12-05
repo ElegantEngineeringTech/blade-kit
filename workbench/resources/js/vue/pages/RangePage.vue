@@ -167,10 +167,7 @@ const budget = ref(250);
             description="v-model on the container syncs with outer state."
         >
             <div class="flex w-full max-w-sm items-center gap-4">
-                <iconify-icon
-                    icon="heroicons:speaker-wave"
-                    class="text-xl text-gray-500"
-                ></iconify-icon>
+                <iconify-icon icon="lucide:volume-2" class="text-xl text-gray-500"></iconify-icon>
                 <RangeContainer v-model="volume" class="grow rounded-full">
                     <Range class="w-full" aria-label="Volume" />
                     <RangeProgress />

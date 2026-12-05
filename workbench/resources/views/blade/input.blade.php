@@ -35,7 +35,7 @@
         <x-demo.item label="leading">
             <x-kit::input color="white" class="w-60 items-center rounded-md ring-1 ring-inset">
                 <x-kit::input.icon>
-                    <iconify-icon icon="heroicons:envelope"></iconify-icon>
+                    <iconify-icon icon="lucide:mail"></iconify-icon>
                 </x-kit::input.icon>
                 <input type="email" placeholder="you@example.com" aria-label="Email" />
             </x-kit::input>
@@ -45,7 +45,7 @@
             <x-kit::input color="white" class="w-60 items-center rounded-md ring-1 ring-inset">
                 <input type="text" placeholder="Pick a date" aria-label="Date" />
                 <x-kit::input.icon>
-                    <iconify-icon icon="heroicons:calendar"></iconify-icon>
+                    <iconify-icon icon="lucide:calendar"></iconify-icon>
                 </x-kit::input.icon>
             </x-kit::input>
         </x-demo.item>
@@ -53,11 +53,11 @@
         <x-demo.item label="icon + icon-right slots">
             <x-kit::input color="white" class="w-60 items-center rounded-md ring-1 ring-inset">
                 <x-slot:icon>
-                    <iconify-icon icon="heroicons:magnifying-glass"></iconify-icon>
+                    <iconify-icon icon="lucide:search"></iconify-icon>
                 </x-slot:icon>
                 <input type="search" placeholder="Search" aria-label="Search" />
                 <x-slot:icon-right>
-                    <iconify-icon icon="heroicons:adjustments-horizontal"></iconify-icon>
+                    <iconify-icon icon="lucide:sliders-horizontal"></iconify-icon>
                 </x-slot:icon-right>
             </x-kit::input>
         </x-demo.item>
@@ -68,7 +68,7 @@
             <x-demo.item :label="$size">
                 <x-kit::input :size="$size" color="white" class="w-44 items-center rounded-md ring-1 ring-inset">
                     <x-kit::input.icon>
-                        <iconify-icon icon="heroicons:magnifying-glass"></iconify-icon>
+                        <iconify-icon icon="lucide:search"></iconify-icon>
                     </x-kit::input.icon>
                     <input type="search" placeholder="Search" aria-label="{{ $size }} search" />
                 </x-kit::input>
@@ -105,7 +105,7 @@
                     <x-kit::button size="sm" color="black" class="mr-1 rounded">
                         Ask
                         <x-slot:icon-right>
-                            <iconify-icon icon="heroicons:arrow-right"></iconify-icon>
+                            <iconify-icon icon="lucide:arrow-right"></iconify-icon>
                         </x-slot:icon-right>
                     </x-kit::button>
                 </x-slot:end>
@@ -115,7 +115,7 @@
         <x-demo.item label="end: shortcut">
             <x-kit::input color="gray" class="w-60 items-center rounded-md ring-1 ring-inset">
                 <x-kit::input.icon>
-                    <iconify-icon icon="heroicons:magnifying-glass"></iconify-icon>
+                    <iconify-icon icon="lucide:search"></iconify-icon>
                 </x-kit::input.icon>
                 <input type="search" placeholder="Search docs" aria-label="Search docs" />
                 <x-slot:end>
@@ -128,15 +128,15 @@
     <x-demo.section title="Password" description="Combine an end button with a little Alpine to toggle visibility.">
         <x-kit::input color="white" class="w-64 items-center rounded-md ring-1 ring-inset" x-data="{ visible: false }">
             <x-kit::input.icon>
-                <iconify-icon icon="heroicons:lock-closed"></iconify-icon>
+                <iconify-icon icon="lucide:lock"></iconify-icon>
             </x-kit::input.icon>
             <input x-bind:type="visible ? 'text' : 'password'" type="password" value="hunter2" aria-label="Password" />
             <x-slot:end>
                 <x-kit::button size="sm" color="transparent" class="mr-1 rounded text-gray-500 hover:text-gray-900"
                     x-on:click="visible = !visible" x-bind:aria-label="visible ? 'Hide password' : 'Show password'">
                     <x-slot:icon>
-                        <iconify-icon icon="heroicons:eye" x-show="!visible"></iconify-icon>
-                        <iconify-icon icon="heroicons:eye-slash" x-show="visible" x-cloak></iconify-icon>
+                        <iconify-icon icon="lucide:eye" x-show="!visible"></iconify-icon>
+                        <iconify-icon icon="lucide:eye-off" x-show="visible" x-cloak></iconify-icon>
                     </x-slot:icon>
                 </x-kit::button>
             </x-slot:end>
@@ -172,7 +172,7 @@
             aria-label="Rounded" />
         <x-kit::input color="gray" class="w-56 items-center rounded-full">
             <x-kit::input.icon>
-                <iconify-icon icon="heroicons:magnifying-glass"></iconify-icon>
+                <iconify-icon icon="lucide:search"></iconify-icon>
             </x-kit::input.icon>
             <input type="search" placeholder="rounded-full" aria-label="Pill search" />
         </x-kit::input>

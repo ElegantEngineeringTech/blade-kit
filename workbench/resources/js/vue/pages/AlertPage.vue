@@ -7,27 +7,27 @@ import DemoSection from "../demo/DemoSection.vue";
 const light = [
     {
         color: "sky-light",
-        icon: "heroicons:information-circle",
+        icon: "lucide:info",
         message: "A new version is available.",
     },
     {
         color: "emerald-light",
-        icon: "heroicons:check-circle",
+        icon: "lucide:circle-check",
         message: "Your changes have been saved.",
     },
     {
         color: "amber-light",
-        icon: "heroicons:exclamation-triangle",
+        icon: "lucide:triangle-alert",
         message: "Your trial ends in 3 days.",
     },
     {
         color: "rose-light",
-        icon: "heroicons:x-circle",
+        icon: "lucide:circle-x",
         message: "We could not process your payment.",
     },
-    { color: "purple-light", icon: "heroicons:sparkles", message: "Try the new AI assistant." },
-    { color: "yellow-light", icon: "heroicons:light-bulb", message: "Tip: press ⌘K to search." },
-    { color: "gray-light", icon: "heroicons:archive-box", message: "This project is archived." },
+    { color: "purple-light", icon: "lucide:sparkles", message: "Try the new AI assistant." },
+    { color: "yellow-light", icon: "lucide:lightbulb", message: "Tip: press ⌘K to search." },
+    { color: "gray-light", icon: "lucide:archive", message: "This project is archived." },
 ];
 const solid = ["sky", "emerald", "amber", "rose", "purple", "black", "white", "gray"];
 const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
@@ -76,7 +76,7 @@ const open = ref(true);
                     class="rounded-md ring-1 ring-inset"
                 >
                     <template #icon>
-                        <iconify-icon icon="heroicons:bell-alert"></iconify-icon>
+                        <iconify-icon icon="lucide:bell-ring"></iconify-icon>
                     </template>
                     {{ color }}
                 </Alert>
@@ -87,7 +87,7 @@ const open = ref(true);
             <div class="flex w-full flex-col items-start gap-2">
                 <Alert v-for="size in sizes" :key="size" :size="size" class="rounded-md">
                     <template #icon>
-                        <iconify-icon icon="heroicons:information-circle"></iconify-icon>
+                        <iconify-icon icon="lucide:info"></iconify-icon>
                     </template>
                     Size {{ size }}
                 </Alert>
@@ -106,7 +106,7 @@ const open = ref(true);
         >
             <Alert color="amber-light" class="w-full rounded-lg ring-1 ring-inset">
                 <template #icon>
-                    <iconify-icon icon="heroicons:exclamation-triangle"></iconify-icon>
+                    <iconify-icon icon="lucide:triangle-alert"></iconify-icon>
                 </template>
                 <div class="flex grow flex-col gap-1">
                     <p class="font-semibold">Your subscription is about to expire</p>
@@ -132,7 +132,7 @@ const open = ref(true);
             <div class="w-full">
                 <Alert v-if="open" color="sky-light" class="items-center rounded-md">
                     <template #icon>
-                        <iconify-icon icon="heroicons:information-circle"></iconify-icon>
+                        <iconify-icon icon="lucide:info"></iconify-icon>
                     </template>
                     <span class="grow">You can dismiss this message.</span>
                     <Button
@@ -143,7 +143,7 @@ const open = ref(true);
                         @click="open = false"
                     >
                         <template #icon>
-                            <iconify-icon icon="heroicons:x-mark"></iconify-icon>
+                            <iconify-icon icon="lucide:x"></iconify-icon>
                         </template>
                     </Button>
                 </Alert>

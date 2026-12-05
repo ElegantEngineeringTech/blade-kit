@@ -1,11 +1,12 @@
 import clsx from "clsx";
-import type { ButtonHTMLAttributes, ElementType, LabelHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, ElementType, LabelHTMLAttributes, ReactNode, Ref } from "react";
 import ButtonBadge from "./ButtonBadge";
 import ButtonIcon from "./ButtonIcon";
 
 type ButtonElement = HTMLButtonElement | HTMLLabelElement;
 
 type ButtonProps = {
+    ref?: Ref<HTMLElement>;
     tag?: ElementType;
     type?: ButtonHTMLAttributes<HTMLButtonElement>["type"];
     size?: string;

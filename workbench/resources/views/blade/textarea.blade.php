@@ -73,7 +73,7 @@ Line three</x-kit::textarea>
 
             <div class="flex items-center justify-between gap-2 p-2">
                 <div class="flex gap-1">
-                    @foreach (['heroicons:paper-clip' => 'Attach', 'heroicons:face-smile' => 'Emoji', 'heroicons:at-symbol' => 'Mention'] as $icon => $label)
+                    @foreach (['lucide:paperclip' => 'Attach', 'lucide:smile' => 'Emoji', 'lucide:at-sign' => 'Mention'] as $icon => $label)
                         <x-kit::button size="sm" color="transparent" class="rounded-full text-gray-500 hover:bg-gray-100"
                             :tooltip="$label" aria-label="{{ $label }}">
                             <x-slot:icon>

@@ -61,7 +61,7 @@ function toggleFilter(filter: string, checked: boolean) {
             <DemoItem v-for="size in sizes" :key="size" :label="size">
                 <Tag :size="size" color="sky-light" class="rounded-md">
                     <template #icon>
-                        <iconify-icon icon="heroicons:tag"></iconify-icon>
+                        <iconify-icon icon="lucide:tag"></iconify-icon>
                     </template>
                     Tag
                 </Tag>
@@ -83,7 +83,7 @@ function toggleFilter(filter: string, checked: boolean) {
             <DemoItem label="#icon">
                 <Tag color="emerald-light" class="rounded-full">
                     <template #icon>
-                        <iconify-icon icon="heroicons:check-circle"></iconify-icon>
+                        <iconify-icon icon="lucide:circle-check"></iconify-icon>
                     </template>
                     Paid
                 </Tag>
@@ -93,7 +93,7 @@ function toggleFilter(filter: string, checked: boolean) {
                 <Tag color="white" class="rounded-full ring-1 ring-inset">
                     Sort
                     <template #icon-right>
-                        <iconify-icon icon="heroicons:arrows-up-down"></iconify-icon>
+                        <iconify-icon icon="lucide:arrow-up-down"></iconify-icon>
                     </template>
                 </Tag>
             </DemoItem>
@@ -112,7 +112,7 @@ function toggleFilter(filter: string, checked: boolean) {
             <DemoItem label=':offset="false"'>
                 <Tag color="emerald-light" :offset="false" class="rounded-full">
                     <template #icon>
-                        <iconify-icon icon="heroicons:check-circle"></iconify-icon>
+                        <iconify-icon icon="lucide:circle-check"></iconify-icon>
                     </template>
                     Paid
                 </Tag>
@@ -141,7 +141,7 @@ function toggleFilter(filter: string, checked: boolean) {
                             @click="remove(tag)"
                         >
                             <template #icon>
-                                <iconify-icon icon="heroicons:x-mark"></iconify-icon>
+                                <iconify-icon icon="lucide:x"></iconify-icon>
                             </template>
                         </Button>
                     </template>
@@ -165,7 +165,7 @@ function toggleFilter(filter: string, checked: boolean) {
             <div class="flex w-48 gap-2 rounded-md border border-dashed border-gray-300 p-2">
                 <Tag color="purple-light" truncate class="min-w-0 rounded-md">
                     <template #icon>
-                        <iconify-icon icon="heroicons:document"></iconify-icon>
+                        <iconify-icon icon="lucide:file"></iconify-icon>
                     </template>
                     quarterly-report-final-v3.pdf
                 </Tag>
@@ -188,7 +188,7 @@ function toggleFilter(filter: string, checked: boolean) {
                 <template #default="{ trigger }">
                     <Tag v-bind="trigger" tabindex="0" color="amber-light" class="rounded-md">
                         <template #icon>
-                            <iconify-icon icon="heroicons:clock"></iconify-icon>
+                            <iconify-icon icon="lucide:clock"></iconify-icon>
                         </template>
                         Pending
                     </Tag>

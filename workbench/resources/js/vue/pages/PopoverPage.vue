@@ -35,9 +35,9 @@ const filteredOptions = computed(() => {
 });
 
 const menu = [
-    { icon: "heroicons:user", label: "Profile" },
-    { icon: "heroicons:cog-6-tooth", label: "Settings" },
-    { icon: "heroicons:credit-card", label: "Billing" },
+    { icon: "lucide:user", label: "Profile" },
+    { icon: "lucide:settings", label: "Settings" },
+    { icon: "lucide:credit-card", label: "Billing" },
 ];
 </script>
 
@@ -155,7 +155,7 @@ const menu = [
                         </template>
                         Jane Cooper
                         <template #icon-right>
-                            <iconify-icon icon="heroicons:chevron-down"></iconify-icon>
+                            <iconify-icon icon="lucide:chevron-down"></iconify-icon>
                         </template>
                     </Button>
                 </template>
@@ -188,9 +188,7 @@ const menu = [
                             @click="hide"
                         >
                             <template #icon>
-                                <iconify-icon
-                                    icon="heroicons:arrow-right-start-on-rectangle"
-                                ></iconify-icon>
+                                <iconify-icon icon="lucide:log-out"></iconify-icon>
                             </template>
                             Sign out
                         </Button>
@@ -212,7 +210,7 @@ const menu = [
                         @click="toggle"
                     >
                         <template #icon>
-                            <iconify-icon icon="heroicons:chat-bubble-left"></iconify-icon>
+                            <iconify-icon icon="lucide:message-square"></iconify-icon>
                         </template>
                         Send feedback
                     </Button>
@@ -260,7 +258,7 @@ const menu = [
                         v-bind="trigger"
                         class="flex size-10 items-center justify-center rounded-full bg-gray-100"
                     >
-                        <iconify-icon icon="heroicons:light-bulb" class="text-xl"></iconify-icon>
+                        <iconify-icon icon="lucide:lightbulb" class="text-xl"></iconify-icon>
                     </span>
                 </template>
                 <template #popover>
@@ -292,7 +290,7 @@ const menu = [
                             {{ values.length ? values.join(", ") : "Select options" }}
                         </span>
                         <template #icon-right>
-                            <iconify-icon icon="heroicons:chevron-up-down"></iconify-icon>
+                            <iconify-icon icon="lucide:chevrons-up-down"></iconify-icon>
                         </template>
                     </Button>
                 </template>
@@ -392,7 +390,7 @@ const menu = [
                     >
                         Share
                         <template #icon-right>
-                            <iconify-icon icon="heroicons:share"></iconify-icon>
+                            <iconify-icon icon="lucide:share-2"></iconify-icon>
                         </template>
                     </Button>
                 </template>
@@ -421,9 +419,7 @@ const menu = [
                                 >
                                     <template #icon="{ copied }">
                                         <iconify-icon
-                                            :icon="
-                                                copied ? 'heroicons:check' : 'heroicons:clipboard'
-                                            "
+                                            :icon="copied ? 'lucide:check' : 'lucide:clipboard'"
                                         ></iconify-icon>
                                     </template>
                                     Copy

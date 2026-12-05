@@ -1,22 +1,31 @@
 import type { ReactNode } from "react";
-import Popover from "./Popover";
+import Popover, { type PopoverProps } from "./Popover";
 
-type TooltipProps = {
+type TooltipProps = Omit<PopoverProps, "children" | "popover"> & {
     children: (props: {
         trigger: Record<string, unknown>;
         show: () => void;
         hide: () => void;
     }) => ReactNode;
-    tooltip: ReactNode;
-    className?: string;
+    tooltip?: ReactNode;
 };
-export default function Tooltip({ children, tooltip, className }: TooltipProps) {
+
+export default function Tooltip({
+    children,
+    tooltip,
+    trap = false,
+    placement = "top",
+    backdrop = false,
+    role = "tooltip",
+    ...props
+}: TooltipProps) {
     return (
         <Popover
-            trap={false}
-            backdrop={false}
-            role="tooltip"
-            className={className}
+            {...props}
+            trap={trap}
+            placement={placement}
+            backdrop={backdrop}
+            role={role}
             popover={() => <div className="el-tooltip">{tooltip}</div>}
         >
             {({ trigger, show, hide }) =>

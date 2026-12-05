@@ -82,7 +82,7 @@ const search = ref("");
             <DemoItem label="leading">
                 <InputGroup class="w-60 items-center rounded-md ring-1 ring-inset">
                     <InputIcon>
-                        <iconify-icon icon="heroicons:envelope"></iconify-icon>
+                        <iconify-icon icon="lucide:mail"></iconify-icon>
                     </InputIcon>
                     <input type="email" placeholder="you@example.com" aria-label="Email" />
                 </InputGroup>
@@ -92,7 +92,7 @@ const search = ref("");
                 <InputGroup class="w-60 items-center rounded-md ring-1 ring-inset">
                     <input type="text" placeholder="Pick a date" aria-label="Date" />
                     <InputIcon>
-                        <iconify-icon icon="heroicons:calendar"></iconify-icon>
+                        <iconify-icon icon="lucide:calendar"></iconify-icon>
                     </InputIcon>
                 </InputGroup>
             </DemoItem>
@@ -100,11 +100,11 @@ const search = ref("");
             <DemoItem label="#icon + #icon-right">
                 <InputGroup class="w-60 items-center rounded-md ring-1 ring-inset">
                     <template #icon>
-                        <iconify-icon icon="heroicons:magnifying-glass"></iconify-icon>
+                        <iconify-icon icon="lucide:search"></iconify-icon>
                     </template>
                     <input type="search" placeholder="Search" aria-label="Search" />
                     <template #icon-right>
-                        <iconify-icon icon="heroicons:adjustments-horizontal"></iconify-icon>
+                        <iconify-icon icon="lucide:sliders-horizontal"></iconify-icon>
                     </template>
                 </InputGroup>
             </DemoItem>
@@ -114,7 +114,7 @@ const search = ref("");
             <DemoItem v-for="size in ['xs', 'sm', 'base', 'lg', 'xl']" :key="size" :label="size">
                 <InputGroup :size="size" class="w-44 items-center rounded-md ring-1 ring-inset">
                     <InputIcon>
-                        <iconify-icon icon="heroicons:magnifying-glass"></iconify-icon>
+                        <iconify-icon icon="lucide:search"></iconify-icon>
                     </InputIcon>
                     <input type="search" placeholder="Search" :aria-label="`${size} search`" />
                 </InputGroup>
@@ -174,7 +174,7 @@ const search = ref("");
                         <Button size="sm" color="black" class="mr-1 rounded">
                             Ask
                             <template #icon-right>
-                                <iconify-icon icon="heroicons:arrow-right"></iconify-icon>
+                                <iconify-icon icon="lucide:arrow-right"></iconify-icon>
                             </template>
                         </Button>
                     </template>
@@ -184,7 +184,7 @@ const search = ref("");
             <DemoItem label="#end: shortcut">
                 <InputGroup color="gray" class="w-60 items-center rounded-md ring-1 ring-inset">
                     <InputIcon>
-                        <iconify-icon icon="heroicons:magnifying-glass"></iconify-icon>
+                        <iconify-icon icon="lucide:search"></iconify-icon>
                     </InputIcon>
                     <input
                         v-model="search"
@@ -211,7 +211,7 @@ const search = ref("");
         >
             <InputGroup class="w-64 items-center rounded-md ring-1 ring-inset">
                 <InputIcon>
-                    <iconify-icon icon="heroicons:lock-closed"></iconify-icon>
+                    <iconify-icon icon="lucide:lock"></iconify-icon>
                 </InputIcon>
                 <input
                     :type="passwordVisible ? 'text' : 'password'"
@@ -228,7 +228,7 @@ const search = ref("");
                     >
                         <template #icon>
                             <iconify-icon
-                                :icon="passwordVisible ? 'heroicons:eye-slash' : 'heroicons:eye'"
+                                :icon="passwordVisible ? 'lucide:eye-off' : 'lucide:eye'"
                             ></iconify-icon>
                         </template>
                     </Button>
@@ -283,7 +283,7 @@ const search = ref("");
             />
             <InputGroup color="gray" class="w-56 items-center rounded-full">
                 <InputIcon>
-                    <iconify-icon icon="heroicons:magnifying-glass"></iconify-icon>
+                    <iconify-icon icon="lucide:search"></iconify-icon>
                 </InputIcon>
                 <input type="search" placeholder="rounded-full" aria-label="Pill search" />
             </InputGroup>

@@ -19,7 +19,7 @@ defineProps<{
             >
                 View all
                 <iconify-icon
-                    icon="heroicons:arrow-right"
+                    icon="lucide:arrow-right"
                     class="transition-transform group-hover:translate-x-0.5"
                 ></iconify-icon>
             </span>

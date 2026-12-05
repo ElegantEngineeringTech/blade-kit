@@ -65,7 +65,7 @@
         <x-demo.item label="icon, dot">
             <x-kit::button color="white" class="rounded-full ring-1 ring-inset" :badge="1" aria-label="Notifications">
                 <x-slot:icon>
-                    <iconify-icon icon="heroicons:bell"></iconify-icon>
+                    <iconify-icon icon="lucide:bell"></iconify-icon>
                 </x-slot:icon>
             </x-kit::button>
         </x-demo.item>
@@ -73,7 +73,7 @@
         <x-demo.item label="icon, count">
             <x-kit::button color="white" size="xl" class="rounded-full ring-1 ring-inset" :badge="8" aria-label="Messages">
                 <x-slot:icon>
-                    <iconify-icon icon="heroicons:chat-bubble-left-right"></iconify-icon>
+                    <iconify-icon icon="lucide:messages-square"></iconify-icon>
                 </x-slot:icon>
             </x-kit::button>
         </x-demo.item>
@@ -93,7 +93,7 @@
 
         <div class="relative">
             <span class="flex size-12 items-center justify-center rounded-lg bg-gray-200">
-                <iconify-icon icon="heroicons:shopping-cart" class="text-2xl"></iconify-icon>
+                <iconify-icon icon="lucide:shopping-cart" class="text-2xl"></iconify-icon>
             </span>
             <x-kit::badge :count="3" color="black" class="absolute -right-2 -top-2" label="3 items in cart" />
         </div>
