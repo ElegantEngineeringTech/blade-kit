@@ -16,5 +16,9 @@
         "resources/ts/**/*.tsx",
         "resources/ts/**/*.vue"
     ],
-    "exclude": ["resources/ts/react/**"]
+    "exclude": [
+        "resources/ts/react/**",
+        "workbench/resources/js/react/**",
+        "workbench/resources/js/react.ts"
+    ]
 }

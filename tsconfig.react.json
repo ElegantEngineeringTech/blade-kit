@@ -13,6 +13,8 @@
         "resources/ts/react/**/*.ts",
         "resources/ts/react/**/*.tsx",
         "workbench/resources/js/**/*.tsx",
+        "workbench/resources/js/react/**/*.ts",
+        "workbench/resources/js/react.ts",
         "workbench/resources/js/react-env.d.ts"
     ]
 }

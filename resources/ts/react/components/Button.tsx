@@ -1,9 +1,16 @@
 import clsx from "clsx";
-import type { ButtonHTMLAttributes, ElementType, LabelHTMLAttributes, ReactNode, Ref } from "react";
+import type {
+    AnchorHTMLAttributes,
+    ButtonHTMLAttributes,
+    ElementType,
+    LabelHTMLAttributes,
+    ReactNode,
+    Ref,
+} from "react";
 import ButtonBadge from "./ButtonBadge";
 import ButtonIcon from "./ButtonIcon";
 
-type ButtonElement = HTMLButtonElement | HTMLLabelElement;
+type ButtonElement = HTMLButtonElement | HTMLLabelElement | HTMLAnchorElement;
 
 type ButtonProps = {
     ref?: Ref<HTMLElement>;
@@ -25,8 +32,11 @@ type ButtonProps = {
     loader?: ReactNode;
     after?: ReactNode;
 } & Omit<
-    ButtonHTMLAttributes<ButtonElement> & LabelHTMLAttributes<ButtonElement>,
-    "children" | "type" | "color"
+    ButtonHTMLAttributes<ButtonElement> &
+        LabelHTMLAttributes<ButtonElement> &
+        // For tag="a": href, target, rel…
+        AnchorHTMLAttributes<ButtonElement>,
+    "children" | "type" | "color" | "download"
 >;
 
 export default function Button({

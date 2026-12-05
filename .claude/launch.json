@@ -4,14 +4,33 @@
         {
             "name": "vite",
             "runtimeExecutable": "bun",
-            "runtimeArgs": ["run", "dev", "--", "--port", "5179", "--strictPort"],
+            "runtimeArgs": [
+                "run",
+                "dev",
+                "--",
+                "--port",
+                "5179",
+                "--strictPort"
+            ],
             "port": 5179
         },
         {
             "name": "workbench",
             "runtimeExecutable": "composer",
-            "runtimeArgs": ["serve"],
+            "runtimeArgs": [
+                "serve"
+            ],
             "port": 8000
+        },
+        {
+            "name": "workbench-8002",
+            "runtimeExecutable": "php",
+            "runtimeArgs": [
+                "vendor/bin/testbench",
+                "serve",
+                "--port=8002"
+            ],
+            "port": 8002
         }
     ]
 }

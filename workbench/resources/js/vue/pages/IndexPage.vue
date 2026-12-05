@@ -64,6 +64,15 @@ const plans = [
                 Blade
             </Button>
             <Button tag="a" :href="url()" size="sm" color="white" class="shadow-sm">Vue</Button>
+            <Button
+                tag="a"
+                href="/react"
+                size="sm"
+                color="transparent"
+                class="text-gray-600 hover:text-gray-900"
+            >
+                React
+            </Button>
         </div>
     </header>
 

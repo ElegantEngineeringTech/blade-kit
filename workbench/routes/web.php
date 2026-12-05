@@ -43,3 +43,11 @@ Route::get('/blade/{component}', function (string $component) {
 Route::get('/vue/{component?}', function () {
     return view('vue');
 })->where('component', '[a-z-]+')->name('vue');
+
+/**
+ * The React demo mirrors the Vue one: a single app that reads the URL
+ * (see workbench/resources/js/react/registry.ts).
+ */
+Route::get('/react/{component?}', function () {
+    return view('react');
+})->where('component', '[a-z-]+')->name('react');

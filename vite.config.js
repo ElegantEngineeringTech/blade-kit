@@ -26,7 +26,11 @@ export default defineConfig({
         laravel({
             hotFile: "public/vendor/blade-kit/blade-kit.hot",
             buildDirectory: "vendor/blade-kit",
-            input: ["workbench/resources/css/demo.css", "workbench/resources/js/vue.ts"],
+            input: [
+                "workbench/resources/css/demo.css",
+                "workbench/resources/js/vue.ts",
+                "workbench/resources/js/react.ts",
+            ],
             refresh: true,
         }),
     ],

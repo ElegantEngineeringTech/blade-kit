@@ -9,6 +9,7 @@
         <div class="flex rounded-lg bg-gray-200/70 p-1 text-sm *:rounded-md">
             <x-kit::button tag="a" href="/" size="sm" color="white" class="shadow-sm">Blade</x-kit::button>
             <x-kit::button tag="a" href="/vue" size="sm" color="transparent" class="text-gray-600 hover:text-gray-900">Vue</x-kit::button>
+            <x-kit::button tag="a" href="/react" size="sm" color="transparent" class="text-gray-600 hover:text-gray-900">React</x-kit::button>
         </div>
     </header>
 
