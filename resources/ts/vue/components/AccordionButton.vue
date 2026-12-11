@@ -15,9 +15,8 @@ const slots = defineSlots<{
 </script>
 
 <template>
-    <!-- The label grows, so in a full-width trigger icon-right sits at the far end. -->
     <Button
-        class="[&>.el-button-content]:grow"
+        class="el-accordion-button"
         :aria-expanded="accordion.expanded.value"
         :aria-controls="accordion.id"
         @click="accordion.toggle"

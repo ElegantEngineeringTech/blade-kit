@@ -28,6 +28,7 @@ export default function Accordion({
     defaultExpanded = false,
     onExpandedChange,
     children,
+    className,
     ...props
 }: AccordionProps) {
     const id = useId();
@@ -62,33 +63,24 @@ export default function Accordion({
 
     return (
         <AccordionContext value={{ expanded, toggle, id }}>
-            <div {...props}>
+            <div {...props} className={clsx("el-accordion", className)}>
                 {typeof button === "string"
-                    ? button && (
-                          <AccordionButton className="w-full font-semibold">
-                              {button}
-                          </AccordionButton>
-                      )
+                    ? button && <AccordionButton data-default="">{button}</AccordionButton>
                     : renderSlot(button, { expanded, toggle, trigger })}
 
                 {/*
-                    Pure CSS collapse: interpolate-size lets height transition to and from auto
-                    (browsers without it open and close instantly). flow-root contains child
-                    margins so they are part of the animated height.
+                    The collapse is pure CSS (see accordion.css), driven by the hidden attribute.
 
                     hidden="until-found" hides collapsed content with content-visibility: hidden,
                     which keeps it out of the tab order and accessibility tree but lets find in
                     page (and links to an id inside) match it: the browser then fires beforematch,
-                    which expands the accordion. allow-discrete holds content-visibility visible
-                    until the collapse ends. Browsers without until-found treat it as plain hidden.
+                    which expands the accordion. Browsers without until-found treat it as plain hidden.
                 */}
                 <div
                     ref={content}
                     id={id}
-                    className={clsx(
-                        "flow-root overflow-clip transition-[height,content-visibility] transition-discrete duration-250 ease-in-out [interpolate-size:allow-keywords] motion-reduce:transition-none",
-                        !expanded && "h-0",
-                    )}
+                    className="el-accordion-content"
+                    data-collapse="css"
                     hidden={!expanded}
                 >
                     {renderSlot(children, { expanded, toggle })}

@@ -19,5 +19,6 @@
 @import "./components/select.css";
 @import "./components/range.css";
 @import "./components/alert.css";
+@import "./components/accordion.css";
 @import "./components/popover.css";
 @import "./components/tooltip.css";

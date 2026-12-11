@@ -33,10 +33,9 @@ export default function AccordionButton({
     const slotProps = { expanded };
 
     return (
-        // The label grows, so in a full-width trigger iconRight sits at the far end.
         <Button
             {...props}
-            className={clsx("[&>.el-button-content]:grow", className)}
+            className={clsx("el-accordion-button", className)}
             aria-expanded={expanded}
             aria-controls={id}
             onClick={(event) => {

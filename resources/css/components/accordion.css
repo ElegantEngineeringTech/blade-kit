@@ -1,0 +1,40 @@
+@layer components {
+    /* .el-accordion, the root, has no styles of its own: it is a hook for yours. */
+
+    .el-accordion-button {
+        /* The label grows, so in a full-width trigger icon-right sits at the far end. */
+        & > .el-button-content {
+            @apply grow;
+        }
+
+        /* The trigger the accordion renders itself when `button` is a string. */
+        &[data-default] {
+            @apply w-full font-semibold;
+        }
+    }
+
+    .el-accordion-content {
+        /* Blade: Alpine's x-collapse animates the height with inline styles. */
+        &[data-collapse="alpine"] {
+            @apply overflow-auto;
+        }
+
+        /*
+         * Vue and React: pure CSS collapse. interpolate-size lets height transition
+         * to and from auto (browsers without it open and close instantly). flow-root
+         * contains child margins so they are part of the animated height.
+         * allow-discrete holds content-visibility visible until the collapse ends.
+         */
+        &[data-collapse="css"] {
+            @apply flow-root overflow-clip transition-[height,content-visibility] transition-discrete duration-250 ease-in-out
+                    motion-reduce:transition-none;
+
+            interpolate-size: allow-keywords;
+
+            /* Collapsed: the content carries hidden (until-found where supported). */
+            &[hidden] {
+                @apply h-0;
+            }
+        }
+    }
+}
