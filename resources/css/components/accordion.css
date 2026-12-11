@@ -1,8 +1,6 @@
 @layer components {
-    /* .el-accordion, the root, has no styles of its own: it is a hook for yours. */
 
     .el-accordion-button {
-        /* The label grows, so in a full-width trigger icon-right sits at the far end. */
         & > .el-button-content {
             @apply grow;
         }
