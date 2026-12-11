@@ -38,7 +38,7 @@ defineSlots<{
 <template>
     <div class="el-accordion">
         <slot name="button" :expanded="expanded" :toggle="toggle" :trigger="trigger">
-            <AccordionButton v-if="button" data-default>
+            <AccordionButton v-if="button" class="w-full font-semibold">
                 {{ button }}
             </AccordionButton>
         </slot>

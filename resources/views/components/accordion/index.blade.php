@@ -8,7 +8,7 @@
 }" x-id="['accordion']">
 
     @if (is_string($button))
-        <x-kit::accordion.button data-default>
+        <x-kit::accordion.button class="w-full font-semibold">
             {{ $button }}
         </x-kit::accordion.button>
     @else

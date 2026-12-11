@@ -6,11 +6,6 @@
         & > .el-button-content {
             @apply grow;
         }
-
-        /* The trigger the accordion renders itself when `button` is a string. */
-        &[data-default] {
-            @apply w-full font-semibold;
-        }
     }
 
     .el-accordion-content {

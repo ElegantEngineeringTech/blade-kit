@@ -65,7 +65,11 @@ export default function Accordion({
         <AccordionContext value={{ expanded, toggle, id }}>
             <div {...props} className={clsx("el-accordion", className)}>
                 {typeof button === "string"
-                    ? button && <AccordionButton data-default="">{button}</AccordionButton>
+                    ? button && (
+                          <AccordionButton className="w-full font-semibold">
+                              {button}
+                          </AccordionButton>
+                      )
                     : renderSlot(button, { expanded, toggle, trigger })}
 
                 {/*
