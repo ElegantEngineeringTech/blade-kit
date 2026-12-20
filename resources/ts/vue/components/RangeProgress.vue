@@ -5,5 +5,5 @@ const range = useRange("RangeProgress");
 </script>
 
 <template>
-    <div class="el-range-progress" :style="{ width: `${range.progress.value * 100}%` }"></div>
+    <div class="el-range-progress" :style="{ '--el-range-progress': range.progress.value }"></div>
 </template>

@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, CSSProperties } from "react";
 import clsx from "clsx";
 import { useRange } from "./range-context";
 
@@ -9,7 +9,7 @@ export default function RangeProgress({ className, style, ...props }: ComponentP
         <div
             {...props}
             className={clsx("el-range-progress", className)}
-            style={{ ...style, width: `${progress * 100}%` }}
+            style={{ ...style, "--el-range-progress": progress } as CSSProperties}
         />
     );
 }
