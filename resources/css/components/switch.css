@@ -5,23 +5,15 @@
                 focus:ring-offset-transparent focus:ring-transparent focus-within:ring-0 focus:shadow-none;
 
         --height: 1.2em;
-        --el-switch-track: var(--color-gray-300);
-        --el-switch-thumb: var(--color-white);
         height: var(--height, 1em);
         margin-top: calc((1lh - var(--height, 1em)) / 2);
         margin-bottom: calc((1lh - var(--height, 1em)) / 2);
 
-        @variant dark {
-            --el-switch-track: var(--color-gray-600);
-            --el-switch-thumb: var(--color-gray-50);
-        }
-
         &::before {
             content: "";
             border-radius: inherit;
-            background-color: var(--el-switch-track);
             outline-color: var(--el-switch-outline);
-            @apply absolute top-0 inline-block outline-offset-0 w-full h-full shadow-[inset_0_0_#000];
+            @apply absolute top-0 inline-block outline-offset-0 w-full h-full bg-gray-300 shadow-[inset_0_0_#000];
         }
 
         &:focus::before {
@@ -36,8 +28,7 @@
             content: "";
             border-radius: inherit;
             height: calc(100% - var(--spacing));
-            background-color: var(--el-switch-thumb);
-            @apply absolute top-0 block w-1/2 m-0.5 shadow-md duration-100;
+            @apply absolute top-0 block w-1/2 m-0.5 bg-white shadow-md duration-100;
         }
 
         &:checked::after {
@@ -67,65 +58,38 @@
         &[data-color="white"] {
             --el-switch-checked: var(--color-white);
             --el-switch-outline: var(--color-black);
-            @variant dark {
-                --el-switch-checked: var(--color-black);
-            }
         }
         &[data-color="black"] {
             --el-switch-checked: var(--color-black);
             --el-switch-outline: var(--color-black);
-            @variant dark {
-                --el-switch-checked: var(--color-white);
-            }
         }
         &[data-color="gray"] {
             --el-switch-checked: var(--color-gray-500);
             --el-switch-outline: var(--color-gray-200);
-            @variant dark {
-                --el-switch-checked: var(--color-white);
-            }
         }
         &[data-color="emerald"] {
             --el-switch-checked: var(--color-emerald-500);
             --el-switch-outline: var(--color-emerald-600);
-            @variant dark {
-                --el-switch-checked: var(--color-emerald-700);
-            }
         }
         &[data-color="sky"] {
             --el-switch-checked: var(--color-sky-500);
             --el-switch-outline: var(--color-sky-600);
-            @variant dark {
-                --el-switch-checked: var(--color-sky-700);
-            }
         }
         &[data-color="rose"] {
             --el-switch-checked: var(--color-rose-500);
             --el-switch-outline: var(--color-rose-600);
-            @variant dark {
-                --el-switch-checked: var(--color-rose-700);
-            }
         }
         &[data-color="purple"] {
             --el-switch-checked: var(--color-purple-500);
             --el-switch-outline: var(--color-purple-600);
-            @variant dark {
-                --el-switch-checked: var(--color-purple-700);
-            }
         }
         &[data-color="yellow"] {
             --el-switch-checked: var(--color-yellow-500);
             --el-switch-outline: var(--color-yellow-600);
-            @variant dark {
-                --el-switch-checked: var(--color-yellow-700);
-            }
         }
         &[data-color="amber"] {
             --el-switch-checked: var(--color-amber-500);
             --el-switch-outline: var(--color-amber-600);
-            @variant dark {
-                --el-switch-checked: var(--color-amber-700);
-            }
         }
     }
 }

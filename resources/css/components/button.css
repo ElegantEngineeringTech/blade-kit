@@ -74,47 +74,11 @@
             @apply size-7 p-0.5;
         }
 
-        &[data-color="black"] {
-            @apply hover:bg-gray-700 hover:text-white dark:hover:bg-zinc-300 dark:hover:text-black;
-        }
-        &[data-color="white"] {
-            @apply hover:bg-gray-100 hover:text-black dark:hover:bg-zinc-900 dark:hover:text-white;
-        }
-        &[data-color="gray"] {
-            @apply hover:bg-gray-200 hover:text-gray-900;
-        }
-        &[data-color="gray"]:where([data-variant="light"]) {
-            @apply hover:bg-gray-400/40 hover:text-gray-800;
-        }
-        &[data-color="sky"] {
-            @apply hover:bg-sky-600 hover:text-white;
-        }
-        &[data-color="sky"]:where([data-variant="light"]) {
-            @apply hover:bg-sky-400/40 hover:text-sky-800;
-        }
-        &[data-color="emerald"] {
-            @apply hover:bg-emerald-600 hover:text-white;
-        }
-        &[data-color="emerald"]:where([data-variant="light"]) {
-            @apply hover:bg-emerald-400/40 hover:text-emerald-800;
-        }
-        &[data-color="rose"] {
-            @apply hover:bg-rose-600 hover:text-white;
-        }
-        &[data-color="rose"]:where([data-variant="light"]) {
-            @apply hover:bg-rose-400/40 hover:text-rose-800;
-        }
-        &[data-color="purple"] {
-            @apply hover:bg-purple-600 hover:text-white;
-        }
-        &[data-color="purple"]:where([data-variant="light"]) {
-            @apply hover:bg-purple-400/40 hover:text-purple-800;
-        }
-        &[data-color="amber"] {
-            @apply hover:bg-amber-600 hover:text-white;
-        }
-        &[data-color="amber"]:where([data-variant="light"]) {
-            @apply hover:bg-amber-400/40 hover:text-amber-800;
+        @media (hover: hover) {
+            &:hover {
+                background-color: var(--el-hover-bg, var(--el-bg));
+                color: var(--el-hover-fg, var(--el-fg));
+            }
         }
 
         &[data-color-checked="white"] {

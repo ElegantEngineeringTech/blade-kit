@@ -68,318 +68,192 @@
         }
     }
 
+    :where(.el-bg, .el-ring, .el-outline, .el-border, .el-shadow, .el-button, .el-input) {
+        --el-bg: initial;
+        --el-fg: initial;
+        --el-placeholder: initial;
+        --el-ring: initial;
+        --el-outline: initial;
+        --el-border: initial;
+        --el-shadow: initial;
+        --el-hover-bg: initial;
+        --el-hover-fg: initial;
+        --el-icon: initial;
+    }
+
+    [data-color="white"],
+    .el-color-white {
+        --el-bg: var(--color-white);
+        --el-fg: var(--color-black);
+        --el-ring: var(--color-gray-200);
+        --el-outline: var(--color-gray-400);
+        --el-border: var(--color-gray-200);
+        --el-hover-bg: var(--color-gray-100);
+        --el-hover-fg: var(--color-black);
+        --el-icon: var(--color-gray-400);
+    }
+
+    [data-color="black"],
+    .el-color-black {
+        --el-bg: var(--color-black);
+        --el-fg: var(--color-white);
+        --el-placeholder: color-mix(in oklab, var(--color-white) 60%, transparent);
+        --el-ring: var(--color-black);
+        --el-outline: var(--color-black);
+        --el-border: var(--color-black);
+        --el-hover-bg: var(--color-gray-700);
+        --el-hover-fg: var(--color-white);
+        --el-icon: var(--el-placeholder);
+    }
+
+    [data-color="gray"],
+    .el-color-gray {
+        --el-bg: var(--color-gray-100);
+        --el-fg: var(--color-gray-600);
+        --el-ring: var(--color-gray-200);
+        --el-outline: var(--color-gray-400);
+        --el-border: var(--color-gray-200);
+        --el-hover-bg: var(--color-gray-200);
+        --el-hover-fg: var(--color-gray-900);
+        --el-icon: color-mix(in oklab, var(--color-gray-600) 60%, transparent);
+
+        &:where([data-variant="light"], .el-variant-light) {
+            --el-bg: color-mix(in oklab, var(--color-gray-400) 20%, transparent);
+            --el-fg: var(--color-gray-800);
+            --el-ring: var(--color-gray-100);
+            --el-outline: var(--color-gray-100);
+            --el-border: var(--color-gray-100);
+            --el-hover-bg: color-mix(in oklab, var(--color-gray-400) 40%, transparent);
+            --el-hover-fg: var(--color-gray-800);
+            --el-icon: var(--color-gray-800);
+        }
+    }
+
+    [data-color="sky"],
+    .el-color-sky {
+        --el-c-400: var(--color-sky-400);
+        --el-c-500: var(--color-sky-500);
+        --el-c-600: var(--color-sky-600);
+        --el-c-800: var(--color-sky-800);
+    }
+
+    [data-color="emerald"],
+    .el-color-emerald {
+        --el-c-400: var(--color-emerald-400);
+        --el-c-500: var(--color-emerald-500);
+        --el-c-600: var(--color-emerald-600);
+        --el-c-800: var(--color-emerald-800);
+    }
+
+    [data-color="rose"],
+    .el-color-rose {
+        --el-c-400: var(--color-rose-400);
+        --el-c-500: var(--color-rose-500);
+        --el-c-600: var(--color-rose-600);
+        --el-c-800: var(--color-rose-800);
+    }
+
+    [data-color="purple"],
+    .el-color-purple {
+        --el-c-400: var(--color-purple-400);
+        --el-c-500: var(--color-purple-500);
+        --el-c-600: var(--color-purple-600);
+        --el-c-800: var(--color-purple-800);
+    }
+
+    [data-color="yellow"],
+    .el-color-yellow {
+        --el-c-400: var(--color-yellow-400);
+        --el-c-500: var(--color-yellow-500);
+        --el-c-600: var(--color-yellow-600);
+        --el-c-800: var(--color-yellow-800);
+    }
+
+    [data-color="amber"],
+    .el-color-amber {
+        --el-c-400: var(--color-amber-400);
+        --el-c-500: var(--color-amber-500);
+        --el-c-600: var(--color-amber-600);
+        --el-c-800: var(--color-amber-800);
+    }
+
+    :is(
+        [data-color="sky"],
+        .el-color-sky,
+        [data-color="emerald"],
+        .el-color-emerald,
+        [data-color="rose"],
+        .el-color-rose,
+        [data-color="purple"],
+        .el-color-purple,
+        [data-color="yellow"],
+        .el-color-yellow,
+        [data-color="amber"],
+        .el-color-amber
+    ) {
+        --el-bg: var(--el-c-500);
+        --el-fg: var(--color-white);
+        --el-placeholder: color-mix(in oklab, var(--color-white) 60%, transparent);
+        --el-ring: var(--el-c-600);
+        --el-outline: var(--el-c-600);
+        --el-border: var(--el-c-600);
+        --el-shadow: color-mix(in oklab, var(--el-c-600) 30%, transparent);
+        --el-hover-bg: var(--el-c-600);
+        --el-hover-fg: var(--color-white);
+        --el-icon: var(--el-placeholder);
+
+        &:where([data-variant="light"], .el-variant-light) {
+            --el-bg: color-mix(in oklab, var(--el-c-400) 20%, transparent);
+            --el-fg: var(--el-c-800);
+            --el-placeholder: color-mix(in oklab, var(--el-c-800) 40%, transparent);
+            --el-ring: color-mix(in oklab, var(--el-c-800) 10%, transparent);
+            --el-border: var(--el-c-500);
+            --el-hover-bg: color-mix(in oklab, var(--el-c-400) 40%, transparent);
+            --el-hover-fg: var(--el-c-800);
+            --el-icon: var(--el-placeholder);
+        }
+    }
+
+    [data-color="glass"],
+    .el-color-glass {
+        --el-ring: var(--color-white);
+        --el-outline: var(--color-black);
+        --el-border: var(--color-white);
+        --el-icon: color-mix(in oklab, var(--color-white) 60%, transparent);
+    }
+
+    [data-color="transparent"],
+    .el-color-transparent {
+        --el-bg: transparent;
+        --el-fg: inherit;
+        --el-ring: transparent;
+        --el-outline: transparent;
+        --el-border: transparent;
+        --el-icon: inherit;
+    }
+
     .el-bg {
-        &[data-color="white"],
-        &.el-color-white {
-            @apply bg-white text-black;
-        }
+        background-color: var(--el-bg);
+        color: var(--el-fg);
 
-        &[data-color="black"],
-        &.el-color-black {
-            @apply bg-black text-white placeholder:text-white/60;
-        }
-
-        &[data-color="gray"],
-        &.el-color-gray {
-            @apply bg-gray-100 text-gray-600;
-        }
-
-        &[data-color="gray"]:where([data-variant="light"]),
-        &.el-color-gray:where(.el-variant-light) {
-            @apply bg-gray-400/20 text-gray-800;
-        }
-
-        &[data-color="sky"],
-        &.el-color-sky {
-            @apply bg-sky-500 text-white placeholder:text-white/60;
-        }
-
-        &[data-color="sky"]:where([data-variant="light"]),
-        &.el-color-sky:where(.el-variant-light) {
-            @apply bg-sky-400/20 text-sky-800 placeholder:text-sky-800/40;
-        }
-
-        &[data-color="emerald"],
-        &.el-color-emerald {
-            @apply bg-emerald-500 text-white placeholder:text-white/60;
-        }
-
-        &[data-color="emerald"]:where([data-variant="light"]),
-        &.el-color-emerald:where(.el-variant-light) {
-            @apply bg-emerald-400/20 text-emerald-800 placeholder:text-emerald-800/40;
-        }
-
-        &[data-color="rose"],
-        &.el-color-rose {
-            @apply bg-rose-500 text-white placeholder:text-white/60;
-        }
-
-        &[data-color="rose"]:where([data-variant="light"]),
-        &.el-color-rose:where(.el-variant-light) {
-            @apply bg-rose-400/20 text-rose-800 placeholder:text-rose-800/40;
-        }
-
-        &[data-color="purple"],
-        &.el-color-purple {
-            @apply bg-purple-500 text-white placeholder:text-white/60;
-        }
-
-        &[data-color="purple"]:where([data-variant="light"]),
-        &.el-color-purple:where(.el-variant-light) {
-            @apply bg-purple-400/20 text-purple-800 placeholder:text-purple-800/40;
-        }
-
-        &[data-color="yellow"],
-        &.el-color-yellow {
-            @apply bg-yellow-500 text-white placeholder:text-white/60;
-        }
-
-        &[data-color="yellow"]:where([data-variant="light"]),
-        &.el-color-yellow:where(.el-variant-light) {
-            @apply bg-yellow-400/20 text-yellow-800 placeholder:text-yellow-800/40;
-        }
-
-        &[data-color="amber"],
-        &.el-color-amber {
-            @apply bg-amber-500 text-white placeholder:text-white/60;
-        }
-
-        &[data-color="amber"]:where([data-variant="light"]),
-        &.el-color-amber:where(.el-variant-light) {
-            @apply bg-amber-400/20 text-amber-800 placeholder:text-amber-800/40;
-        }
-
-        &[data-color="transparent"],
-        &.el-color-transparent {
-            @apply bg-transparent text-inherit border-transparent;
+        &::placeholder {
+            color: var(--el-placeholder, color-mix(in oklab, currentcolor 50%, transparent));
         }
     }
 
     .el-ring {
-        &[data-color="black"],
-        &.el-color-black {
-            @apply ring-black;
-        }
-        &[data-color="white"],
-        &.el-color-white {
-            @apply ring-gray-200;
-        }
-        &[data-color="gray"],
-        &.el-color-gray {
-            @apply ring-gray-200;
-        }
-        &[data-color="gray"]:where([data-variant="light"]),
-        &.el-color-gray:where(.el-variant-light) {
-            @apply ring-gray-100;
-        }
-        &[data-color="sky"],
-        &.el-color-sky {
-            @apply ring-sky-600;
-        }
-        &[data-color="sky"]:where([data-variant="light"]),
-        &.el-color-sky:where(.el-variant-light) {
-            @apply ring-sky-800/10;
-        }
-        &[data-color="emerald"],
-        &.el-color-emerald {
-            @apply ring-emerald-600;
-        }
-        &[data-color="emerald"]:where([data-variant="light"]),
-        &.el-color-emerald:where(.el-variant-light) {
-            @apply ring-emerald-800/10;
-        }
-        &[data-color="rose"],
-        &.el-color-rose {
-            @apply ring-rose-600;
-        }
-        &[data-color="rose"]:where([data-variant="light"]),
-        &.el-color-rose:where(.el-variant-light) {
-            @apply ring-rose-800/10;
-        }
-        &[data-color="purple"],
-        &.el-color-purple {
-            @apply ring-purple-600;
-        }
-        &[data-color="purple"]:where([data-variant="light"]),
-        &.el-color-purple:where(.el-variant-light) {
-            @apply ring-purple-800/10;
-        }
-        &[data-color="yellow"],
-        &.el-color-yellow {
-            @apply ring-yellow-600;
-        }
-        &[data-color="yellow"]:where([data-variant="light"]),
-        &.el-color-yellow:where(.el-variant-light) {
-            @apply ring-yellow-800/10;
-        }
-        &[data-color="amber"],
-        &.el-color-amber {
-            @apply ring-amber-600;
-        }
-        &[data-color="amber"]:where([data-variant="light"]),
-        &.el-color-amber:where(.el-variant-light) {
-            @apply ring-amber-800/10;
-        }
-        &[data-color="glass"],
-        &.el-color-glass {
-            @apply ring-white;
-        }
-        &[data-color="transparent"],
-        &.el-color-transparent {
-            @apply ring-transparent;
-        }
+        --tw-ring-color: var(--el-ring);
     }
 
     .el-outline {
-        &[data-color="white"],
-        &.el-color-white {
-            @apply outline-gray-400;
-        }
-        &[data-color="black"],
-        &.el-color-black {
-            @apply outline-black;
-        }
-        &[data-color="gray"],
-        &.el-color-gray {
-            @apply outline-gray-400;
-        }
-        &[data-color="gray"]:where([data-variant="light"]),
-        &.el-color-gray:where(.el-variant-light) {
-            @apply outline-gray-100;
-        }
-        &[data-color="sky"],
-        &.el-color-sky {
-            @apply outline-sky-600;
-        }
-        &[data-color="emerald"],
-        &.el-color-emerald {
-            @apply outline-emerald-600;
-        }
-        &[data-color="rose"],
-        &.el-color-rose {
-            @apply outline-rose-600;
-        }
-        &[data-color="purple"],
-        &.el-color-purple {
-            @apply outline-purple-600;
-        }
-        &[data-color="yellow"],
-        &.el-color-yellow {
-            @apply outline-yellow-600;
-        }
-        &[data-color="amber"],
-        &.el-color-amber {
-            @apply outline-amber-600;
-        }
-        &[data-color="glass"],
-        &.el-color-glass {
-            @apply outline-black;
-        }
-        &[data-color="transparent"],
-        &.el-color-transparent {
-            @apply outline-transparent;
-        }
+        outline-color: var(--el-outline);
     }
 
     .el-border {
-        &[data-color="white"],
-        &.el-color-white {
-            @apply border-gray-200;
-        }
-        &[data-color="black"],
-        &.el-color-black {
-            @apply border-black;
-        }
-        &[data-color="gray"],
-        &.el-color-gray {
-            @apply border-gray-200;
-        }
-        &[data-color="gray"]:where([data-variant="light"]),
-        &.el-color-gray:where(.el-variant-light) {
-            @apply border-gray-100;
-        }
-        &[data-color="sky"],
-        &.el-color-sky {
-            @apply border-sky-600;
-        }
-        &[data-color="sky"]:where([data-variant="light"]),
-        &.el-color-sky:where(.el-variant-light) {
-            @apply border-sky-500;
-        }
-        &[data-color="emerald"],
-        &.el-color-emerald {
-            @apply border-emerald-600;
-        }
-        &[data-color="emerald"]:where([data-variant="light"]),
-        &.el-color-emerald:where(.el-variant-light) {
-            @apply border-emerald-500;
-        }
-        &[data-color="rose"],
-        &.el-color-rose {
-            @apply border-rose-600;
-        }
-        &[data-color="rose"]:where([data-variant="light"]),
-        &.el-color-rose:where(.el-variant-light) {
-            @apply border-rose-500;
-        }
-        &[data-color="purple"],
-        &.el-color-purple {
-            @apply border-purple-600;
-        }
-        &[data-color="purple"]:where([data-variant="light"]),
-        &.el-color-purple:where(.el-variant-light) {
-            @apply border-purple-500;
-        }
-        &[data-color="yellow"],
-        &.el-color-yellow {
-            @apply border-yellow-600;
-        }
-        &[data-color="yellow"]:where([data-variant="light"]),
-        &.el-color-yellow:where(.el-variant-light) {
-            @apply border-yellow-500;
-        }
-        &[data-color="amber"],
-        &.el-color-amber {
-            @apply border-amber-600;
-        }
-        &[data-color="amber"]:where([data-variant="light"]),
-        &.el-color-amber:where(.el-variant-light) {
-            @apply border-amber-500;
-        }
-        &[data-color="glass"],
-        &.el-color-glass {
-            @apply border-white;
-        }
-        &[data-color="transparent"],
-        &.el-color-transparent {
-            @apply border-transparent;
-        }
+        border-color: var(--el-border);
     }
 
     .el-shadow {
-        &[data-color="sky"],
-        &.el-color-sky {
-            @apply shadow-sky-600/30;
-        }
-        &[data-color="emerald"],
-        &.el-color-emerald {
-            @apply shadow-emerald-600/30;
-        }
-        &[data-color="rose"],
-        &.el-color-rose {
-            @apply shadow-rose-600/30;
-        }
-        &[data-color="purple"],
-        &.el-color-purple {
-            @apply shadow-purple-600/30;
-        }
-        &[data-color="yellow"],
-        &.el-color-yellow {
-            @apply shadow-yellow-600/30;
-        }
-        &[data-color="amber"],
-        &.el-color-amber {
-            @apply shadow-amber-600/30;
-        }
+        --tw-shadow-color: var(--el-shadow);
     }
 }

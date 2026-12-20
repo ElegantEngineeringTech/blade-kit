@@ -14,11 +14,17 @@
 
         & input,
         input& {
-            @apply placeholder:text-black/40;
+            &::placeholder {
+                color: var(
+                    --el-placeholder,
+                    color-mix(in oklab, var(--color-black) 40%, transparent)
+                );
+            }
         }
 
         & .el-input-icon {
             @apply absolute leading-none pointer-events-none;
+            color: var(--el-icon);
         }
 
         & input + .el-input-icon {
@@ -132,97 +138,6 @@
 
             & input:has(+ .el-input-icon) {
                 @apply pe-10;
-            }
-        }
-
-        &[data-color="white"] {
-            & .el-input-icon {
-                @apply text-gray-400;
-            }
-        }
-        &[data-color="black"] {
-            & .el-input-icon {
-                @apply text-white/60;
-            }
-        }
-        &[data-color="gray"] {
-            & .el-input-icon {
-                @apply text-gray-600/60;
-            }
-        }
-        &[data-color="gray"]:where([data-variant="light"]) {
-            & .el-input-icon {
-                @apply bg-gray-400/20 text-gray-800 ring-gray-400/20;
-            }
-        }
-        &[data-color="sky"] {
-            & .el-input-icon {
-                @apply text-white/60;
-            }
-        }
-        &[data-color="sky"]:where([data-variant="light"]) {
-            & .el-input-icon {
-                @apply text-sky-800/40;
-            }
-        }
-        &[data-color="emerald"] {
-            & .el-input-icon {
-                @apply text-white/60;
-            }
-        }
-        &[data-color="emerald"]:where([data-variant="light"]) {
-            & .el-input-icon {
-                @apply text-emerald-800/40;
-            }
-        }
-        &[data-color="rose"] {
-            & .el-input-icon {
-                @apply text-white/60;
-            }
-        }
-        &[data-color="rose"]:where([data-variant="light"]) {
-            & .el-input-icon {
-                @apply text-rose-800/40;
-            }
-        }
-        &[data-color="purple"] {
-            & .el-input-icon {
-                @apply text-white/60;
-            }
-        }
-        &[data-color="purple"]:where([data-variant="light"]) {
-            & .el-input-icon {
-                @apply text-purple-800/40;
-            }
-        }
-        &[data-color="yellow"] {
-            & .el-input-icon {
-                @apply text-white/60;
-            }
-        }
-        &[data-color="yellow"]:where([data-variant="light"]) {
-            & .el-input-icon {
-                @apply text-yellow-800/40;
-            }
-        }
-        &[data-color="amber"] {
-            & .el-input-icon {
-                @apply text-white/60;
-            }
-        }
-        &[data-color="amber"]:where([data-variant="light"]) {
-            & .el-input-icon {
-                @apply text-amber-800/40;
-            }
-        }
-        &[data-color="glass"] {
-            & .el-input-icon {
-                @apply text-white/60;
-            }
-        }
-        &[data-color="transparent"] {
-            & .el-input-icon {
-                @apply text-inherit;
             }
         }
     }
