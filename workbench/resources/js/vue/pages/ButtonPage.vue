@@ -59,6 +59,21 @@ function onFiles(event: Event) {
             <Button color="transparent" class="rounded-md hover:bg-gray-100">transparent</Button>
         </DemoSection>
 
+        <DemoSection
+            title="Elevated colors"
+            description="Tactile depth variant with subtle gradient, inset bevel, and press feedback."
+        >
+            <Button
+                v-for="color in solid"
+                :key="color"
+                :color="color"
+                variant="elevated"
+                class="rounded-md ring-1 ring-inset"
+            >
+                {{ color }}
+            </Button>
+        </DemoSection>
+
         <DemoSection title="Sizes" description="Controls padding, font size and icon size.">
             <DemoItem v-for="s in sizes" :key="s" :label="s">
                 <Button :size="s" color="white" class="rounded-md ring-1 ring-inset">
@@ -339,13 +354,15 @@ function onFiles(event: Event) {
             </DemoItem>
 
             <DemoItem label="color-checked">
-                <div class="flex gap-2">
+                <div class="flex flex-wrap gap-2">
                     <Button
                         v-for="item in [
                             { color: 'sky', variant: 'solid' },
                             { color: 'emerald', variant: 'light' },
                             { color: 'rose', variant: 'solid' },
                             { color: 'purple', variant: 'light' },
+                            { color: 'black', variant: 'elevated' },
+                            { color: 'sky', variant: 'elevated' },
                         ]"
                         :key="`${item.color}-${item.variant}`"
                         color="white"
@@ -360,7 +377,11 @@ function onFiles(event: Event) {
                                 checked
                             />
                         </template>
-                        {{ item.variant === "light" ? `${item.color} (light)` : item.color }}
+                        {{
+                            item.variant !== "solid"
+                                ? `${item.color} (${item.variant})`
+                                : item.color
+                        }}
                     </Button>
                 </div>
             </DemoItem>

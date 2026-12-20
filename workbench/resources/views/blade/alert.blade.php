@@ -42,6 +42,19 @@
         </div>
     </x-demo.section>
 
+    <x-demo.section title="Elevated colors" description="Tactile depth variant with subtle gradient and inset bevel.">
+        <div class="grid w-full gap-2 sm:grid-cols-2">
+            @foreach ($solid as $color)
+                <x-kit::alert :color="$color" variant="elevated" size="base" class="rounded-md ring-1 ring-inset">
+                    <x-slot:icon>
+                        <iconify-icon icon="lucide:bell-ring"></iconify-icon>
+                    </x-slot:icon>
+                    {{ $color }}
+                </x-kit::alert>
+            @endforeach
+        </div>
+    </x-demo.section>
+
     <x-demo.section title="Sizes" description="Scales padding, text and icon.">
         <div class="flex w-full flex-col items-start gap-2">
             @foreach ($sizes as $size)

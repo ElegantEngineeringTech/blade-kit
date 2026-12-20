@@ -89,6 +89,27 @@ const open = ref(true);
             </div>
         </DemoSection>
 
+        <DemoSection
+            title="Elevated colors"
+            description="Tactile depth variant with subtle gradient and inset bevel."
+        >
+            <div class="grid w-full gap-2 sm:grid-cols-2">
+                <Alert
+                    v-for="color in solid"
+                    :key="color"
+                    :color="color"
+                    variant="elevated"
+                    size="base"
+                    class="rounded-md ring-1 ring-inset"
+                >
+                    <template #icon>
+                        <iconify-icon icon="lucide:bell-ring"></iconify-icon>
+                    </template>
+                    {{ color }}
+                </Alert>
+            </div>
+        </DemoSection>
+
         <DemoSection title="Sizes" description="Scales padding, text and icon.">
             <div class="flex w-full flex-col items-start gap-2">
                 <Alert v-for="size in sizes" :key="size" :size="size" class="rounded-md">

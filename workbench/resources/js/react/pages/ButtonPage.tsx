@@ -21,6 +21,8 @@ const checkedColors = [
     { color: "emerald", variant: "light" },
     { color: "rose", variant: "solid" },
     { color: "purple", variant: "light" },
+    { color: "black", variant: "elevated" },
+    { color: "sky", variant: "elevated" },
 ];
 const periods = ["Day", "Week", "Month", "Year"];
 const views = [
@@ -73,6 +75,22 @@ export default function ButtonPage() {
                 <Button color="transparent" className="rounded-md hover:bg-gray-100">
                     transparent
                 </Button>
+            </DemoSection>
+
+            <DemoSection
+                title="Elevated colors"
+                description="Tactile depth variant with subtle gradient, inset bevel, and press feedback."
+            >
+                {solid.map((color) => (
+                    <Button
+                        key={color}
+                        color={color}
+                        variant="elevated"
+                        className="rounded-md ring-1 ring-inset"
+                    >
+                        {color}
+                    </Button>
+                ))}
             </DemoSection>
 
             <DemoSection title="Sizes" description="Controls padding, font size and icon size.">
@@ -391,7 +409,7 @@ export default function ButtonPage() {
                 </DemoItem>
 
                 <DemoItem label="colorChecked">
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
                         {checkedColors.map((item) => (
                             <Button
                                 key={`${item.color}-${item.variant}`}
@@ -407,7 +425,9 @@ export default function ButtonPage() {
                                     />
                                 }
                             >
-                                {item.variant === "light" ? `${item.color} (light)` : item.color}
+                                {item.variant !== "solid"
+                                    ? `${item.color} (${item.variant})`
+                                    : item.color}
                             </Button>
                         ))}
                     </div>

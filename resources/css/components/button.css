@@ -76,6 +76,7 @@
 
         @media (hover: hover) {
             &:hover {
+                --el-surface: var(--el-hover-bg, var(--el-bg, transparent));
                 background-color: var(--el-hover-bg, var(--el-bg));
                 color: var(--el-hover-fg, var(--el-fg));
             }
@@ -91,6 +92,10 @@
             --el-checked-bg: var(--color-black);
             --el-checked-fg: var(--color-white);
             --el-checked-accent: var(--color-black);
+        }
+
+        &[data-color-checked="black"]:where([data-variant-checked="elevated"]) {
+            --el-checked-bg: oklch(from var(--color-black) calc(l + 0.24) c h);
         }
 
         &[data-color-checked="gray"] {
@@ -183,6 +188,79 @@
             --tw-ring-color: var(--el-checked-accent);
             border-color: var(--el-checked-accent);
             outline-color: var(--el-checked-accent);
+
+            &:where([data-variant="elevated"], .el-variant-elevated):not(
+                    [data-variant-checked="elevated"]
+                ) {
+                @apply bg-none inset-shadow-none shadow-none;
+            }
+
+            &[data-variant-checked="elevated"] {
+                --el-surface: var(--el-checked-bg);
+                --el-elevated-light: initial;
+                --el-elevated-dark: initial;
+                --el-elevated-to: initial;
+                --_el-light: var(
+                    --el-elevated-light,
+                    oklch(from var(--el-surface) calc(l + 0.1) c h)
+                );
+                --_el-dark: var(
+                    --el-elevated-dark,
+                    oklch(from var(--el-surface) calc(l - 0.15) c h)
+                );
+                --el-bg-image: linear-gradient(
+                    var(--el-surface) 50%,
+                    var(--el-elevated-to, oklch(from var(--el-surface) calc(l + 0.01) c h))
+                );
+
+                background-image: var(--el-bg-image);
+                --tw-ring-color: color-mix(in oklab, var(--el-checked-accent) 30%, transparent);
+                --tw-inset-shadow:
+                    inset 0 -1.5px 1px -1px var(--_el-dark),
+                    inset 0 1.5px 0.5px -0.5px var(--_el-light);
+                --tw-shadow:
+                    0 1px 2px color-mix(in oklab, var(--color-black) 10%, transparent),
+                    0 1px 1px color-mix(in oklab, var(--color-black) 6%, transparent);
+                box-shadow:
+                    var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+                    var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+
+                &[data-color-checked="white"] {
+                    --el-elevated-light: transparent;
+                    --el-elevated-to: oklch(from var(--el-surface) calc(l - 0.02) c h);
+                    --tw-ring-color: var(--el-checked-accent);
+                }
+
+                &[data-color-checked="gray"] {
+                    --el-elevated-light: color-mix(in oklab, var(--color-white) 45%, transparent);
+                    --el-elevated-to: oklch(from var(--el-surface) calc(l - 0.02) c h);
+                    --tw-ring-color: var(--el-checked-accent);
+                }
+            }
+        }
+
+        &:where([data-variant="elevated"], .el-variant-elevated):not(
+                [data-color-checked]:not([data-variant-checked="elevated"]):has(:checked)
+            ),
+        &[data-color-checked][data-variant-checked="elevated"]:has(:checked) {
+            @apply transition duration-100 motion-reduce:transition-none;
+
+            &:focus:not(:focus-visible),
+            &:active:not(:focus-visible) {
+                @apply outline-none;
+            }
+
+            &:active:not(:disabled, [data-loading], .el-loading) {
+                background-image: linear-gradient(
+                    oklch(from var(--el-surface) calc(l - 0.02) c h) 60%,
+                    oklch(from var(--el-surface) calc(l + 0.02) c h)
+                );
+                --tw-inset-shadow: inset 0 1.5px 1px -1px var(--_el-dark);
+                --tw-shadow: 0 0 #0000;
+                box-shadow:
+                    var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+                    var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+            }
         }
     }
 }

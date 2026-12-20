@@ -10,6 +10,9 @@
         ['white', 'solid'],
         ['rose', 'light'],
         ['sky', 'light'],
+        ['black', 'elevated'],
+        ['sky', 'elevated'],
+        ['rose', 'elevated'],
     ];
 @endphp
 
@@ -57,7 +60,7 @@
 
     <x-demo.section title="Colors">
         @foreach ($colors as [$color, $variant])
-            <x-demo.item :label="$variant === 'light' ? $color . ' (light)' : $color">
+            <x-demo.item :label="$variant !== 'solid' ? $color . ' (' . $variant . ')' : $color">
                 <x-kit::badge :count="5" :color="$color" :variant="$variant" />
             </x-demo.item>
         @endforeach

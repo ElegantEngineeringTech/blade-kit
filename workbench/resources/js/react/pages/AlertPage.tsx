@@ -101,6 +101,26 @@ export default function AlertPage() {
                 </div>
             </DemoSection>
 
+            <DemoSection
+                title="Elevated colors"
+                description="Tactile depth variant with subtle gradient and inset bevel."
+            >
+                <div className="grid w-full gap-2 sm:grid-cols-2">
+                    {solid.map((color) => (
+                        <Alert
+                            key={color}
+                            color={color}
+                            variant="elevated"
+                            size="base"
+                            className="rounded-md ring-1 ring-inset"
+                            icon={<iconify-icon icon="lucide:bell-ring" />}
+                        >
+                            {color}
+                        </Alert>
+                    ))}
+                </div>
+            </DemoSection>
+
             <DemoSection title="Sizes" description="Scales padding, text and icon.">
                 <div className="flex w-full flex-col items-start gap-2">
                     {sizes.map((size) => (

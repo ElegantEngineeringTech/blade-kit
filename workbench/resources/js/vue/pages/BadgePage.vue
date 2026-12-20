@@ -16,6 +16,9 @@ const colors = [
     { color: "white", variant: "solid" },
     { color: "rose", variant: "light" },
     { color: "sky", variant: "light" },
+    { color: "black", variant: "elevated" },
+    { color: "sky", variant: "elevated" },
+    { color: "rose", variant: "elevated" },
 ];
 
 const unread = ref(3);
@@ -71,7 +74,7 @@ const unread = ref(3);
             <DemoItem
                 v-for="item in colors"
                 :key="`${item.color}-${item.variant}`"
-                :label="item.variant === 'light' ? `${item.color} (light)` : item.color"
+                :label="item.variant !== 'solid' ? `${item.color} (${item.variant})` : item.color"
             >
                 <Badge :count="5" :color="item.color" :variant="item.variant" />
             </DemoItem>

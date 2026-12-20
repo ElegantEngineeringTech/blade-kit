@@ -6,6 +6,9 @@
         ['black', 'solid'],
         ['sky', 'light'],
         ['amber', 'light'],
+        ['white', 'elevated'],
+        ['gray', 'elevated'],
+        ['black', 'elevated'],
     ];
     $sizes = ['xs', 'sm', 'base', 'lg', 'xl'];
 @endphp
@@ -39,7 +42,7 @@ Line three</x-kit::textarea>
 
     <x-demo.section title="Colors">
         @foreach ($colors as [$color, $variant])
-            <x-demo.item :label="$variant === 'light' ? $color . ' (light)' : $color">
+            <x-demo.item :label="$variant !== 'solid' ? $color . ' (' . $variant . ')' : $color">
                 <x-kit::textarea :color="$color" :variant="$variant" rows="2" class="w-44 rounded-md ring-1 ring-inset"
                     placeholder="Placeholder" aria-label="{{ $color }} {{ $variant }} textarea" />
             </x-demo.item>

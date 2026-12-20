@@ -12,6 +12,9 @@ const colors = [
     { color: "black", variant: "solid" },
     { color: "sky", variant: "light" },
     { color: "amber", variant: "light" },
+    { color: "white", variant: "elevated" },
+    { color: "gray", variant: "elevated" },
+    { color: "black", variant: "elevated" },
 ];
 const sizes = ["xs", "sm", "base", "lg", "xl"];
 
@@ -95,7 +98,7 @@ const toolbar = [
             <DemoItem
                 v-for="item in colors"
                 :key="`${item.color}-${item.variant}`"
-                :label="item.variant === 'light' ? `${item.color} (light)` : item.color"
+                :label="item.variant !== 'solid' ? `${item.color} (${item.variant})` : item.color"
             >
                 <Textarea
                     :color="item.color"

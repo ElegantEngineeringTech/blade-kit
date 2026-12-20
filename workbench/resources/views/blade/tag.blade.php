@@ -20,6 +20,12 @@
         @endforeach
     </x-demo.section>
 
+    <x-demo.section title="Elevated colors">
+        @foreach ($solid as $color)
+            <x-kit::tag :color="$color" variant="elevated" class="rounded-md ring-1 ring-inset">{{ $color }}</x-kit::tag>
+        @endforeach
+    </x-demo.section>
+
     <x-demo.section title="Sizes">
         @foreach ($sizes as $size)
             <x-demo.item :label="$size">

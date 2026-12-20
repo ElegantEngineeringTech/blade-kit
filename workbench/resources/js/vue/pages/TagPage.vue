@@ -55,6 +55,18 @@ function toggleFilter(filter: string, checked: boolean) {
             </Tag>
         </DemoSection>
 
+        <DemoSection title="Elevated colors">
+            <Tag
+                v-for="color in solid"
+                :key="color"
+                :color="color"
+                variant="elevated"
+                class="rounded-md ring-1 ring-inset"
+            >
+                {{ color }}
+            </Tag>
+        </DemoSection>
+
         <DemoSection title="Sizes">
             <DemoItem v-for="size in sizes" :key="size" :label="size">
                 <Tag :size="size" color="sky" variant="light" class="rounded-md">

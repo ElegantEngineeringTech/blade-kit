@@ -49,6 +49,19 @@ export default function TagPage() {
                 ))}
             </DemoSection>
 
+            <DemoSection title="Elevated colors">
+                {solid.map((color) => (
+                    <Tag
+                        key={color}
+                        color={color}
+                        variant="elevated"
+                        className="rounded-md ring-1 ring-inset"
+                    >
+                        {color}
+                    </Tag>
+                ))}
+            </DemoSection>
+
             <DemoSection title="Sizes">
                 {sizes.map((size) => (
                     <DemoItem key={size} label={size}>
