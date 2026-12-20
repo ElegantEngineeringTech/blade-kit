@@ -6,6 +6,7 @@ const props = withDefaults(
         rows?: number;
         size?: string;
         color?: string;
+        variant?: string;
         autocomplete?: string;
         spellcheck?: boolean;
         autosized?: boolean;
@@ -13,6 +14,7 @@ const props = withDefaults(
     {
         rows: 1,
         size: "base",
+        variant: "solid",
         autocomplete: "off",
         spellcheck: true,
         autosized: false,
@@ -74,6 +76,7 @@ onMounted(() => {
         class="el-textarea el-spacing el-text el-bg el-ring el-outline el-border"
         :data-size="size"
         :data-color="color"
+        :data-variant="variant"
         :rows="rows"
         :autosized="autosized || undefined"
         :spellcheck="spellcheck"

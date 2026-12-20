@@ -1,5 +1,16 @@
 @php
-    $colors = ['rose', 'sky', 'emerald', 'amber', 'purple', 'black', 'gray', 'white', 'rose-light', 'sky-light'];
+    $colors = [
+        ['rose', 'solid'],
+        ['sky', 'solid'],
+        ['emerald', 'solid'],
+        ['amber', 'solid'],
+        ['purple', 'solid'],
+        ['black', 'solid'],
+        ['gray', 'solid'],
+        ['white', 'solid'],
+        ['rose', 'light'],
+        ['sky', 'light'],
+    ];
 @endphp
 
 <x-demo.page title="Badge"
@@ -45,9 +56,9 @@
     </x-demo.section>
 
     <x-demo.section title="Colors">
-        @foreach ($colors as $color)
-            <x-demo.item :label="$color">
-                <x-kit::badge :count="5" :color="$color" />
+        @foreach ($colors as [$color, $variant])
+            <x-demo.item :label="$variant === 'light' ? $color . ' (light)' : $color">
+                <x-kit::badge :count="5" :color="$color" :variant="$variant" />
             </x-demo.item>
         @endforeach
     </x-demo.section>

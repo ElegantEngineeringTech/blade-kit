@@ -9,7 +9,9 @@ const props = withDefaults(
         type?: string;
         size?: string;
         color?: string;
+        variant?: string;
         colorChecked?: string;
+        variantChecked?: string;
         disabled?: boolean;
         loading?: boolean;
         download?: boolean | string;
@@ -18,6 +20,8 @@ const props = withDefaults(
     }>(),
     {
         size: "base",
+        variant: "solid",
+        variantChecked: "solid",
         offset: true,
         disabled: false,
         loading: false,
@@ -53,7 +57,9 @@ const computedType = computed(() => {
         class="el-button el-spacing el-text el-bg el-ring el-outline el-border el-shadow"
         :data-size="size"
         :data-color="color"
+        :data-variant="variant"
         :data-color-checked="colorChecked"
+        :data-variant-checked="colorChecked ? variantChecked : undefined"
         :disabled="disabled || null"
         :type="computedType"
         :download="download || null"

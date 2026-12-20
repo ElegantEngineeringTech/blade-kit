@@ -64,28 +64,28 @@
             @apply gap-2 text-lg;
         }
 
-        &[data-color="sky-light"],
-        &.el-color-sky-light {
+        &[data-color="sky"]:where([data-variant="light"]),
+        &.el-color-sky:where(.el-variant-light) {
             @apply bg-sky-50 text-sky-700 shadow-sky-600/30 border-sky-500;
         }
 
-        &[data-color="emerald-light"],
-        &.el-color-emerald-light {
+        &[data-color="emerald"]:where([data-variant="light"]),
+        &.el-color-emerald:where(.el-variant-light) {
             @apply bg-emerald-50 text-emerald-700 shadow-emerald-600/30 border-emerald-500;
         }
 
-        &[data-color="amber-light"],
-        &.el-color-amber-light {
+        &[data-color="amber"]:where([data-variant="light"]),
+        &.el-color-amber:where(.el-variant-light) {
             @apply bg-amber-50 text-amber-700 shadow-amber-600/30 border-amber-500;
         }
 
-        &[data-color="rose-light"],
-        &.el-color-rose-light {
+        &[data-color="rose"]:where([data-variant="light"]),
+        &.el-color-rose:where(.el-variant-light) {
             @apply bg-rose-50 text-rose-700 shadow-rose-600/30 border-rose-500;
         }
 
-        &[data-color="purple-light"],
-        &.el-color-purple-light {
+        &[data-color="purple"]:where([data-variant="light"]),
+        &.el-color-purple:where(.el-variant-light) {
             @apply bg-purple-50 text-purple-700 shadow-purple-600/30 border-purple-500;
         } */
     }

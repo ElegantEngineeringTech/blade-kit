@@ -1,10 +1,15 @@
 import type { ComponentProps } from "react";
 import clsx from "clsx";
 
-type SelectProps = Omit<ComponentProps<"select">, "size"> & { size?: string; color?: string };
+type SelectProps = Omit<ComponentProps<"select">, "size"> & {
+    size?: string;
+    color?: string;
+    variant?: string;
+};
 export default function Select({
     size = "base",
     color = "white",
+    variant = "solid",
     className,
     ...props
 }: SelectProps) {
@@ -14,6 +19,7 @@ export default function Select({
             className={clsx("el-select el-text el-bg el-outline el-ring", className)}
             data-size={size}
             data-color={color}
+            data-variant={variant}
         />
     );
 }

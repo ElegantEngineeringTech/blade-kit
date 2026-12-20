@@ -1,6 +1,6 @@
 @php
     $solid = ['black', 'white', 'gray', 'sky', 'emerald', 'rose', 'purple', 'yellow', 'amber'];
-    $light = ['gray-light', 'sky-light', 'emerald-light', 'rose-light', 'purple-light', 'yellow-light', 'amber-light'];
+    $light = ['gray', 'sky', 'emerald', 'rose', 'purple', 'yellow', 'amber'];
     $sizes = ['2xs', 'xs', 'sm', 'base', 'lg', 'xl'];
 @endphp
 
@@ -16,14 +16,14 @@
 
     <x-demo.section title="Light colors">
         @foreach ($light as $color)
-            <x-kit::tag :color="$color" class="rounded-md">{{ $color }}</x-kit::tag>
+            <x-kit::tag :color="$color" variant="light" class="rounded-md">{{ $color }}</x-kit::tag>
         @endforeach
     </x-demo.section>
 
     <x-demo.section title="Sizes">
         @foreach ($sizes as $size)
             <x-demo.item :label="$size">
-                <x-kit::tag :size="$size" color="sky-light" class="rounded-md">
+                <x-kit::tag :size="$size" color="sky" variant="light" class="rounded-md">
                     <x-slot:icon>
                         <iconify-icon icon="lucide:tag"></iconify-icon>
                     </x-slot:icon>
@@ -43,7 +43,7 @@
 
     <x-demo.section title="Icons" description="icon and icon-right slots. unoffset removes the negative margin around icons.">
         <x-demo.item label="icon">
-            <x-kit::tag color="emerald-light" class="rounded-full">
+            <x-kit::tag color="emerald" variant="light" class="rounded-full">
                 <x-slot:icon>
                     <iconify-icon icon="lucide:circle-check"></iconify-icon>
                 </x-slot:icon>
@@ -70,7 +70,7 @@
         </x-demo.item>
 
         <x-demo.item label="unoffset">
-            <x-kit::tag color="emerald-light" unoffset class="rounded-full">
+            <x-kit::tag color="emerald" variant="light" unoffset class="rounded-full">
                 <x-slot:icon>
                     <iconify-icon icon="lucide:circle-check"></iconify-icon>
                 </x-slot:icon>
@@ -103,7 +103,7 @@
 
     <x-demo.section title="Truncate" description="truncate lets a long label shrink with an ellipsis inside a constrained width.">
         <div class="flex w-48 gap-2 rounded-md border border-dashed border-gray-300 p-2">
-            <x-kit::tag color="purple-light" truncate class="min-w-0 rounded-md">
+            <x-kit::tag color="purple" variant="light" truncate class="min-w-0 rounded-md">
                 <x-slot:icon>
                     <iconify-icon icon="lucide:file"></iconify-icon>
                 </x-slot:icon>
@@ -113,10 +113,10 @@
     </x-demo.section>
 
     <x-demo.section title="Links and tooltip" description="tag renders any element; tooltip adds a hover tooltip.">
-        <x-kit::tag tag="a" href="#links-and-tooltip" color="sky-light" class="rounded-md hover:underline">
+        <x-kit::tag tag="a" href="#links-and-tooltip" color="sky" variant="light" class="rounded-md hover:underline">
             #laravel
         </x-kit::tag>
-        <x-kit::tag color="amber-light" tooltip="Waiting for review since 2 days" class="rounded-md">
+        <x-kit::tag color="amber" variant="light" tooltip="Waiting for review since 2 days" class="rounded-md">
             <x-slot:icon>
                 <iconify-icon icon="lucide:clock"></iconify-icon>
             </x-slot:icon>

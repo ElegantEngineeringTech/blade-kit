@@ -6,15 +6,7 @@ import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
 
 const solid = ["black", "white", "gray", "sky", "emerald", "rose", "purple", "yellow", "amber"];
-const light = [
-    "gray-light",
-    "sky-light",
-    "emerald-light",
-    "rose-light",
-    "purple-light",
-    "yellow-light",
-    "amber-light",
-];
+const light = ["gray", "sky", "emerald", "rose", "purple", "yellow", "amber"];
 const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
 
 const initialTags = ["design", "laravel", "vue", "tailwind"];
@@ -52,14 +44,20 @@ function toggleFilter(filter: string, checked: boolean) {
         </DemoSection>
 
         <DemoSection title="Light colors">
-            <Tag v-for="color in light" :key="color" :color="color" class="rounded-md">
+            <Tag
+                v-for="color in light"
+                :key="color"
+                :color="color"
+                variant="light"
+                class="rounded-md"
+            >
                 {{ color }}
             </Tag>
         </DemoSection>
 
         <DemoSection title="Sizes">
             <DemoItem v-for="size in sizes" :key="size" :label="size">
-                <Tag :size="size" color="sky-light" class="rounded-md">
+                <Tag :size="size" color="sky" variant="light" class="rounded-md">
                     <template #icon>
                         <iconify-icon icon="lucide:tag"></iconify-icon>
                     </template>
@@ -81,7 +79,7 @@ function toggleFilter(filter: string, checked: boolean) {
             description='icon and icon-right slots. :offset="false" removes the negative margin around icons.'
         >
             <DemoItem label="#icon">
-                <Tag color="emerald-light" class="rounded-full">
+                <Tag color="emerald" variant="light" class="rounded-full">
                     <template #icon>
                         <iconify-icon icon="lucide:circle-check"></iconify-icon>
                     </template>
@@ -110,7 +108,7 @@ function toggleFilter(filter: string, checked: boolean) {
             </DemoItem>
 
             <DemoItem label=':offset="false"'>
-                <Tag color="emerald-light" :offset="false" class="rounded-full">
+                <Tag color="emerald" variant="light" :offset="false" class="rounded-full">
                     <template #icon>
                         <iconify-icon icon="lucide:circle-check"></iconify-icon>
                     </template>
@@ -163,7 +161,7 @@ function toggleFilter(filter: string, checked: boolean) {
             description="truncate lets a long label shrink with an ellipsis inside a constrained width."
         >
             <div class="flex w-48 gap-2 rounded-md border border-dashed border-gray-300 p-2">
-                <Tag color="purple-light" truncate class="min-w-0 rounded-md">
+                <Tag color="purple" variant="light" truncate class="min-w-0 rounded-md">
                     <template #icon>
                         <iconify-icon icon="lucide:file"></iconify-icon>
                     </template>
@@ -179,14 +177,21 @@ function toggleFilter(filter: string, checked: boolean) {
             <Tag
                 tag="a"
                 href="#links-and-tooltip"
-                color="sky-light"
+                color="sky"
+                variant="light"
                 class="rounded-md hover:underline"
             >
                 #laravel
             </Tag>
             <Tooltip>
                 <template #default="{ trigger }">
-                    <Tag v-bind="trigger" tabindex="0" color="amber-light" class="rounded-md">
+                    <Tag
+                        v-bind="trigger"
+                        tabindex="0"
+                        color="amber"
+                        variant="light"
+                        class="rounded-md"
+                    >
                         <template #icon>
                             <iconify-icon icon="lucide:clock"></iconify-icon>
                         </template>

@@ -164,7 +164,7 @@
 
                     <div class="flex max-h-56 flex-col gap-0.5 overflow-auto p-1">
                         <template x-for="option in filteredOptions" x-bind:key="option">
-                            <x-kit::button class="w-full rounded-md" color="transparent" color-checked="gray-light" size="sm">
+                            <x-kit::button class="w-full rounded-md" color="transparent" color-checked="gray" variant-checked="light" size="sm">
                                 <x-slot:input>
                                     <input type="checkbox" name="combobox[]" class="peer/input" x-bind:value="option" x-model="values" />
                                 </x-slot:input>

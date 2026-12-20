@@ -4,6 +4,7 @@
     'count' => 0,
     'max' => 99,
     'color' => 'rose',
+    'variant' => 'solid',
     'label' => null,
 ])
 
@@ -20,7 +21,7 @@
     'h-5 min-w-5 px-0.5' => $display !== null,
     'size-3' => $display === null,
     'el-badge el-text el-bg el-outline',
-]) }} data-color="{{ $color }}">
+]) }} data-color="{{ $color }}" data-variant="{{ $variant }}">
     @if ($display !== null)
         <span @if ($label) aria-hidden="true" @endif>{{ $display }}</span>
     @endif

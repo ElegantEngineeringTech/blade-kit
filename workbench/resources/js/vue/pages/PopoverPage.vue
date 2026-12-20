@@ -319,7 +319,8 @@ const menu = [
                                 :key="option"
                                 class="w-full rounded-md"
                                 color="transparent"
-                                color-checked="gray-light"
+                                color-checked="gray"
+                                variant-checked="light"
                                 size="sm"
                             >
                                 <template #input>

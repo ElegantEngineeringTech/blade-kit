@@ -5,15 +5,7 @@ import DemoPage from "../demo/DemoPage";
 import DemoSection from "../demo/DemoSection";
 
 const solid = ["black", "white", "gray", "sky", "emerald", "rose", "purple", "yellow", "amber"];
-const light = [
-    "gray-light",
-    "sky-light",
-    "emerald-light",
-    "rose-light",
-    "purple-light",
-    "yellow-light",
-    "amber-light",
-];
+const light = ["gray", "sky", "emerald", "rose", "purple", "yellow", "amber"];
 const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
 
 const initialTags = ["design", "laravel", "vue", "tailwind"];
@@ -51,7 +43,7 @@ export default function TagPage() {
 
             <DemoSection title="Light colors">
                 {light.map((color) => (
-                    <Tag key={color} color={color} className="rounded-md">
+                    <Tag key={color} color={color} variant="light" className="rounded-md">
                         {color}
                     </Tag>
                 ))}
@@ -62,7 +54,8 @@ export default function TagPage() {
                     <DemoItem key={size} label={size}>
                         <Tag
                             size={size}
-                            color="sky-light"
+                            color="sky"
+                            variant="light"
                             className="rounded-md"
                             icon={<iconify-icon icon="lucide:tag" />}
                         >
@@ -94,7 +87,8 @@ export default function TagPage() {
             >
                 <DemoItem label="icon">
                     <Tag
-                        color="emerald-light"
+                        color="emerald"
+                        variant="light"
                         className="rounded-full"
                         icon={<iconify-icon icon="lucide:circle-check" />}
                     >
@@ -128,7 +122,8 @@ export default function TagPage() {
 
                 <DemoItem label="offset={false}">
                     <Tag
-                        color="emerald-light"
+                        color="emerald"
+                        variant="light"
                         offset={false}
                         className="rounded-full"
                         icon={<iconify-icon icon="lucide:circle-check" />}
@@ -182,7 +177,8 @@ export default function TagPage() {
             >
                 <div className="flex w-48 gap-2 rounded-md border border-dashed border-gray-300 p-2">
                     <Tag
-                        color="purple-light"
+                        color="purple"
+                        variant="light"
                         truncate
                         className="min-w-0 rounded-md"
                         icon={<iconify-icon icon="lucide:file" />}
@@ -199,7 +195,8 @@ export default function TagPage() {
                 <Tag
                     tag="a"
                     href="#links-and-tooltip"
-                    color="sky-light"
+                    color="sky"
+                    variant="light"
                     className="rounded-md hover:underline"
                 >
                     #laravel
@@ -209,7 +206,8 @@ export default function TagPage() {
                         <Tag
                             {...trigger}
                             tabIndex={0}
-                            color="amber-light"
+                            color="amber"
+                            variant="light"
                             className="rounded-md"
                             icon={<iconify-icon icon="lucide:clock" />}
                         >

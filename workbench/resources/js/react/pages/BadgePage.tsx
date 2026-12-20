@@ -5,16 +5,16 @@ import DemoPage from "../demo/DemoPage";
 import DemoSection from "../demo/DemoSection";
 
 const colors = [
-    "rose",
-    "sky",
-    "emerald",
-    "amber",
-    "purple",
-    "black",
-    "gray",
-    "white",
-    "rose-light",
-    "sky-light",
+    { color: "rose", variant: "solid" },
+    { color: "sky", variant: "solid" },
+    { color: "emerald", variant: "solid" },
+    { color: "amber", variant: "solid" },
+    { color: "purple", variant: "solid" },
+    { color: "black", variant: "solid" },
+    { color: "gray", variant: "solid" },
+    { color: "white", variant: "solid" },
+    { color: "rose", variant: "light" },
+    { color: "sky", variant: "light" },
 ];
 
 const counts = [2, 9, 42, 99, 100, 1500];
@@ -67,9 +67,12 @@ export default function BadgePage() {
             </DemoSection>
 
             <DemoSection title="Colors">
-                {colors.map((color) => (
-                    <DemoItem key={color} label={color}>
-                        <Badge count={5} color={color} />
+                {colors.map((item) => (
+                    <DemoItem
+                        key={`${item.color}-${item.variant}`}
+                        label={item.variant === "light" ? `${item.color} (light)` : item.color}
+                    >
+                        <Badge count={5} color={item.color} variant={item.variant} />
                     </DemoItem>
                 ))}
             </DemoSection>

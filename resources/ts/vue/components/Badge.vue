@@ -6,12 +6,14 @@ const props = withDefaults(
         count?: number;
         max?: number;
         color?: string;
+        variant?: string;
         label?: string;
     }>(),
     {
         count: 0,
         max: 99,
         color: "rose",
+        variant: "solid",
     },
 );
 
@@ -31,6 +33,7 @@ const computedCount = computed(() => {
             'size-3': computedCount === null,
         }"
         :data-color="color"
+        :data-variant="variant"
     >
         <span v-if="computedCount !== null" :aria-hidden="label ? 'true' : undefined">
             {{ computedCount }}

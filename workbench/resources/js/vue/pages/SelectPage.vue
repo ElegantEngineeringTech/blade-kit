@@ -5,7 +5,15 @@ import DemoItem from "../demo/DemoItem.vue";
 import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
 
-const colors = ["white", "gray", "gray-light", "black", "sky-light", "emerald-light", "rose-light"];
+const colors = [
+    { color: "white", variant: "solid" },
+    { color: "gray", variant: "solid" },
+    { color: "gray", variant: "light" },
+    { color: "black", variant: "solid" },
+    { color: "sky", variant: "light" },
+    { color: "emerald", variant: "light" },
+    { color: "rose", variant: "light" },
+];
 const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
 
 const country = ref("France");
@@ -30,12 +38,17 @@ const countries = ["France", "Germany", "Italy", "Spain"];
         </DemoSection>
 
         <DemoSection title="Colors" description="white by default.">
-            <DemoItem v-for="color in colors" :key="color" :label="color">
+            <DemoItem
+                v-for="item in colors"
+                :key="`${item.color}-${item.variant}`"
+                :label="item.variant === 'light' ? `${item.color} (light)` : item.color"
+            >
                 <Select
                     default-value="Option"
-                    :color="color"
+                    :color="item.color"
+                    :variant="item.variant"
                     class="rounded-md ring-1 ring-inset"
-                    :aria-label="`${color} select`"
+                    :aria-label="`${item.color} ${item.variant} select`"
                 >
                     <option>Option</option>
                     <option>Another option</option>

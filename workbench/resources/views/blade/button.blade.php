@@ -1,6 +1,6 @@
 @php
     $solid = ['black', 'white', 'gray', 'sky', 'emerald', 'rose', 'purple', 'yellow', 'amber'];
-    $light = ['gray-light', 'sky-light', 'emerald-light', 'rose-light', 'purple-light', 'yellow-light', 'amber-light'];
+    $light = ['gray', 'sky', 'emerald', 'rose', 'purple', 'yellow', 'amber'];
     $sizes = ['2xs', 'xs', 'sm', 'base', 'lg', 'xl'];
 @endphp
 
@@ -16,7 +16,7 @@
 
     <x-demo.section title="Light colors" description="Tinted variants, for secondary actions.">
         @foreach ($light as $color)
-            <x-kit::button :color="$color" class="rounded-md ring-1 ring-inset">{{ $color }}</x-kit::button>
+            <x-kit::button :color="$color" variant="light" class="rounded-md ring-1 ring-inset">{{ $color }}</x-kit::button>
         @endforeach
         <x-kit::button color="transparent" class="rounded-md hover:bg-gray-100">transparent</x-kit::button>
     </x-demo.section>
@@ -129,7 +129,7 @@
         <x-kit::button color="black" disabled class="rounded-md ring-1 ring-inset">black</x-kit::button>
         <x-kit::button color="white" disabled class="rounded-md ring-1 ring-inset">white</x-kit::button>
         <x-kit::button color="sky" disabled class="rounded-md ring-1 ring-inset">sky</x-kit::button>
-        <x-kit::button color="rose-light" disabled class="rounded-md ring-1 ring-inset">rose-light</x-kit::button>
+        <x-kit::button color="rose" variant="light" disabled class="rounded-md ring-1 ring-inset">rose (light)</x-kit::button>
     </x-demo.section>
 
     <x-demo.section title="Loading"
@@ -146,7 +146,7 @@
         </x-demo.item>
 
         <x-demo.item label="x-kit::button.loaders">
-            <x-kit::button color="sky-light" class="w-64 rounded-md ring-1 ring-inset" data-loading>
+            <x-kit::button color="sky" variant="light" class="w-64 rounded-md ring-1 ring-inset" data-loading>
                 Generate report
                 <x-slot:loader>
                     <x-kit::button.loaders :delay="2_000" :items="['Loading…', 'This may take a moment…', 'Just a little longer…']" />
@@ -214,7 +214,7 @@
     </x-demo.section>
 
     <x-demo.section title="Toggle buttons"
-        description="Put a checkbox or radio in the input slot: the button becomes a label and color-checked styles the checked state (black by default).">
+        description="Put a checkbox or radio in the input slot: the button becomes a label and color-checked / variant-checked style the checked state (black by default).">
         <x-demo.item label="checkbox">
             <div class="flex gap-2">
                 @foreach (['Bold', 'Italic', 'Underline'] as $option)
@@ -243,12 +243,12 @@
 
         <x-demo.item label="color-checked">
             <div class="flex gap-2">
-                @foreach (['sky', 'emerald-light', 'rose', 'purple-light'] as $color)
-                    <x-kit::button color="white" :color-checked="$color" class="rounded-md ring-1 ring-inset">
+                @foreach ([['sky', 'solid'], ['emerald', 'light'], ['rose', 'solid'], ['purple', 'light']] as [$color, $variant])
+                    <x-kit::button color="white" :color-checked="$color" :variant-checked="$variant" class="rounded-md ring-1 ring-inset">
                         <x-slot:input>
-                            <input type="checkbox" name="button-color-checked[]" value="{{ $color }}" checked />
+                            <input type="checkbox" name="button-color-checked[]" value="{{ $color }}-{{ $variant }}" checked />
                         </x-slot:input>
-                        {{ $color }}
+                        {{ $variant === 'light' ? $color . ' (light)' : $color }}
                     </x-kit::button>
                 @endforeach
             </div>

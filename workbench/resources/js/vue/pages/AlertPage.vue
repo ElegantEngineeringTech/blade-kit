@@ -6,38 +6,43 @@ import DemoSection from "../demo/DemoSection.vue";
 
 const light = [
     {
-        color: "sky-light",
+        color: "sky",
         icon: "lucide:info",
         message: "A new version is available.",
     },
     {
-        color: "emerald-light",
+        color: "emerald",
         icon: "lucide:circle-check",
         message: "Your changes have been saved.",
     },
     {
-        color: "amber-light",
+        color: "amber",
         icon: "lucide:triangle-alert",
         message: "Your trial ends in 3 days.",
     },
     {
-        color: "rose-light",
+        color: "rose",
         icon: "lucide:circle-x",
         message: "We could not process your payment.",
     },
-    { color: "purple-light", icon: "lucide:sparkles", message: "Try the new AI assistant." },
-    { color: "yellow-light", icon: "lucide:lightbulb", message: "Tip: press ⌘K to search." },
-    { color: "gray-light", icon: "lucide:archive", message: "This project is archived." },
+    { color: "purple", icon: "lucide:sparkles", message: "Try the new AI assistant." },
+    { color: "yellow", icon: "lucide:lightbulb", message: "Tip: press ⌘K to search." },
+    { color: "gray", icon: "lucide:archive", message: "This project is archived." },
 ];
 const solid = ["sky", "emerald", "amber", "rose", "purple", "black", "white", "gray"];
 const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
 const styles = [
-    { color: "emerald-light", class: "rounded-none", label: "rounded-none" },
-    { color: "emerald-light", class: "rounded-full px-5", label: "rounded-full" },
-    { color: "emerald-light", class: "rounded-md ring-1 ring-inset", label: "ring-1" },
-    { color: "emerald-light", class: "border-l-4", label: "border-l-4" },
-    { color: "white", class: "rounded-md shadow-md ring-1 ring-inset", label: "white + shadow-md" },
-    { color: "rose-light", class: "rounded-md shadow-lg", label: "colored shadow-lg" },
+    { color: "emerald", variant: "light", class: "rounded-none", label: "rounded-none" },
+    { color: "emerald", variant: "light", class: "rounded-full px-5", label: "rounded-full" },
+    { color: "emerald", variant: "light", class: "rounded-md ring-1 ring-inset", label: "ring-1" },
+    { color: "emerald", variant: "light", class: "border-l-4", label: "border-l-4" },
+    {
+        color: "white",
+        variant: "solid",
+        class: "rounded-md shadow-md ring-1 ring-inset",
+        label: "white + shadow-md",
+    },
+    { color: "rose", variant: "light", class: "rounded-md shadow-lg", label: "colored shadow-lg" },
 ];
 
 const open = ref(true);
@@ -46,7 +51,7 @@ const open = ref(true);
 <template>
     <DemoPage
         title="Alert"
-        description="A message banner with an optional icon. sky-light and size lg by default."
+        description="A message banner with an optional icon. sky (light variant) and size lg by default."
         :tags="['Alert']"
     >
         <DemoSection title="Light colors" description="The usual choice for inline feedback.">
@@ -72,6 +77,7 @@ const open = ref(true);
                     v-for="color in solid"
                     :key="color"
                     :color="color"
+                    variant="solid"
                     size="base"
                     class="rounded-md ring-1 ring-inset"
                 >
@@ -95,7 +101,7 @@ const open = ref(true);
         </DemoSection>
 
         <DemoSection title="Without icon">
-            <Alert color="gray-light" class="w-full rounded-md">
+            <Alert color="gray" class="w-full rounded-md">
                 Scheduled maintenance on Sunday from 2:00 to 4:00 UTC.
             </Alert>
         </DemoSection>
@@ -104,7 +110,7 @@ const open = ref(true);
             title="Title, description and actions"
             description="The content is a slot: compose freely. Links are underlined automatically."
         >
-            <Alert color="amber-light" class="w-full rounded-lg ring-1 ring-inset">
+            <Alert color="amber" class="w-full rounded-lg ring-1 ring-inset">
                 <template #icon>
                     <iconify-icon icon="lucide:triangle-alert"></iconify-icon>
                 </template>
@@ -130,7 +136,7 @@ const open = ref(true);
 
         <DemoSection title="Dismissible" description="Add a close button and a v-if.">
             <div class="w-full">
-                <Alert v-if="open" color="sky-light" class="items-center rounded-md">
+                <Alert v-if="open" color="sky" class="items-center rounded-md">
                     <template #icon>
                         <iconify-icon icon="lucide:info"></iconify-icon>
                     </template>
@@ -165,6 +171,7 @@ const open = ref(true);
                     v-for="style in styles"
                     :key="style.label"
                     :color="style.color"
+                    :variant="style.variant"
                     :class="style.class"
                 >
                     {{ style.label }}

@@ -90,7 +90,12 @@ const plans = [
                 </div>
 
                 <div class="flex flex-wrap items-center justify-center gap-2">
-                    <Button color="rose-light" size="sm" class="rounded-md ring-1 ring-inset">
+                    <Button
+                        color="rose"
+                        variant="light"
+                        size="sm"
+                        class="rounded-md ring-1 ring-inset"
+                    >
                         <template #icon>
                             <iconify-icon icon="lucide:trash-2"></iconify-icon>
                         </template>
@@ -357,14 +362,14 @@ const plans = [
             </DemoCell>
 
             <DemoCell title="Alert" :href="url('alert')">
-                <Alert color="emerald-light" size="base" class="w-full rounded-md">
+                <Alert color="emerald" size="base" class="w-full rounded-md">
                     <template #icon>
                         <iconify-icon icon="lucide:circle-check"></iconify-icon>
                     </template>
                     Your changes have been saved.
                 </Alert>
 
-                <Alert color="rose-light" size="base" class="w-full rounded-md">
+                <Alert color="rose" size="base" class="w-full rounded-md">
                     <template #icon>
                         <iconify-icon icon="lucide:triangle-alert"></iconify-icon>
                     </template>
@@ -393,9 +398,9 @@ const plans = [
 
             <DemoCell title="Tag" :href="url('tag')">
                 <div class="flex max-w-64 flex-wrap justify-center gap-2">
-                    <Tag color="emerald-light" class="rounded-full">Active</Tag>
-                    <Tag color="amber-light" class="rounded-full">Pending</Tag>
-                    <Tag color="rose-light" class="rounded-full">Failed</Tag>
+                    <Tag color="emerald" variant="light" class="rounded-full">Active</Tag>
+                    <Tag color="amber" variant="light" class="rounded-full">Pending</Tag>
+                    <Tag color="rose" variant="light" class="rounded-full">Failed</Tag>
                     <Tag color="white" class="rounded-full ring-1 ring-inset">
                         <template #icon>
                             <iconify-icon icon="lucide:hash"></iconify-icon>

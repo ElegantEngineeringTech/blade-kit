@@ -5,6 +5,7 @@ type BadgeProps = ComponentProps<"span"> & {
     count?: number;
     max?: number;
     color?: string;
+    variant?: string;
     label?: string;
 };
 
@@ -12,6 +13,7 @@ export default function Badge({
     count = 0,
     max = 99,
     color = "rose",
+    variant = "solid",
     label,
     className,
     ...props
@@ -32,6 +34,7 @@ export default function Badge({
                 className,
             )}
             data-color={color}
+            data-variant={variant}
         >
             {computedCount !== null && (
                 <span aria-hidden={label ? true : undefined}>{computedCount}</span>

@@ -1,18 +1,18 @@
 @php
     $light = [
-        'sky-light' => ['lucide:info', 'A new version is available.'],
-        'emerald-light' => ['lucide:circle-check', 'Your changes have been saved.'],
-        'amber-light' => ['lucide:triangle-alert', 'Your trial ends in 3 days.'],
-        'rose-light' => ['lucide:circle-x', 'We could not process your payment.'],
-        'purple-light' => ['lucide:sparkles', 'Try the new AI assistant.'],
-        'yellow-light' => ['lucide:lightbulb', 'Tip: press ⌘K to search.'],
-        'gray-light' => ['lucide:archive', 'This project is archived.'],
+        'sky' => ['lucide:info', 'A new version is available.'],
+        'emerald' => ['lucide:circle-check', 'Your changes have been saved.'],
+        'amber' => ['lucide:triangle-alert', 'Your trial ends in 3 days.'],
+        'rose' => ['lucide:circle-x', 'We could not process your payment.'],
+        'purple' => ['lucide:sparkles', 'Try the new AI assistant.'],
+        'yellow' => ['lucide:lightbulb', 'Tip: press ⌘K to search.'],
+        'gray' => ['lucide:archive', 'This project is archived.'],
     ];
     $solid = ['sky', 'emerald', 'amber', 'rose', 'purple', 'black', 'white', 'gray'];
     $sizes = ['2xs', 'xs', 'sm', 'base', 'lg', 'xl'];
 @endphp
 
-<x-demo.page title="Alert" description="A message banner with an optional icon. sky-light and size lg by default."
+<x-demo.page title="Alert" description="A message banner with an optional icon. sky (light variant) and size lg by default."
     :tags="['x-kit::alert']">
 
     <x-demo.section title="Light colors" description="The usual choice for inline feedback.">
@@ -32,7 +32,7 @@
     <x-demo.section title="Solid colors" description="For high-emphasis, page-level messages.">
         <div class="grid w-full gap-2 sm:grid-cols-2">
             @foreach ($solid as $color)
-                <x-kit::alert :color="$color" size="base" class="rounded-md ring-1 ring-inset">
+                <x-kit::alert :color="$color" variant="solid" size="base" class="rounded-md ring-1 ring-inset">
                     <x-slot:icon>
                         <iconify-icon icon="lucide:bell-ring"></iconify-icon>
                     </x-slot:icon>
@@ -56,13 +56,13 @@
     </x-demo.section>
 
     <x-demo.section title="Without icon">
-        <x-kit::alert color="gray-light" class="w-full rounded-md">
+        <x-kit::alert color="gray" class="w-full rounded-md">
             Scheduled maintenance on Sunday from 2:00 to 4:00 UTC.
         </x-kit::alert>
     </x-demo.section>
 
     <x-demo.section title="Title, description and actions" description="The content is a slot: compose freely. Links are underlined automatically.">
-        <x-kit::alert color="amber-light" class="w-full rounded-lg ring-1 ring-inset">
+        <x-kit::alert color="amber" class="w-full rounded-lg ring-1 ring-inset">
             <x-slot:icon>
                 <iconify-icon icon="lucide:triangle-alert"></iconify-icon>
             </x-slot:icon>
@@ -79,7 +79,7 @@
 
     <x-demo.section title="Dismissible" description="Add a close button with a bit of Alpine.">
         <div class="w-full" x-data="{ open: true }">
-            <x-kit::alert color="sky-light" class="items-center rounded-md" x-show="open" x-transition.opacity>
+            <x-kit::alert color="sky" class="items-center rounded-md" x-show="open" x-transition.opacity>
                 <x-slot:icon>
                     <iconify-icon icon="lucide:info"></iconify-icon>
                 </x-slot:icon>
@@ -100,12 +100,12 @@
 
     <x-demo.section title="Styles" description="Shape and accents are utility classes.">
         <div class="grid w-full gap-3 sm:grid-cols-2">
-            <x-kit::alert color="emerald-light" class="rounded-none">rounded-none</x-kit::alert>
-            <x-kit::alert color="emerald-light" class="rounded-full px-5">rounded-full</x-kit::alert>
-            <x-kit::alert color="emerald-light" class="rounded-md ring-1 ring-inset">ring-1</x-kit::alert>
-            <x-kit::alert color="emerald-light" class="border-l-4">border-l-4</x-kit::alert>
-            <x-kit::alert color="white" class="rounded-md shadow-md ring-1 ring-inset">white + shadow-md</x-kit::alert>
-            <x-kit::alert color="rose-light" class="rounded-md shadow-lg">colored shadow-lg</x-kit::alert>
+            <x-kit::alert color="emerald" class="rounded-none">rounded-none</x-kit::alert>
+            <x-kit::alert color="emerald" class="rounded-full px-5">rounded-full</x-kit::alert>
+            <x-kit::alert color="emerald" class="rounded-md ring-1 ring-inset">ring-1</x-kit::alert>
+            <x-kit::alert color="emerald" class="border-l-4">border-l-4</x-kit::alert>
+            <x-kit::alert color="white" variant="solid" class="rounded-md shadow-md ring-1 ring-inset">white + shadow-md</x-kit::alert>
+            <x-kit::alert color="rose" class="rounded-md shadow-lg">colored shadow-lg</x-kit::alert>
         </div>
     </x-demo.section>
 

@@ -7,12 +7,14 @@ const props = withDefaults(
         type?: string;
         size?: string;
         color?: string;
+        variant?: string;
         offset?: boolean;
         truncate?: boolean;
     }>(),
     {
         tag: "span",
         size: "2xs",
+        variant: "solid",
         offset: true,
         truncate: false,
     },
@@ -32,6 +34,7 @@ const slots = defineSlots<{
         class="el-tag el-spacing el-text el-bg el-ring el-outline el-border el-shadow"
         :data-size="size"
         :data-color="color"
+        :data-variant="variant"
     >
         <TagIcon v-if="slots.icon" :offset="offset">
             <slot name="icon" />

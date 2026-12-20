@@ -111,7 +111,8 @@ export default function TooltipPage() {
                             <Tag
                                 {...trigger}
                                 tabIndex={0}
-                                color="amber-light"
+                                color="amber"
+                                variant="light"
                                 className="rounded-md"
                                 icon={<iconify-icon icon="lucide:clock" />}
                             >

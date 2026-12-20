@@ -6,14 +6,14 @@ import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
 
 const colors = [
-    "white",
-    "gray",
-    "gray-light",
-    "black",
-    "sky-light",
-    "emerald-light",
-    "rose-light",
-    "transparent",
+    { color: "white", variant: "solid" },
+    { color: "gray", variant: "solid" },
+    { color: "gray", variant: "light" },
+    { color: "black", variant: "solid" },
+    { color: "sky", variant: "light" },
+    { color: "emerald", variant: "light" },
+    { color: "rose", variant: "light" },
+    { color: "transparent", variant: "solid" },
 ];
 const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
 
@@ -40,12 +40,17 @@ const search = ref("");
         </DemoSection>
 
         <DemoSection title="Colors" description="white by default.">
-            <DemoItem v-for="color in colors" :key="color" :label="color">
+            <DemoItem
+                v-for="item in colors"
+                :key="`${item.color}-${item.variant}`"
+                :label="item.variant === 'light' ? `${item.color} (light)` : item.color"
+            >
                 <Input
-                    :color="color"
+                    :color="item.color"
+                    :variant="item.variant"
                     class="w-44 rounded-md ring-1 ring-inset"
                     placeholder="Placeholder"
-                    :aria-label="`${color} input`"
+                    :aria-label="`${item.color} ${item.variant} input`"
                 />
             </DemoItem>
         </DemoSection>

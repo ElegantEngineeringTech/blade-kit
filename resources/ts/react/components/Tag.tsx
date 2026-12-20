@@ -7,6 +7,7 @@ type TagProps<T extends ElementType = "span"> = {
     type?: string;
     size?: string;
     color?: string;
+    variant?: string;
     offset?: boolean;
     truncate?: boolean;
     children?: ReactNode;
@@ -20,6 +21,7 @@ export default function Tag<T extends ElementType = "span">({
     type,
     size = "2xs",
     color,
+    variant = "solid",
     offset = true,
     truncate = false,
     children,
@@ -40,6 +42,7 @@ export default function Tag<T extends ElementType = "span">({
             )}
             data-size={size}
             data-color={color}
+            data-variant={variant}
             type={type}
         >
             {icon && <TagIcon offset={offset}>{icon}</TagIcon>}

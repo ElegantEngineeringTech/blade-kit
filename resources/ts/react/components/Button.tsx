@@ -18,7 +18,9 @@ type ButtonProps = {
     type?: ButtonHTMLAttributes<HTMLButtonElement>["type"];
     size?: string;
     color?: string;
+    variant?: string;
     colorChecked?: string;
+    variantChecked?: string;
     disabled?: boolean;
     loading?: boolean;
     download?: boolean | string;
@@ -44,7 +46,9 @@ export default function Button({
     type,
     size = "base",
     color,
+    variant = "solid",
     colorChecked,
+    variantChecked = "solid",
     disabled = false,
     loading = false,
     download,
@@ -77,7 +81,9 @@ export default function Button({
             )}
             data-size={size}
             data-color={color}
+            data-variant={variant}
             data-color-checked={colorChecked}
+            data-variant-checked={colorChecked ? variantChecked : undefined}
             disabled={disabled || undefined}
             type={computedType}
             download={download || undefined}

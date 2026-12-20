@@ -5,15 +5,7 @@ import DemoPage from "../demo/DemoPage";
 import DemoSection from "../demo/DemoSection";
 
 const solid = ["black", "white", "gray", "sky", "emerald", "rose", "purple", "yellow", "amber"];
-const light = [
-    "gray-light",
-    "sky-light",
-    "emerald-light",
-    "rose-light",
-    "purple-light",
-    "yellow-light",
-    "amber-light",
-];
+const light = ["gray", "sky", "emerald", "rose", "purple", "yellow", "amber"];
 const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
 
 const formatting = [
@@ -24,7 +16,12 @@ const formatting = [
 
 const formatOptions = ["Bold", "Italic", "Underline"];
 const sizeOptions = ["S", "M", "L", "XL"];
-const checkedColors = ["sky", "emerald-light", "rose", "purple-light"];
+const checkedColors = [
+    { color: "sky", variant: "solid" },
+    { color: "emerald", variant: "light" },
+    { color: "rose", variant: "solid" },
+    { color: "purple", variant: "light" },
+];
 const periods = ["Day", "Week", "Month", "Year"];
 const views = [
     { icon: "lucide:list", label: "List" },
@@ -64,7 +61,12 @@ export default function ButtonPage() {
 
             <DemoSection title="Light colors" description="Tinted variants, for secondary actions.">
                 {light.map((color) => (
-                    <Button key={color} color={color} className="rounded-md ring-1 ring-inset">
+                    <Button
+                        key={color}
+                        color={color}
+                        variant="light"
+                        className="rounded-md ring-1 ring-inset"
+                    >
                         {color}
                     </Button>
                 ))}
@@ -223,8 +225,13 @@ export default function ButtonPage() {
                 <Button color="sky" disabled className="rounded-md ring-1 ring-inset">
                     sky
                 </Button>
-                <Button color="rose-light" disabled className="rounded-md ring-1 ring-inset">
-                    rose-light
+                <Button
+                    color="rose"
+                    variant="light"
+                    disabled
+                    className="rounded-md ring-1 ring-inset"
+                >
+                    rose (light)
                 </Button>
             </DemoSection>
 
@@ -325,7 +332,7 @@ export default function ButtonPage() {
 
             <DemoSection
                 title="Toggle buttons"
-                description="Pass a checkbox or radio as the input prop: the button becomes a label and colorChecked styles the checked state. checked and onChange go on the input."
+                description="Pass a checkbox or radio as the input prop: the button becomes a label and colorChecked / variantChecked style the checked state. checked and onChange go on the input."
             >
                 <DemoItem label={`checkbox: ${formats.join(", ") || "none"}`}>
                     <div className="flex gap-2">
@@ -385,15 +392,22 @@ export default function ButtonPage() {
 
                 <DemoItem label="colorChecked">
                     <div className="flex gap-2">
-                        {checkedColors.map((color) => (
+                        {checkedColors.map((item) => (
                             <Button
-                                key={color}
+                                key={`${item.color}-${item.variant}`}
                                 color="white"
-                                colorChecked={color}
+                                colorChecked={item.color}
+                                variantChecked={item.variant}
                                 className="rounded-md ring-1 ring-inset"
-                                input={<input type="checkbox" value={color} defaultChecked />}
+                                input={
+                                    <input
+                                        type="checkbox"
+                                        value={`${item.color}-${item.variant}`}
+                                        defaultChecked
+                                    />
+                                }
                             >
-                                {color}
+                                {item.variant === "light" ? `${item.color} (light)` : item.color}
                             </Button>
                         ))}
                     </div>

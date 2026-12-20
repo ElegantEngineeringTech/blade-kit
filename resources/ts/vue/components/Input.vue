@@ -3,11 +3,13 @@ const props = withDefaults(
     defineProps<{
         size?: string;
         color?: string;
+        variant?: string;
         defaultValue?: string | number;
     }>(),
     {
         size: "base",
         color: "white",
+        variant: "solid",
     },
 );
 
@@ -23,6 +25,7 @@ if (model.value === undefined) {
         v-model="model"
         class="el-input el-text el-bg el-ring el-outline el-border"
         :data-color="color"
+        :data-variant="variant"
         :data-size="size"
     />
 </template>

@@ -104,7 +104,13 @@ const pinned = ref(false);
             <DemoItem label="tag">
                 <Tooltip>
                     <template #default="{ trigger }">
-                        <Tag v-bind="trigger" tabindex="0" color="amber-light" class="rounded-md">
+                        <Tag
+                            v-bind="trigger"
+                            tabindex="0"
+                            color="amber"
+                            variant="light"
+                            class="rounded-md"
+                        >
                             <template #icon>
                                 <iconify-icon icon="lucide:clock"></iconify-icon>
                             </template>

@@ -5,6 +5,7 @@ import InputIcon from "./InputIcon";
 type InputGroupProps = Omit<ComponentProps<"div">, "defaultValue" | "onChange"> & {
     size?: string;
     color?: string;
+    variant?: string;
     start?: ReactNode;
     icon?: ReactNode;
     iconRight?: ReactNode;
@@ -18,6 +19,7 @@ type InputGroupProps = Omit<ComponentProps<"div">, "defaultValue" | "onChange"> 
 export default function InputGroup({
     size = "base",
     color = "white",
+    variant = "solid",
     start,
     icon,
     iconRight,
@@ -35,6 +37,7 @@ export default function InputGroup({
             className={clsx("el-input el-text el-bg el-outline el-border el-ring", className)}
             data-size={size}
             data-color={color}
+            data-variant={variant}
         >
             {start}
             <div className="relative flex min-w-0 grow">

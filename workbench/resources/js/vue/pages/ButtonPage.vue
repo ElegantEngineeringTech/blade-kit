@@ -6,15 +6,7 @@ import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
 
 const solid = ["black", "white", "gray", "sky", "emerald", "rose", "purple", "yellow", "amber"];
-const light = [
-    "gray-light",
-    "sky-light",
-    "emerald-light",
-    "rose-light",
-    "purple-light",
-    "yellow-light",
-    "amber-light",
-];
+const light = ["gray", "sky", "emerald", "rose", "purple", "yellow", "amber"];
 const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
 
 const sending = ref(false);
@@ -59,6 +51,7 @@ function onFiles(event: Event) {
                 v-for="color in light"
                 :key="color"
                 :color="color"
+                variant="light"
                 class="rounded-md ring-1 ring-inset"
             >
                 {{ color }}
@@ -195,8 +188,8 @@ function onFiles(event: Event) {
             <Button color="black" disabled class="rounded-md ring-1 ring-inset">black</Button>
             <Button color="white" disabled class="rounded-md ring-1 ring-inset">white</Button>
             <Button color="sky" disabled class="rounded-md ring-1 ring-inset">sky</Button>
-            <Button color="rose-light" disabled class="rounded-md ring-1 ring-inset">
-                rose-light
+            <Button color="rose" variant="light" disabled class="rounded-md ring-1 ring-inset">
+                rose (light)
             </Button>
         </DemoSection>
 
@@ -304,7 +297,7 @@ function onFiles(event: Event) {
 
         <DemoSection
             title="Toggle buttons"
-            description="Put a checkbox or radio in the input slot: the button becomes a label and color-checked styles the checked state. v-model goes on the input."
+            description="Put a checkbox or radio in the input slot: the button becomes a label and color-checked / variant-checked style the checked state. v-model goes on the input."
         >
             <DemoItem :label="`checkbox: ${formats.join(', ') || 'none'}`">
                 <div class="flex gap-2">
@@ -348,16 +341,26 @@ function onFiles(event: Event) {
             <DemoItem label="color-checked">
                 <div class="flex gap-2">
                     <Button
-                        v-for="color in ['sky', 'emerald-light', 'rose', 'purple-light']"
-                        :key="color"
+                        v-for="item in [
+                            { color: 'sky', variant: 'solid' },
+                            { color: 'emerald', variant: 'light' },
+                            { color: 'rose', variant: 'solid' },
+                            { color: 'purple', variant: 'light' },
+                        ]"
+                        :key="`${item.color}-${item.variant}`"
                         color="white"
-                        :color-checked="color"
+                        :color-checked="item.color"
+                        :variant-checked="item.variant"
                         class="rounded-md ring-1 ring-inset"
                     >
                         <template #input>
-                            <input type="checkbox" :value="color" checked />
+                            <input
+                                type="checkbox"
+                                :value="`${item.color}-${item.variant}`"
+                                checked
+                            />
                         </template>
-                        {{ color }}
+                        {{ item.variant === "light" ? `${item.color} (light)` : item.color }}
                     </Button>
                 </div>
             </DemoItem>

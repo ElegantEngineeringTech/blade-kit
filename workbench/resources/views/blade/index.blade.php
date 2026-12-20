@@ -31,7 +31,7 @@
                 </div>
 
                 <div class="flex flex-wrap items-center justify-center gap-2">
-                    <x-kit::button color="rose-light" size="sm" class="rounded-md ring-1 ring-inset">
+                    <x-kit::button color="rose" variant="light" size="sm" class="rounded-md ring-1 ring-inset">
                         <x-slot:icon>
                             <iconify-icon icon="lucide:trash-2"></iconify-icon>
                         </x-slot:icon>
@@ -225,14 +225,14 @@
             </x-demo.cell>
 
             <x-demo.cell title="Alert" :href="route('blade.show', 'alert')">
-                <x-kit::alert color="emerald-light" size="base" class="w-full rounded-md">
+                <x-kit::alert color="emerald" size="base" class="w-full rounded-md">
                     <x-slot:icon>
                         <iconify-icon icon="lucide:circle-check"></iconify-icon>
                     </x-slot:icon>
                     Your changes have been saved.
                 </x-kit::alert>
 
-                <x-kit::alert color="rose-light" size="base" class="w-full rounded-md">
+                <x-kit::alert color="rose" size="base" class="w-full rounded-md">
                     <x-slot:icon>
                         <iconify-icon icon="lucide:triangle-alert"></iconify-icon>
                     </x-slot:icon>
@@ -257,9 +257,9 @@
 
             <x-demo.cell title="Tag" :href="route('blade.show', 'tag')">
                 <div class="flex max-w-64 flex-wrap justify-center gap-2">
-                    <x-kit::tag color="emerald-light" class="rounded-full">Active</x-kit::tag>
-                    <x-kit::tag color="amber-light" class="rounded-full">Pending</x-kit::tag>
-                    <x-kit::tag color="rose-light" class="rounded-full">Failed</x-kit::tag>
+                    <x-kit::tag color="emerald" variant="light" class="rounded-full">Active</x-kit::tag>
+                    <x-kit::tag color="amber" variant="light" class="rounded-full">Pending</x-kit::tag>
+                    <x-kit::tag color="rose" variant="light" class="rounded-full">Failed</x-kit::tag>
                     <x-kit::tag color="white" class="rounded-full ring-1 ring-inset">
                         <x-slot:icon>
                             <iconify-icon icon="lucide:hash"></iconify-icon>

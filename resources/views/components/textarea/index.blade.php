@@ -4,13 +4,14 @@
     'rows' => 1,
     'size' => 'base',
     'color' => null,
+    'variant' => 'solid',
     'autocomplete' => 'off',
     'spellcheck' => 'true',
     'autosized' => false,
 ])
 
 <textarea {{ $attributes->class(['el-textarea el-spacing el-text el-bg el-ring el-outline el-border']) }}
-    data-size="{{ $size }}" data-color="{{ $color }}" @if ($autosized) autosized @endif
+    data-size="{{ $size }}" data-color="{{ $color }}" data-variant="{{ $variant }}" @if ($autosized) autosized @endif
     rows="{{ $rows }}" autocomplete="{{ $autocomplete }}" spellcheck="{{ $spellcheck }}"
     {{ when($autocomplete === 'off', 'data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other"') }}
     x-data="{

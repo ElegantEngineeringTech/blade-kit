@@ -6,6 +6,7 @@ type TextareaProps = Omit<ComponentProps<"textarea">, "size"> & {
     rows?: number;
     size?: string;
     color?: string;
+    variant?: string;
     autocomplete?: string;
     autosized?: boolean;
 };
@@ -15,6 +16,7 @@ export default function Textarea({
     rows = 1,
     size = "base",
     color,
+    variant = "solid",
     autocomplete = "off",
     spellCheck = true,
     autosized = false,
@@ -65,6 +67,7 @@ export default function Textarea({
             )}
             data-size={size}
             data-color={color}
+            data-variant={variant}
             rows={rows}
             spellCheck={spellCheck}
             autoComplete={autocomplete}

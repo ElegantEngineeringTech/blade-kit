@@ -6,16 +6,16 @@ import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
 
 const colors = [
-    "rose",
-    "sky",
-    "emerald",
-    "amber",
-    "purple",
-    "black",
-    "gray",
-    "white",
-    "rose-light",
-    "sky-light",
+    { color: "rose", variant: "solid" },
+    { color: "sky", variant: "solid" },
+    { color: "emerald", variant: "solid" },
+    { color: "amber", variant: "solid" },
+    { color: "purple", variant: "solid" },
+    { color: "black", variant: "solid" },
+    { color: "gray", variant: "solid" },
+    { color: "white", variant: "solid" },
+    { color: "rose", variant: "light" },
+    { color: "sky", variant: "light" },
 ];
 
 const unread = ref(3);
@@ -68,8 +68,12 @@ const unread = ref(3);
         </DemoSection>
 
         <DemoSection title="Colors">
-            <DemoItem v-for="color in colors" :key="color" :label="color">
-                <Badge :count="5" :color="color" />
+            <DemoItem
+                v-for="item in colors"
+                :key="`${item.color}-${item.variant}`"
+                :label="item.variant === 'light' ? `${item.color} (light)` : item.color"
+            >
+                <Badge :count="5" :color="item.color" :variant="item.variant" />
             </DemoItem>
         </DemoSection>
 

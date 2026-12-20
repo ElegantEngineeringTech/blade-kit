@@ -2,6 +2,7 @@
     'tag' => null,
     'size' => 'base',
     'colorChecked' => null,
+    'variantChecked' => 'solid',
     'icon' => null,
     'iconRight' => null,
     'content' => null,
@@ -27,7 +28,7 @@
         'wire:loading.attr.busy' => 'aria-busy',
         'wire:loading.class' => 'el-loading',
     ]),
-)" :size="$size" :color-checked="$_colorChecked" :tag="$_tag">
+)" :size="$size" :color-checked="$_colorChecked" :variant-checked="$variantChecked" :tag="$_tag">
     {{ $before }}
     {{ $input }}
 

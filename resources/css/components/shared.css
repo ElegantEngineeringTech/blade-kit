@@ -84,8 +84,8 @@
             @apply bg-gray-100 text-gray-600;
         }
 
-        &[data-color="gray-light"],
-        &.el-color-gray-light {
+        &[data-color="gray"]:where([data-variant="light"]),
+        &.el-color-gray:where(.el-variant-light) {
             @apply bg-gray-400/20 text-gray-800;
         }
 
@@ -94,8 +94,8 @@
             @apply bg-sky-500 text-white placeholder:text-white/60;
         }
 
-        &[data-color="sky-light"],
-        &.el-color-sky-light {
+        &[data-color="sky"]:where([data-variant="light"]),
+        &.el-color-sky:where(.el-variant-light) {
             @apply bg-sky-400/20 text-sky-800 placeholder:text-sky-800/40;
         }
 
@@ -104,8 +104,8 @@
             @apply bg-emerald-500 text-white placeholder:text-white/60;
         }
 
-        &[data-color="emerald-light"],
-        &.el-color-emerald-light {
+        &[data-color="emerald"]:where([data-variant="light"]),
+        &.el-color-emerald:where(.el-variant-light) {
             @apply bg-emerald-400/20 text-emerald-800 placeholder:text-emerald-800/40;
         }
 
@@ -114,8 +114,8 @@
             @apply bg-rose-500 text-white placeholder:text-white/60;
         }
 
-        &[data-color="rose-light"],
-        &.el-color-rose-light {
+        &[data-color="rose"]:where([data-variant="light"]),
+        &.el-color-rose:where(.el-variant-light) {
             @apply bg-rose-400/20 text-rose-800 placeholder:text-rose-800/40;
         }
 
@@ -124,8 +124,8 @@
             @apply bg-purple-500 text-white placeholder:text-white/60;
         }
 
-        &[data-color="purple-light"],
-        &.el-color-purple-light {
+        &[data-color="purple"]:where([data-variant="light"]),
+        &.el-color-purple:where(.el-variant-light) {
             @apply bg-purple-400/20 text-purple-800 placeholder:text-purple-800/40;
         }
 
@@ -134,8 +134,8 @@
             @apply bg-yellow-500 text-white placeholder:text-white/60;
         }
 
-        &[data-color="yellow-light"],
-        &.el-color-yellow-light {
+        &[data-color="yellow"]:where([data-variant="light"]),
+        &.el-color-yellow:where(.el-variant-light) {
             @apply bg-yellow-400/20 text-yellow-800 placeholder:text-yellow-800/40;
         }
 
@@ -144,8 +144,8 @@
             @apply bg-amber-500 text-white placeholder:text-white/60;
         }
 
-        &[data-color="amber-light"],
-        &.el-color-amber-light {
+        &[data-color="amber"]:where([data-variant="light"]),
+        &.el-color-amber:where(.el-variant-light) {
             @apply bg-amber-400/20 text-amber-800 placeholder:text-amber-800/40;
         }
 
@@ -168,56 +168,56 @@
         &.el-color-gray {
             @apply ring-gray-200;
         }
-        &[data-color="gray-light"],
-        &.el-color-gray-light {
+        &[data-color="gray"]:where([data-variant="light"]),
+        &.el-color-gray:where(.el-variant-light) {
             @apply ring-gray-100;
         }
         &[data-color="sky"],
         &.el-color-sky {
             @apply ring-sky-600;
         }
-        &[data-color="sky-light"],
-        &.el-color-sky-light {
+        &[data-color="sky"]:where([data-variant="light"]),
+        &.el-color-sky:where(.el-variant-light) {
             @apply ring-sky-800/10;
         }
         &[data-color="emerald"],
         &.el-color-emerald {
             @apply ring-emerald-600;
         }
-        &[data-color="emerald-light"],
-        &.el-color-emerald-light {
+        &[data-color="emerald"]:where([data-variant="light"]),
+        &.el-color-emerald:where(.el-variant-light) {
             @apply ring-emerald-800/10;
         }
         &[data-color="rose"],
         &.el-color-rose {
             @apply ring-rose-600;
         }
-        &[data-color="rose-light"],
-        &.el-color-rose-light {
+        &[data-color="rose"]:where([data-variant="light"]),
+        &.el-color-rose:where(.el-variant-light) {
             @apply ring-rose-800/10;
         }
         &[data-color="purple"],
         &.el-color-purple {
             @apply ring-purple-600;
         }
-        &[data-color="purple-light"],
-        &.el-color-purple-light {
+        &[data-color="purple"]:where([data-variant="light"]),
+        &.el-color-purple:where(.el-variant-light) {
             @apply ring-purple-800/10;
         }
         &[data-color="yellow"],
         &.el-color-yellow {
             @apply ring-yellow-600;
         }
-        &[data-color="yellow-light"],
-        &.el-color-yellow-light {
+        &[data-color="yellow"]:where([data-variant="light"]),
+        &.el-color-yellow:where(.el-variant-light) {
             @apply ring-yellow-800/10;
         }
         &[data-color="amber"],
         &.el-color-amber {
             @apply ring-amber-600;
         }
-        &[data-color="amber-light"],
-        &.el-color-amber-light {
+        &[data-color="amber"]:where([data-variant="light"]),
+        &.el-color-amber:where(.el-variant-light) {
             @apply ring-amber-800/10;
         }
         &[data-color="glass"],
@@ -243,56 +243,32 @@
         &.el-color-gray {
             @apply outline-gray-400;
         }
-        &[data-color="gray-light"],
-        &.el-color-gray-light {
+        &[data-color="gray"]:where([data-variant="light"]),
+        &.el-color-gray:where(.el-variant-light) {
             @apply outline-gray-100;
         }
         &[data-color="sky"],
         &.el-color-sky {
             @apply outline-sky-600;
         }
-        &[data-color="sky-light"],
-        &.el-color-sky-light {
-            @apply outline-sky-600;
-        }
         &[data-color="emerald"],
         &.el-color-emerald {
-            @apply outline-emerald-600;
-        }
-        &[data-color="emerald-light"],
-        &.el-color-emerald-light {
             @apply outline-emerald-600;
         }
         &[data-color="rose"],
         &.el-color-rose {
             @apply outline-rose-600;
         }
-        &[data-color="rose-light"],
-        &.el-color-rose-light {
-            @apply outline-rose-600;
-        }
         &[data-color="purple"],
         &.el-color-purple {
-            @apply outline-purple-600;
-        }
-        &[data-color="purple-light"],
-        &.el-color-purple-light {
             @apply outline-purple-600;
         }
         &[data-color="yellow"],
         &.el-color-yellow {
             @apply outline-yellow-600;
         }
-        &[data-color="yellow-light"],
-        &.el-color-yellow-light {
-            @apply outline-yellow-600;
-        }
         &[data-color="amber"],
         &.el-color-amber {
-            @apply outline-amber-600;
-        }
-        &[data-color="amber-light"],
-        &.el-color-amber-light {
             @apply outline-amber-600;
         }
         &[data-color="glass"],
@@ -318,56 +294,56 @@
         &.el-color-gray {
             @apply border-gray-200;
         }
-        &[data-color="gray-light"],
-        &.el-color-gray-light {
+        &[data-color="gray"]:where([data-variant="light"]),
+        &.el-color-gray:where(.el-variant-light) {
             @apply border-gray-100;
         }
         &[data-color="sky"],
         &.el-color-sky {
             @apply border-sky-600;
         }
-        &[data-color="sky-light"],
-        &.el-color-sky-light {
+        &[data-color="sky"]:where([data-variant="light"]),
+        &.el-color-sky:where(.el-variant-light) {
             @apply border-sky-500;
         }
         &[data-color="emerald"],
         &.el-color-emerald {
             @apply border-emerald-600;
         }
-        &[data-color="emerald-light"],
-        &.el-color-emerald-light {
+        &[data-color="emerald"]:where([data-variant="light"]),
+        &.el-color-emerald:where(.el-variant-light) {
             @apply border-emerald-500;
         }
         &[data-color="rose"],
         &.el-color-rose {
             @apply border-rose-600;
         }
-        &[data-color="rose-light"],
-        &.el-color-rose-light {
+        &[data-color="rose"]:where([data-variant="light"]),
+        &.el-color-rose:where(.el-variant-light) {
             @apply border-rose-500;
         }
         &[data-color="purple"],
         &.el-color-purple {
             @apply border-purple-600;
         }
-        &[data-color="purple-light"],
-        &.el-color-purple-light {
+        &[data-color="purple"]:where([data-variant="light"]),
+        &.el-color-purple:where(.el-variant-light) {
             @apply border-purple-500;
         }
         &[data-color="yellow"],
         &.el-color-yellow {
             @apply border-yellow-600;
         }
-        &[data-color="yellow-light"],
-        &.el-color-yellow-light {
+        &[data-color="yellow"]:where([data-variant="light"]),
+        &.el-color-yellow:where(.el-variant-light) {
             @apply border-yellow-500;
         }
         &[data-color="amber"],
         &.el-color-amber {
             @apply border-amber-600;
         }
-        &[data-color="amber-light"],
-        &.el-color-amber-light {
+        &[data-color="amber"]:where([data-variant="light"]),
+        &.el-color-amber:where(.el-variant-light) {
             @apply border-amber-500;
         }
         &[data-color="glass"],
@@ -382,39 +358,27 @@
 
     .el-shadow {
         &[data-color="sky"],
-        &.el-color-sky,
-        &[data-color="sky-light"],
-        &.el-color-sky-light {
+        &.el-color-sky {
             @apply shadow-sky-600/30;
         }
         &[data-color="emerald"],
-        &.el-color-emerald,
-        &[data-color="emerald-light"],
-        &.el-color-emerald-light {
+        &.el-color-emerald {
             @apply shadow-emerald-600/30;
         }
         &[data-color="rose"],
-        &.el-color-rose,
-        &[data-color="rose-light"],
-        &.el-color-rose-light {
+        &.el-color-rose {
             @apply shadow-rose-600/30;
         }
         &[data-color="purple"],
-        &.el-color-purple,
-        &[data-color="purple-light"],
-        &.el-color-purple-light {
+        &.el-color-purple {
             @apply shadow-purple-600/30;
         }
         &[data-color="yellow"],
-        &.el-color-yellow,
-        &[data-color="yellow-light"],
-        &.el-color-yellow-light {
+        &.el-color-yellow {
             @apply shadow-yellow-600/30;
         }
         &[data-color="amber"],
-        &.el-color-amber,
-        &[data-color="amber-light"],
-        &.el-color-amber-light {
+        &.el-color-amber {
             @apply shadow-amber-600/30;
         }
     }

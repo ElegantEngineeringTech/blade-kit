@@ -323,7 +323,8 @@ export default function PopoverPage() {
                                         key={option}
                                         className="w-full rounded-md"
                                         color="transparent"
-                                        colorChecked="gray-light"
+                                        colorChecked="gray"
+                                        variantChecked="light"
                                         size="sm"
                                         input={
                                             <input

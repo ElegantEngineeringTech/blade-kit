@@ -5,7 +5,14 @@ import DemoItem from "../demo/DemoItem.vue";
 import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
 
-const colors = ["white", "gray", "gray-light", "black", "sky-light", "amber-light"];
+const colors = [
+    { color: "white", variant: "solid" },
+    { color: "gray", variant: "solid" },
+    { color: "gray", variant: "light" },
+    { color: "black", variant: "solid" },
+    { color: "sky", variant: "light" },
+    { color: "amber", variant: "light" },
+];
 const sizes = ["xs", "sm", "base", "lg", "xl"];
 
 const bio = ref("I build things with Laravel and Vue.");
@@ -85,13 +92,18 @@ const toolbar = [
         </DemoSection>
 
         <DemoSection title="Colors">
-            <DemoItem v-for="color in colors" :key="color" :label="color">
+            <DemoItem
+                v-for="item in colors"
+                :key="`${item.color}-${item.variant}`"
+                :label="item.variant === 'light' ? `${item.color} (light)` : item.color"
+            >
                 <Textarea
-                    :color="color"
+                    :color="item.color"
+                    :variant="item.variant"
                     :rows="2"
                     class="w-44 rounded-md ring-1 ring-inset"
                     placeholder="Placeholder"
-                    :aria-label="`${color} textarea`"
+                    :aria-label="`${item.color} ${item.variant} textarea`"
                 />
             </DemoItem>
         </DemoSection>

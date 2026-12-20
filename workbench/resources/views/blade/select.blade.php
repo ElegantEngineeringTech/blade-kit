@@ -1,5 +1,13 @@
 @php
-    $colors = ['white', 'gray', 'gray-light', 'black', 'sky-light', 'emerald-light', 'rose-light'];
+    $colors = [
+        ['white', 'solid'],
+        ['gray', 'solid'],
+        ['gray', 'light'],
+        ['black', 'solid'],
+        ['sky', 'light'],
+        ['emerald', 'light'],
+        ['rose', 'light'],
+    ];
     $sizes = ['2xs', 'xs', 'sm', 'base', 'lg', 'xl'];
 @endphp
 
@@ -16,9 +24,9 @@
     </x-demo.section>
 
     <x-demo.section title="Colors">
-        @foreach ($colors as $color)
-            <x-demo.item :label="$color">
-                <x-kit::select :color="$color" class="rounded-md ring-1 ring-inset" aria-label="{{ $color }} select">
+        @foreach ($colors as [$color, $variant])
+            <x-demo.item :label="$variant === 'light' ? $color . ' (light)' : $color">
+                <x-kit::select :color="$color" :variant="$variant" class="rounded-md ring-1 ring-inset" aria-label="{{ $color }} {{ $variant }} select">
                     <option>Option</option>
                     <option>Another option</option>
                 </x-kit::select>

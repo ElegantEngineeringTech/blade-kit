@@ -150,7 +150,7 @@
                 @apply text-gray-600/60;
             }
         }
-        &[data-color="gray-light"] {
+        &[data-color="gray"]:where([data-variant="light"]) {
             & .el-input-icon {
                 @apply bg-gray-400/20 text-gray-800 ring-gray-400/20;
             }
@@ -160,7 +160,7 @@
                 @apply text-white/60;
             }
         }
-        &[data-color="sky-light"] {
+        &[data-color="sky"]:where([data-variant="light"]) {
             & .el-input-icon {
                 @apply text-sky-800/40;
             }
@@ -170,7 +170,7 @@
                 @apply text-white/60;
             }
         }
-        &[data-color="emerald-light"] {
+        &[data-color="emerald"]:where([data-variant="light"]) {
             & .el-input-icon {
                 @apply text-emerald-800/40;
             }
@@ -180,7 +180,7 @@
                 @apply text-white/60;
             }
         }
-        &[data-color="rose-light"] {
+        &[data-color="rose"]:where([data-variant="light"]) {
             & .el-input-icon {
                 @apply text-rose-800/40;
             }
@@ -190,7 +190,7 @@
                 @apply text-white/60;
             }
         }
-        &[data-color="purple-light"] {
+        &[data-color="purple"]:where([data-variant="light"]) {
             & .el-input-icon {
                 @apply text-purple-800/40;
             }
@@ -200,7 +200,7 @@
                 @apply text-white/60;
             }
         }
-        &[data-color="yellow-light"] {
+        &[data-color="yellow"]:where([data-variant="light"]) {
             & .el-input-icon {
                 @apply text-yellow-800/40;
             }
@@ -210,7 +210,7 @@
                 @apply text-white/60;
             }
         }
-        &[data-color="amber-light"] {
+        &[data-color="amber"]:where([data-variant="light"]) {
             & .el-input-icon {
                 @apply text-amber-800/40;
             }

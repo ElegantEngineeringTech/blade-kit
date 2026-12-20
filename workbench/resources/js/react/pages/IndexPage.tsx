@@ -112,7 +112,8 @@ export default function IndexPage() {
 
                         <div className="flex flex-wrap items-center justify-center gap-2">
                             <Button
-                                color="rose-light"
+                                color="rose"
+                                variant="light"
                                 size="sm"
                                 className="rounded-md ring-1 ring-inset"
                                 icon={<iconify-icon icon="lucide:trash-2" />}
@@ -385,7 +386,7 @@ export default function IndexPage() {
 
                     <DemoCell title="Alert" href={url("alert")}>
                         <Alert
-                            color="emerald-light"
+                            color="emerald"
                             size="base"
                             className="w-full rounded-md"
                             icon={<iconify-icon icon="lucide:circle-check" />}
@@ -394,7 +395,7 @@ export default function IndexPage() {
                         </Alert>
 
                         <Alert
-                            color="rose-light"
+                            color="rose"
                             size="base"
                             className="w-full rounded-md"
                             icon={<iconify-icon icon="lucide:triangle-alert" />}
@@ -421,13 +422,13 @@ export default function IndexPage() {
 
                     <DemoCell title="Tag" href={url("tag")}>
                         <div className="flex max-w-64 flex-wrap justify-center gap-2">
-                            <Tag color="emerald-light" className="rounded-full">
+                            <Tag color="emerald" variant="light" className="rounded-full">
                                 Active
                             </Tag>
-                            <Tag color="amber-light" className="rounded-full">
+                            <Tag color="amber" variant="light" className="rounded-full">
                                 Pending
                             </Tag>
-                            <Tag color="rose-light" className="rounded-full">
+                            <Tag color="rose" variant="light" className="rounded-full">
                                 Failed
                             </Tag>
                             <Tag

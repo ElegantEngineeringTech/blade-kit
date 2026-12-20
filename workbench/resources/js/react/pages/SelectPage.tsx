@@ -4,7 +4,15 @@ import DemoItem from "../demo/DemoItem";
 import DemoPage from "../demo/DemoPage";
 import DemoSection from "../demo/DemoSection";
 
-const colors = ["white", "gray", "gray-light", "black", "sky-light", "emerald-light", "rose-light"];
+const colors = [
+    { color: "white", variant: "solid" },
+    { color: "gray", variant: "solid" },
+    { color: "gray", variant: "light" },
+    { color: "black", variant: "solid" },
+    { color: "sky", variant: "light" },
+    { color: "emerald", variant: "light" },
+    { color: "rose", variant: "light" },
+];
 const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
 
 const countries = ["France", "Germany", "Italy", "Spain"];
@@ -37,13 +45,17 @@ export default function SelectPage() {
             </DemoSection>
 
             <DemoSection title="Colors" description="white by default.">
-                {colors.map((color) => (
-                    <DemoItem key={color} label={color}>
+                {colors.map((item) => (
+                    <DemoItem
+                        key={`${item.color}-${item.variant}`}
+                        label={item.variant === "light" ? `${item.color} (light)` : item.color}
+                    >
                         <Select
                             defaultValue="Option"
-                            color={color}
+                            color={item.color}
+                            variant={item.variant}
                             className="rounded-md ring-1 ring-inset"
-                            aria-label={`${color} select`}
+                            aria-label={`${item.color} ${item.variant} select`}
                         >
                             <option>Option</option>
                             <option>Another option</option>

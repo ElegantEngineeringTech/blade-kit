@@ -5,10 +5,11 @@
     'end' => null,
     'size' => 'base',
     'color' => 'white',
+    'variant' => 'solid',
 ])
 
 <div {{ $attributes->class(['el-input el-text el-bg el-outline el-border el-ring']) }} data-size="{{ $size }}"
-    data-color="{{ $color }}">
+    data-color="{{ $color }}" data-variant="{{ $variant }}">
 
     {{ $start }}
 

@@ -5,11 +5,13 @@ const props = withDefaults(
     defineProps<{
         size?: string;
         color?: string;
+        variant?: string;
         defaultValue?: string | number;
     }>(),
     {
         size: "base",
         color: "white",
+        variant: "solid",
     },
 );
 
@@ -26,6 +28,7 @@ if (model.value === undefined) {
         class="el-input el-text el-bg el-outline el-border el-ring"
         :data-size="size"
         :data-color="color"
+        :data-variant="variant"
     >
         <slot name="start"></slot>
 
