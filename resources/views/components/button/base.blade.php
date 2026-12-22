@@ -1,3 +1,5 @@
+@blaze()
+
 @props([
     'tag' => null,
     'type' => null,
@@ -17,7 +19,7 @@
 @endphp
 
 {{-- blade-formatter-disable --}}
-<{{ $_tag }} {{ $attributes->class(['el-button el-spacing el-text el-bg el-ring el-outline el-border el-shadow']) }}
+<{{ $_tag }} {{ $attributes->class(['el-button el-spacing el-text el-bg el-ring el-border el-shadow']) }}
     data-size="{{ $size }}" data-color="{{ $color }}" data-variant="{{ $variant }}" @if($colorChecked) data-color-checked="{{ $colorChecked }}" data-variant-checked="{{ $variantChecked }}" @endif
     @disabled($disabled) @if ($_type) type="{{ $_type }}" @endif
     @if ($tooltip) x-tooltip.raw="{{ $tooltip }}" @endif

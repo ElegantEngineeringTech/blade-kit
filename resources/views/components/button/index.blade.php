@@ -1,3 +1,9 @@
+{{--
+    Not compiled with Blaze on purpose, only its internal parts are (button.base and button.icon).
+    Compiled, it would hide wire:key from the Livewire components nested in its slots,
+    hide its props from the children reading them with "aware", and render loose text
+    outside of the button when the default slot is explicit.
+--}}
 @props([
     'tag' => null,
     'size' => 'base',

@@ -34,7 +34,7 @@ export default function InputGroup({
     return (
         <div
             {...props}
-            className={clsx("el-input el-text el-bg el-outline el-border el-ring", className)}
+            className={clsx("el-input el-text el-bg el-border el-ring", className)}
             data-size={size}
             data-color={color}
             data-variant={variant}

@@ -16,7 +16,7 @@ export default function Select({
     return (
         <select
             {...props}
-            className={clsx("el-select el-text el-bg el-outline el-ring", className)}
+            className={clsx("el-select el-text el-bg el-ring", className)}
             data-size={size}
             data-color={color}
             data-variant={variant}

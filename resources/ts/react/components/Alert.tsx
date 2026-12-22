@@ -21,7 +21,7 @@ export default function Alert({
         <div
             {...props}
             className={clsx(
-                "el-alert el-spacing el-text el-bg el-ring el-outline el-border el-shadow",
+                "el-alert el-spacing el-text el-bg el-ring el-border el-shadow",
                 className,
             )}
             data-color={color}

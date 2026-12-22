@@ -1,5 +1,3 @@
-@blaze()
-
 @props([
     'trap' => false,
     'xData' => '{}',

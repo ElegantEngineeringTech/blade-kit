@@ -61,10 +61,7 @@ export default function Textarea({
             // A string: React drops boolean values on attributes it does not know.
             {...{ autosized: autosized ? "" : undefined }}
             ref={setTextarea}
-            className={clsx(
-                "el-textarea el-spacing el-text el-bg el-ring el-outline el-border",
-                className,
-            )}
+            className={clsx("el-textarea el-spacing el-text el-bg el-ring el-border", className)}
             data-size={size}
             data-color={color}
             data-variant={variant}

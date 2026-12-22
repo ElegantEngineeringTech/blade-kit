@@ -25,7 +25,7 @@ if (model.value === undefined) {
 
 <template>
     <div
-        class="el-input el-text el-bg el-outline el-border el-ring"
+        class="el-input el-text el-bg el-border el-ring"
         :data-size="size"
         :data-color="color"
         :data-variant="variant"

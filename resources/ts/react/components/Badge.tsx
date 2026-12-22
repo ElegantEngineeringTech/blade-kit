@@ -29,7 +29,7 @@ export default function Badge({
         <span
             {...props}
             className={clsx(
-                "el-badge el-text el-bg el-outline",
+                "el-badge el-text el-bg",
                 computedCount !== null ? "h-5 min-w-5 px-0.5" : "size-3",
                 className,
             )}

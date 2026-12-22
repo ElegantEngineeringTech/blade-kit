@@ -1,5 +1,3 @@
-@blaze()
-
 @props([
     'iconRight' => null,
 ])

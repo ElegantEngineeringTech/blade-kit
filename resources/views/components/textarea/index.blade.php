@@ -10,7 +10,7 @@
     'autosized' => false,
 ])
 
-<textarea {{ $attributes->class(['el-textarea el-spacing el-text el-bg el-ring el-outline el-border']) }}
+<textarea {{ $attributes->class(['el-textarea el-spacing el-text el-bg el-ring el-border']) }}
     data-size="{{ $size }}" data-color="{{ $color }}" data-variant="{{ $variant }}" @if ($autosized) autosized @endif
     rows="{{ $rows }}" autocomplete="{{ $autocomplete }}" spellcheck="{{ $spellcheck }}"
     {{ when($autocomplete === 'off', 'data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other"') }}

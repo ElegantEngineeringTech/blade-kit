@@ -76,7 +76,7 @@ export default function Button({
         <Component
             {...attributes}
             className={clsx(
-                "el-button el-spacing el-text el-bg el-ring el-outline el-border el-shadow",
+                "el-button el-spacing el-text el-bg el-ring el-border el-shadow",
                 className,
             )}
             data-size={size}

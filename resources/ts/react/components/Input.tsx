@@ -17,7 +17,7 @@ export default function Input({
     return (
         <input
             {...props}
-            className={clsx("el-input el-text el-bg el-ring el-outline el-border", className)}
+            className={clsx("el-input el-text el-bg el-ring el-border", className)}
             data-color={color}
             data-variant={variant}
             data-size={size}

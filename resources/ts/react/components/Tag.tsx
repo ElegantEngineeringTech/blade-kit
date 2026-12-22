@@ -37,7 +37,7 @@ export default function Tag<T extends ElementType = "span">({
         <Component
             {...props}
             className={clsx(
-                "el-tag el-spacing el-text el-bg el-ring el-outline el-border el-shadow",
+                "el-tag el-spacing el-text el-bg el-ring el-border el-shadow",
                 className,
             )}
             data-size={size}

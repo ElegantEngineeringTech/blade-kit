@@ -28,7 +28,7 @@ const computedCount = computed(() => {
 <template>
     <span
         :class="{
-            'el-badge el-text el-bg el-outline': true,
+            'el-badge el-text el-bg': true,
             'h-5 min-w-5 px-0.5': computedCount !== null,
             'size-3': computedCount === null,
         }"

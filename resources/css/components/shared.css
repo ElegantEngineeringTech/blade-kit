@@ -74,12 +74,11 @@
             }
         }
 
-        :where(.el-bg, .el-ring, .el-outline, .el-border, .el-shadow, .el-button, .el-input) {
+        :where(.el-bg, .el-ring, .el-border, .el-shadow, .el-button, .el-input) {
             --el-bg: initial;
             --el-fg: initial;
             --el-placeholder: initial;
             --el-ring: initial;
-            --el-outline: initial;
             --el-border: initial;
             --el-shadow: initial;
             --el-hover-bg: initial;
@@ -99,7 +98,6 @@
             --el-bg: var(--color-white);
             --el-fg: var(--color-black);
             --el-ring: var(--color-gray-200);
-            --el-outline: var(--color-gray-400);
             --el-border: var(--color-gray-200);
             --el-hover-bg: var(--color-gray-100);
             --el-hover-fg: var(--color-black);
@@ -117,7 +115,6 @@
             --el-fg: var(--color-white);
             --el-placeholder: color-mix(in oklab, var(--color-white) 60%, transparent);
             --el-ring: var(--color-black);
-            --el-outline: var(--color-black);
             --el-border: var(--color-black);
             --el-hover-bg: var(--color-gray-700);
             --el-hover-fg: var(--color-white);
@@ -141,7 +138,6 @@
             --el-bg: var(--color-gray-100);
             --el-fg: var(--color-gray-600);
             --el-ring: var(--color-gray-200);
-            --el-outline: var(--color-gray-400);
             --el-border: var(--color-gray-200);
             --el-hover-bg: var(--color-gray-200);
             --el-hover-fg: var(--color-gray-900);
@@ -151,7 +147,6 @@
                 --el-bg: color-mix(in oklab, var(--color-gray-400) 20%, transparent);
                 --el-fg: var(--color-gray-800);
                 --el-ring: var(--color-gray-100);
-                --el-outline: var(--color-gray-100);
                 --el-border: var(--color-gray-100);
                 --el-hover-bg: color-mix(in oklab, var(--color-gray-400) 40%, transparent);
                 --el-hover-fg: var(--color-gray-800);
@@ -225,7 +220,6 @@
             --el-fg: var(--color-white);
             --el-placeholder: color-mix(in oklab, var(--color-white) 60%, transparent);
             --el-ring: var(--el-c-600);
-            --el-outline: var(--el-c-600);
             --el-border: var(--el-c-600);
             --el-shadow: color-mix(in oklab, var(--el-c-600) 30%, transparent);
             --el-hover-bg: var(--el-c-600);
@@ -254,7 +248,6 @@
 
         .el-bg:where([data-color="glass"], .el-color-glass) {
             --el-ring: var(--color-white);
-            --el-outline: var(--color-black);
             --el-border: var(--color-white);
             --el-icon: color-mix(in oklab, var(--color-white) 60%, transparent);
         }
@@ -263,7 +256,6 @@
             --el-bg: transparent;
             --el-fg: inherit;
             --el-ring: transparent;
-            --el-outline: transparent;
             --el-border: transparent;
             --el-icon: inherit;
             --el-shade: transparent;
@@ -308,10 +300,6 @@
 
         .el-ring {
             --tw-ring-color: var(--el-ring);
-        }
-
-        .el-outline {
-            outline-color: var(--el-outline);
         }
 
         .el-border {

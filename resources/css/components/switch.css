@@ -12,12 +12,7 @@
         &::before {
             content: "";
             border-radius: inherit;
-            outline-color: var(--el-switch-outline);
-            @apply absolute top-0 inline-block outline-offset-0 w-full h-full bg-gray-300 shadow-[inset_0_0_#000];
-        }
-
-        &:focus-visible::before {
-            @apply outline-1;
+            @apply absolute top-0 inline-block w-full h-full bg-gray-300 shadow-[inset_0_0_#000];
         }
 
         &:checked::before {
@@ -57,39 +52,30 @@
 
         &[data-color="white"] {
             --el-switch-checked: var(--color-white);
-            --el-switch-outline: var(--color-black);
         }
         &[data-color="black"] {
             --el-switch-checked: var(--color-black);
-            --el-switch-outline: var(--color-black);
         }
         &[data-color="gray"] {
             --el-switch-checked: var(--color-gray-500);
-            --el-switch-outline: var(--color-gray-200);
         }
         &[data-color="emerald"] {
             --el-switch-checked: var(--color-emerald-500);
-            --el-switch-outline: var(--color-emerald-600);
         }
         &[data-color="sky"] {
             --el-switch-checked: var(--color-sky-500);
-            --el-switch-outline: var(--color-sky-600);
         }
         &[data-color="rose"] {
             --el-switch-checked: var(--color-rose-500);
-            --el-switch-outline: var(--color-rose-600);
         }
         &[data-color="purple"] {
             --el-switch-checked: var(--color-purple-500);
-            --el-switch-outline: var(--color-purple-600);
         }
         &[data-color="yellow"] {
             --el-switch-checked: var(--color-yellow-500);
-            --el-switch-outline: var(--color-yellow-600);
         }
         &[data-color="amber"] {
             --el-switch-checked: var(--color-amber-500);
-            --el-switch-outline: var(--color-amber-600);
         }
     }
 }

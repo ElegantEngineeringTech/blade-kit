@@ -73,7 +73,7 @@ onMounted(() => {
 <template>
     <textarea
         ref="textarea"
-        class="el-textarea el-spacing el-text el-bg el-ring el-outline el-border"
+        class="el-textarea el-spacing el-text el-bg el-ring el-border"
         :data-size="size"
         :data-color="color"
         :data-variant="variant"

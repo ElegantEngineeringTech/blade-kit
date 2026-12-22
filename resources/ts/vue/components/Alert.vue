@@ -15,7 +15,7 @@ withDefaults(
 
 <template>
     <div
-        class="el-alert el-spacing el-text el-bg el-ring el-outline el-border el-shadow"
+        class="el-alert el-spacing el-text el-bg el-ring el-border el-shadow"
         :data-color="color"
         :data-variant="variant"
         :data-size="size"

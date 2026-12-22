@@ -1,6 +1,12 @@
 @layer components {
     .el-input {
-        @apply flex has-focus-visible:outline-1;
+        @apply flex;
+
+        /* The inner input has no outline, so the wrapper shows the browser focus ring for it */
+        &:has(:focus-visible) {
+            outline: auto 1px;
+            outline-color: -webkit-focus-ring-color;
+        }
 
         /* Raised edge only: a gradient would make a text field read as a button */
         &:where([data-variant="elevated"], .el-variant-elevated) {

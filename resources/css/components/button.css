@@ -2,13 +2,14 @@
     /* One @supports for the whole file, see shared.css */
     @supports (color: color-mix(in lab, red, red)) {
         .el-button {
-            @apply shrink-0 relative align-middle inline-flex items-center outline-offset-0 transition-colors cursor-pointer
+            @apply shrink-0 relative align-middle inline-flex items-center transition-colors cursor-pointer
                 disabled:cursor-not-allowed disabled:opacity-50
-                focus-visible:outline-1
                 select-none;
 
+            /* The input is invisible, so the label shows the browser focus ring for it */
             label&:has(> input:focus-visible) {
-                @apply outline-1;
+                outline: auto 1px;
+                outline-color: -webkit-focus-ring-color;
             }
 
             & .el-loader {
@@ -199,7 +200,6 @@
                 color: var(--el-checked-fg);
                 --tw-ring-color: var(--el-checked-accent);
                 border-color: var(--el-checked-accent);
-                outline-color: var(--el-checked-accent);
 
                 &:where([data-variant="elevated"], .el-variant-elevated):not(
                         [data-variant-checked="elevated"]

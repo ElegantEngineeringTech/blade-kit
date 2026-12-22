@@ -1,5 +1,3 @@
-@blaze()
-
 @props([
     'offset' => 4,
     'placement' => 'bottom',

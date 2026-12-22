@@ -54,7 +54,7 @@ const computedType = computed(() => {
 <template>
     <component
         :is="computedTag"
-        class="el-button el-spacing el-text el-bg el-ring el-outline el-border el-shadow"
+        class="el-button el-spacing el-text el-bg el-ring el-border el-shadow"
         :data-size="size"
         :data-color="color"
         :data-variant="variant"
