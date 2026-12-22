@@ -39,7 +39,7 @@ function onFiles(event: Event) {
 <template>
     <DemoPage
         title="Button"
-        description="Buttons, links, toggles and file pickers sharing one API. Radius and ring are left to you through utility classes."
+        description="Buttons, links, toggles and file pickers sharing one API. Radius and ring are left to you through utility classes, except on elevated, which has its own ring."
         :tags="['Button', 'ButtonCopy']"
     >
         <DemoSection
@@ -47,7 +47,11 @@ function onFiles(event: Event) {
             description="Every color in every variant. There is no light style for white, black, glass and transparent: they fall back to solid."
         >
             <DemoMatrix v-slot="{ color, column: variant }">
-                <Button :color="color" :variant="variant" class="rounded-md ring-1 ring-inset"
+                <Button
+                    :color="color"
+                    :variant="variant"
+                    class="rounded-md"
+                    :class="{ 'ring-1 ring-inset': color === 'white' && variant !== 'elevated' }"
                     >Button</Button
                 >
             </DemoMatrix>
@@ -179,12 +183,10 @@ function onFiles(event: Event) {
             title="Disabled"
             description="The disabled prop: dimmed, not clickable, not-allowed cursor."
         >
-            <Button color="black" disabled class="rounded-md ring-1 ring-inset">black</Button>
+            <Button color="black" disabled class="rounded-md">black</Button>
             <Button color="white" disabled class="rounded-md ring-1 ring-inset">white</Button>
-            <Button color="sky" disabled class="rounded-md ring-1 ring-inset">sky</Button>
-            <Button color="rose" variant="light" disabled class="rounded-md ring-1 ring-inset">
-                rose (light)
-            </Button>
+            <Button color="sky" disabled class="rounded-md">sky</Button>
+            <Button color="rose" variant="light" disabled class="rounded-md"> rose (light) </Button>
         </DemoSection>
 
         <DemoSection
@@ -192,9 +194,7 @@ function onFiles(event: Event) {
             description="The loading prop swaps the content for a spinner while keeping the width, and sets aria-busy."
         >
             <DemoItem label="loading">
-                <Button color="black" class="rounded-md ring-1 ring-inset" loading>
-                    Save changes
-                </Button>
+                <Button color="black" class="rounded-md" loading> Save changes </Button>
             </DemoItem>
 
             <DemoItem label="#loader slot">
@@ -205,12 +205,7 @@ function onFiles(event: Event) {
             </DemoItem>
 
             <DemoItem label="click to toggle">
-                <Button
-                    color="emerald"
-                    class="rounded-md ring-1 ring-inset"
-                    :loading="sending"
-                    @click="send"
-                >
+                <Button color="emerald" class="rounded-md" :loading="sending" @click="send">
                     <template #icon>
                         <iconify-icon icon="lucide:send"></iconify-icon>
                     </template>
@@ -254,9 +249,7 @@ function onFiles(event: Event) {
 
             <DemoItem label='type="submit"'>
                 <form @submit.prevent>
-                    <Button type="submit" color="black" class="rounded-md ring-1 ring-inset">
-                        Submit
-                    </Button>
+                    <Button type="submit" color="black" class="rounded-md"> Submit </Button>
                 </form>
             </DemoItem>
         </DemoSection>
@@ -342,7 +335,12 @@ function onFiles(event: Event) {
                     color="white"
                     :color-checked="color"
                     :variant-checked="variant"
-                    class="rounded-md ring-1 ring-inset"
+                    class="rounded-md"
+                    :class="
+                        variant === 'elevated'
+                            ? 'not-has-checked:ring-1 not-has-checked:ring-inset'
+                            : 'ring-1 ring-inset'
+                    "
                 >
                     <template #input>
                         <input type="checkbox" :value="`${color}-${variant}`" checked />
@@ -462,7 +460,7 @@ function onFiles(event: Event) {
                 copy="sk_test_1234"
                 color="gray"
                 size="sm"
-                class="rounded-md ring-1 ring-inset"
+                class="rounded-md"
                 aria-label="Copy key"
             >
                 <template #icon="{ copied }">
@@ -476,9 +474,7 @@ function onFiles(event: Event) {
 
         <DemoSection title="Full width" description="Add w-full and justify-center to stretch.">
             <div class="flex w-full max-w-sm flex-col gap-2">
-                <Button color="black" class="w-full justify-center rounded-md ring-1 ring-inset">
-                    Sign in
-                </Button>
+                <Button color="black" class="w-full justify-center rounded-md"> Sign in </Button>
                 <Button color="white" class="w-full justify-center rounded-md ring-1 ring-inset">
                     <template #icon>
                         <iconify-icon icon="logos:google-icon"></iconify-icon>

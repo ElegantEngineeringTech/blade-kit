@@ -11,7 +11,7 @@
                 <x-demo.matrix-row :label="$color">
                     @foreach ($demoVariants as $variant)
                         <x-demo.matrix-cell :color="$color">
-                            <x-kit::alert :color="$color" :variant="$variant" size="base" class="w-full min-w-52 rounded-md ring-1 ring-inset">
+                            <x-kit::alert :color="$color" :variant="$variant" size="base" @class(['w-full min-w-52 rounded-md', 'ring-1 ring-inset' => $color === 'white' && $variant !== 'elevated'])>
                                 <x-slot:icon>
                                     <iconify-icon icon="lucide:info"></iconify-icon>
                                 </x-slot:icon>
@@ -44,7 +44,7 @@
     </x-demo.section>
 
     <x-demo.section title="Title, description and actions" description="The content is a slot: compose freely. Links are underlined automatically.">
-        <x-kit::alert color="amber" class="w-full rounded-lg ring-1 ring-inset">
+        <x-kit::alert color="amber" class="w-full rounded-lg">
             <x-slot:icon>
                 <iconify-icon icon="lucide:triangle-alert"></iconify-icon>
             </x-slot:icon>
@@ -84,7 +84,7 @@
         <div class="grid w-full gap-3 sm:grid-cols-2">
             <x-kit::alert color="emerald" class="rounded-none">rounded-none</x-kit::alert>
             <x-kit::alert color="emerald" class="rounded-full px-5">rounded-full</x-kit::alert>
-            <x-kit::alert color="emerald" class="rounded-md ring-1 ring-inset">ring-1</x-kit::alert>
+            <x-kit::alert color="white" variant="solid" class="rounded-md ring-1 ring-inset">ring-1</x-kit::alert>
             <x-kit::alert color="emerald" class="border-l-4">border-l-4</x-kit::alert>
             <x-kit::alert color="white" variant="solid" class="rounded-md shadow-md ring-1 ring-inset">white + shadow-md</x-kit::alert>
             <x-kit::alert color="rose" class="rounded-md shadow-lg">colored shadow-lg</x-kit::alert>

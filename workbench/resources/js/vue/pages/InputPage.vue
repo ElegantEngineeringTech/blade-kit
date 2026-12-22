@@ -38,7 +38,8 @@ const search = ref("");
                 <InputGroup
                     :color="color"
                     :variant="variant"
-                    class="w-full min-w-40 items-center rounded-md ring-1 ring-inset"
+                    class="w-full min-w-40 items-center rounded-md"
+                    :class="{ 'ring-1 ring-inset': color === 'white' && variant !== 'elevated' }"
                 >
                     <InputIcon>
                         <iconify-icon icon="lucide:search"></iconify-icon>
@@ -184,7 +185,7 @@ const search = ref("");
             </DemoItem>
 
             <DemoItem label="#end: shortcut">
-                <InputGroup color="gray" class="w-60 items-center rounded-md ring-1 ring-inset">
+                <InputGroup color="gray" class="w-60 items-center rounded-md">
                     <InputIcon>
                         <iconify-icon icon="lucide:search"></iconify-icon>
                     </InputIcon>
@@ -260,7 +261,7 @@ const search = ref("");
                 <Input
                     color="gray"
                     readonly
-                    class="w-48 rounded-md ring-1 ring-inset"
+                    class="w-48 rounded-md"
                     default-value="Read only"
                     aria-label="Read only"
                 />

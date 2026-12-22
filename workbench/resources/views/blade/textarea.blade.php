@@ -35,7 +35,7 @@ Line three</x-kit::textarea>
                 <x-demo.matrix-row :label="$color">
                     @foreach ($demoVariants as $variant)
                         <x-demo.matrix-cell :color="$color">
-                            <x-kit::textarea :color="$color" :variant="$variant" rows="2" class="w-full min-w-40 rounded-md ring-1 ring-inset"
+                            <x-kit::textarea :color="$color" :variant="$variant" rows="2" @class(['w-full min-w-40 rounded-md', 'ring-1 ring-inset' => $color === 'white' && $variant !== 'elevated'])
                                 placeholder="Placeholder" aria-label="{{ $color }} {{ $variant }} textarea" />
                         </x-demo.matrix-cell>
                     @endforeach
@@ -60,7 +60,7 @@ Line three</x-kit::textarea>
         </x-demo.item>
 
         <x-demo.item label="readonly">
-            <x-kit::textarea color="gray" rows="2" readonly class="w-48 rounded-md ring-1 ring-inset"
+            <x-kit::textarea color="gray" rows="2" readonly class="w-48 rounded-md"
                 aria-label="Read only">Read only</x-kit::textarea>
         </x-demo.item>
 

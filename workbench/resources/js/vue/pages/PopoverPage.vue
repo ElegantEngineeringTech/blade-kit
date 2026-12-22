@@ -203,12 +203,7 @@ const menu = [
         >
             <Popover placement="bottom-start" class="w-72">
                 <template #default="{ trigger, toggle }">
-                    <Button
-                        v-bind="trigger"
-                        color="black"
-                        class="rounded-md ring-1 ring-inset"
-                        @click="toggle"
-                    >
+                    <Button v-bind="trigger" color="black" class="rounded-md" @click="toggle">
                         <template #icon>
                             <iconify-icon icon="lucide:message-square"></iconify-icon>
                         </template>
@@ -400,11 +395,7 @@ const menu = [
                         class="flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-3 shadow-lg"
                     >
                         <p class="font-semibold">Share this page</p>
-                        <InputGroup
-                            color="gray"
-                            size="sm"
-                            class="items-center rounded-md ring-1 ring-inset"
-                        >
+                        <InputGroup color="gray" size="sm" class="items-center rounded-md">
                             <input
                                 type="text"
                                 value="https://example.com/p/42"

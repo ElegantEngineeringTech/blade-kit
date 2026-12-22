@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useState } from "react";
 import { Alert, Button } from "@/react/index";
 import DemoMatrix from "../demo/DemoMatrix";
@@ -14,8 +15,8 @@ const styles = [
         label: "rounded-full",
     },
     {
-        color: "emerald",
-        variant: "light",
+        color: "white",
+        variant: "solid",
         className: "rounded-md ring-1 ring-inset",
         label: "ring-1",
     },
@@ -53,7 +54,10 @@ export default function AlertPage() {
                             color={color}
                             variant={variant}
                             size="base"
-                            className="w-full min-w-52 rounded-md ring-1 ring-inset"
+                            className={clsx(
+                                "w-full min-w-52 rounded-md",
+                                color === "white" && variant !== "elevated" && "ring-1 ring-inset",
+                            )}
                             icon={<iconify-icon icon="lucide:info" />}
                         >
                             Your trial ends soon.
@@ -89,7 +93,7 @@ export default function AlertPage() {
             >
                 <Alert
                     color="amber"
-                    className="w-full rounded-lg ring-1 ring-inset"
+                    className="w-full rounded-lg"
                     icon={<iconify-icon icon="lucide:triangle-alert" />}
                 >
                     <div className="flex grow flex-col gap-1">

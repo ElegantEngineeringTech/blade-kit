@@ -12,7 +12,7 @@
                 <x-demo.matrix-row :label="$color">
                     @foreach ($demoVariants as $variant)
                         <x-demo.matrix-cell :color="$color">
-                            <x-kit::tag :color="$color" :variant="$variant" class="rounded-md ring-1 ring-inset">
+                            <x-kit::tag :color="$color" :variant="$variant" @class(['rounded-md', 'ring-1 ring-inset' => $color === 'white' && $variant !== 'elevated'])>
                                 <x-slot:icon>
                                     <iconify-icon icon="lucide:tag"></iconify-icon>
                                 </x-slot:icon>

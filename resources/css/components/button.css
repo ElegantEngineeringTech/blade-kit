@@ -241,7 +241,7 @@
                 ),
                 [data-color-checked][data-variant-checked="elevated"]:has(:checked)
             ) {
-                @apply transition duration-150 motion-reduce:transition-none;
+                @apply ring-1 ring-inset transition duration-150 motion-reduce:transition-none;
 
                 &:active:not(:disabled, [data-loading], .el-loading) {
                     background-image: linear-gradient(

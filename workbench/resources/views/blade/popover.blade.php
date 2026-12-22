@@ -106,7 +106,7 @@
     <x-demo.section title="Focus trap"
         description="With trap, Tab cycles inside the content. Set noautofocus to false to focus the first field on open.">
         <x-kit::popover trap>
-            <x-kit::button color="black" class="rounded-md ring-1 ring-inset" x-ref="trigger" x-on:click="toggle">
+            <x-kit::button color="black" class="rounded-md" x-ref="trigger" x-on:click="toggle">
                 <x-slot:icon>
                     <iconify-icon icon="lucide:message-square"></iconify-icon>
                 </x-slot:icon>
@@ -212,7 +212,7 @@
             <x-kit::popover.content placement="bottom" class="md:w-72">
                 <div class="flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-3 shadow-lg">
                     <p class="font-semibold">Share this page</p>
-                    <x-kit::input color="gray" size="sm" class="items-center rounded-md ring-1 ring-inset">
+                    <x-kit::input color="gray" size="sm" class="items-center rounded-md">
                         <input type="text" value="https://example.com/p/42" readonly aria-label="Link" />
                         <x-slot:end>
                             <x-kit::button.copy copy="https://example.com/p/42" tooltip="Copy" tooltip-checked="Copied!"

@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useState } from "react";
 import { Button, ButtonCopy, Tooltip } from "@/react/index";
 import DemoItem from "../demo/DemoItem";
@@ -49,7 +50,7 @@ export default function ButtonPage() {
     return (
         <DemoPage
             title="Button"
-            description="Buttons, links, toggles and file pickers sharing one API. Radius and ring are left to you through utility classes."
+            description="Buttons, links, toggles and file pickers sharing one API. Radius and ring are left to you through utility classes, except on elevated, which has its own ring."
             tags={["Button", "ButtonCopy"]}
         >
             <DemoSection
@@ -61,7 +62,10 @@ export default function ButtonPage() {
                         <Button
                             color={color}
                             variant={variant}
-                            className="rounded-md ring-1 ring-inset"
+                            className={clsx(
+                                "rounded-md",
+                                color === "white" && variant !== "elevated" && "ring-1 ring-inset",
+                            )}
                         >
                             Button
                         </Button>
@@ -210,21 +214,16 @@ export default function ButtonPage() {
                 title="Disabled"
                 description="The disabled prop: dimmed, not clickable, not-allowed cursor."
             >
-                <Button color="black" disabled className="rounded-md ring-1 ring-inset">
+                <Button color="black" disabled className="rounded-md">
                     black
                 </Button>
                 <Button color="white" disabled className="rounded-md ring-1 ring-inset">
                     white
                 </Button>
-                <Button color="sky" disabled className="rounded-md ring-1 ring-inset">
+                <Button color="sky" disabled className="rounded-md">
                     sky
                 </Button>
-                <Button
-                    color="rose"
-                    variant="light"
-                    disabled
-                    className="rounded-md ring-1 ring-inset"
-                >
+                <Button color="rose" variant="light" disabled className="rounded-md">
                     rose (light)
                 </Button>
             </DemoSection>
@@ -234,7 +233,7 @@ export default function ButtonPage() {
                 description="The loading prop swaps the content for a spinner while keeping the width, and sets aria-busy."
             >
                 <DemoItem label="loading">
-                    <Button color="black" className="rounded-md ring-1 ring-inset" loading>
+                    <Button color="black" className="rounded-md" loading>
                         Save changes
                     </Button>
                 </DemoItem>
@@ -253,7 +252,7 @@ export default function ButtonPage() {
                 <DemoItem label="click to toggle">
                     <Button
                         color="emerald"
-                        className="rounded-md ring-1 ring-inset"
+                        className="rounded-md"
                         loading={sending}
                         onClick={send}
                         icon={<iconify-icon icon="lucide:send" />}
@@ -294,11 +293,7 @@ export default function ButtonPage() {
 
                 <DemoItem label='type="submit"'>
                     <form onSubmit={(event) => event.preventDefault()}>
-                        <Button
-                            type="submit"
-                            color="black"
-                            className="rounded-md ring-1 ring-inset"
-                        >
+                        <Button type="submit" color="black" className="rounded-md">
                             Submit
                         </Button>
                     </form>
@@ -395,7 +390,12 @@ export default function ButtonPage() {
                             color="white"
                             colorChecked={color}
                             variantChecked={variant}
-                            className="rounded-md ring-1 ring-inset"
+                            className={clsx(
+                                "rounded-md",
+                                variant === "elevated"
+                                    ? "not-has-checked:ring-1 not-has-checked:ring-inset"
+                                    : "ring-1 ring-inset",
+                            )}
                             input={
                                 <input
                                     type="checkbox"
@@ -536,7 +536,7 @@ export default function ButtonPage() {
                     copy="sk_test_1234"
                     color="gray"
                     size="sm"
-                    className="rounded-md ring-1 ring-inset"
+                    className="rounded-md"
                     aria-label="Copy key"
                     icon={(copied) => (
                         <iconify-icon icon={copied ? "lucide:check" : "lucide:clipboard"} />
@@ -547,10 +547,7 @@ export default function ButtonPage() {
 
             <DemoSection title="Full width" description="Add w-full and justify-center to stretch.">
                 <div className="flex w-full max-w-sm flex-col gap-2">
-                    <Button
-                        color="black"
-                        className="w-full justify-center rounded-md ring-1 ring-inset"
-                    >
+                    <Button color="black" className="w-full justify-center rounded-md">
                         Sign in
                     </Button>
                     <Button

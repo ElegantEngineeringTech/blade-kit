@@ -63,7 +63,14 @@ const plans = [
             >
                 Blade
             </Button>
-            <Button tag="a" :href="url()" size="sm" color="white" class="shadow-sm">Vue</Button>
+            <Button
+                tag="a"
+                :href="url()"
+                size="sm"
+                color="white"
+                class="shadow-sm ring-1 ring-inset"
+                >Vue</Button
+            >
             <Button
                 tag="a"
                 href="/react"
@@ -80,7 +87,7 @@ const plans = [
         <div class="-mr-px grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
             <DemoCell title="Button" :href="url('button')">
                 <div class="flex flex-wrap items-center justify-center gap-2">
-                    <Button color="black" class="rounded-md ring-1 ring-inset">
+                    <Button color="black" class="rounded-md">
                         <template #icon>
                             <iconify-icon icon="lucide:plus"></iconify-icon>
                         </template>
@@ -90,12 +97,7 @@ const plans = [
                 </div>
 
                 <div class="flex flex-wrap items-center justify-center gap-2">
-                    <Button
-                        color="rose"
-                        variant="light"
-                        size="sm"
-                        class="rounded-md ring-1 ring-inset"
-                    >
+                    <Button color="rose" variant="light" size="sm" class="rounded-md">
                         <template #icon>
                             <iconify-icon icon="lucide:trash-2"></iconify-icon>
                         </template>
@@ -238,7 +240,7 @@ const plans = [
                 </InputGroup>
 
                 <Input
-                    color="gray"
+                    color="white"
                     class="w-full max-w-64 rounded-md ring-1 ring-inset"
                     placeholder="you@example.com"
                     aria-label="Email"

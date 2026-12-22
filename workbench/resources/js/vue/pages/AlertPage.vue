@@ -9,7 +9,7 @@ const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
 const styles = [
     { color: "emerald", variant: "light", class: "rounded-none", label: "rounded-none" },
     { color: "emerald", variant: "light", class: "rounded-full px-5", label: "rounded-full" },
-    { color: "emerald", variant: "light", class: "rounded-md ring-1 ring-inset", label: "ring-1" },
+    { color: "white", variant: "solid", class: "rounded-md ring-1 ring-inset", label: "ring-1" },
     { color: "emerald", variant: "light", class: "border-l-4", label: "border-l-4" },
     {
         color: "white",
@@ -38,7 +38,8 @@ const open = ref(true);
                     :color="color"
                     :variant="variant"
                     size="base"
-                    class="w-full min-w-52 rounded-md ring-1 ring-inset"
+                    class="w-full min-w-52 rounded-md"
+                    :class="{ 'ring-1 ring-inset': color === 'white' && variant !== 'elevated' }"
                 >
                     <template #icon>
                         <iconify-icon icon="lucide:info"></iconify-icon>
@@ -69,7 +70,7 @@ const open = ref(true);
             title="Title, description and actions"
             description="The content is a slot: compose freely. Links are underlined automatically."
         >
-            <Alert color="amber" class="w-full rounded-lg ring-1 ring-inset">
+            <Alert color="amber" class="w-full rounded-lg">
                 <template #icon>
                     <iconify-icon icon="lucide:triangle-alert"></iconify-icon>
                 </template>

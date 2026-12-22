@@ -2,6 +2,10 @@
     .el-alert {
         @apply flex items-start gap-2;
 
+        &:where([data-variant="elevated"], .el-variant-elevated) {
+            @apply ring-1 ring-inset;
+        }
+
         & a:not(.el-button) {
             @apply underline;
         }

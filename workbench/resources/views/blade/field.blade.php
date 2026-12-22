@@ -50,7 +50,7 @@
 
     <x-demo.section title="Tooltip" description="tooltip adds a hover tooltip on the whole field.">
         <x-kit::field label="API key" for="field-api-key" tooltip="Generated in your account settings" class="w-full max-w-sm">
-            <x-kit::input.base id="field-api-key" color="gray" readonly class="rounded-md font-mono ring-1 ring-inset"
+            <x-kit::input.base id="field-api-key" color="gray" readonly class="rounded-md font-mono"
                 value="sk_live_••••••••4242" />
         </x-kit::field>
     </x-demo.section>

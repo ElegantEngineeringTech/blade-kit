@@ -174,7 +174,7 @@ export default function FieldPage() {
                         id="field-api-key"
                         color="gray"
                         readOnly
-                        className="rounded-md font-mono ring-1 ring-inset"
+                        className="rounded-md font-mono"
                         defaultValue="sk_live_••••••••4242"
                     />
                 </Field>

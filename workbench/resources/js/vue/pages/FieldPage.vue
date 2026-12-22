@@ -145,7 +145,7 @@ const message = ref("");
                     id="field-api-key"
                     color="gray"
                     readonly
-                    class="rounded-md font-mono ring-1 ring-inset"
+                    class="rounded-md font-mono"
                     default-value="sk_live_••••••••4242"
                 />
             </Field>

@@ -4,7 +4,7 @@
 @endphp
 
 <x-demo.page title="Button"
-    description="Buttons, links, toggles and file pickers sharing one API. Radius and ring are left to you through utility classes."
+    description="Buttons, links, toggles and file pickers sharing one API. Radius and ring are left to you through utility classes, except on elevated, which has its own ring."
     :tags="['x-kit::button', 'x-kit::button.copy', 'x-kit::button.loaders']">
 
     <x-demo.section title="Colors" description="Every color in every variant. There is no light style for white, black, glass and transparent: they fall back to solid.">
@@ -13,7 +13,7 @@
                 <x-demo.matrix-row :label="$color">
                     @foreach ($demoVariants as $variant)
                         <x-demo.matrix-cell :color="$color">
-                            <x-kit::button :color="$color" :variant="$variant" class="rounded-md ring-1 ring-inset">Button</x-kit::button>
+                            <x-kit::button :color="$color" :variant="$variant" @class(['rounded-md', 'ring-1 ring-inset' => $color === 'white' && $variant !== 'elevated'])>Button</x-kit::button>
                         </x-demo.matrix-cell>
                     @endforeach
                 </x-demo.matrix-row>
@@ -126,16 +126,16 @@
     </x-demo.section>
 
     <x-demo.section title="Disabled" description="Native disabled attribute: dimmed, not clickable, not-allowed cursor.">
-        <x-kit::button color="black" disabled class="rounded-md ring-1 ring-inset">black</x-kit::button>
+        <x-kit::button color="black" disabled class="rounded-md">black</x-kit::button>
         <x-kit::button color="white" disabled class="rounded-md ring-1 ring-inset">white</x-kit::button>
-        <x-kit::button color="sky" disabled class="rounded-md ring-1 ring-inset">sky</x-kit::button>
-        <x-kit::button color="rose" variant="light" disabled class="rounded-md ring-1 ring-inset">rose (light)</x-kit::button>
+        <x-kit::button color="sky" disabled class="rounded-md">sky</x-kit::button>
+        <x-kit::button color="rose" variant="light" disabled class="rounded-md">rose (light)</x-kit::button>
     </x-demo.section>
 
     <x-demo.section title="Loading"
         description="Add data-loading (or the el-loading class) to swap the content for a spinner while keeping the width. With wire:target, Livewire toggles it for you.">
         <x-demo.item label="data-loading">
-            <x-kit::button color="black" class="rounded-md ring-1 ring-inset" data-loading>Save changes</x-kit::button>
+            <x-kit::button color="black" class="rounded-md" data-loading>Save changes</x-kit::button>
         </x-demo.item>
 
         <x-demo.item label="custom loader slot">
@@ -146,7 +146,7 @@
         </x-demo.item>
 
         <x-demo.item label="x-kit::button.loaders">
-            <x-kit::button color="sky" variant="light" class="w-64 rounded-md ring-1 ring-inset" data-loading>
+            <x-kit::button color="sky" variant="light" class="w-64 rounded-md" data-loading>
                 Generate report
                 <x-slot:loader>
                     <x-kit::button.loaders :delay="2_000" :items="['Loading…', 'This may take a moment…', 'Just a little longer…']" />
@@ -156,7 +156,7 @@
 
         <x-demo.item label="click to toggle">
             <div x-data="{ loading: false }">
-                <x-kit::button color="emerald" class="rounded-md ring-1 ring-inset"
+                <x-kit::button color="emerald" class="rounded-md"
                     x-on:click="loading = true; setTimeout(() => loading = false, 2000)"
                     x-bind:data-loading="loading" x-bind:aria-busy="loading">
                     <x-slot:icon>
@@ -190,7 +190,7 @@
 
         <x-demo.item label='type="submit"'>
             <form x-on:submit.prevent>
-                <x-kit::button type="submit" color="black" class="rounded-md ring-1 ring-inset">Submit</x-kit::button>
+                <x-kit::button type="submit" color="black" class="rounded-md">Submit</x-kit::button>
             </form>
         </x-demo.item>
     </x-demo.section>
@@ -248,7 +248,7 @@
                 <x-demo.matrix-row :label="$color">
                     @foreach ($demoVariants as $variant)
                         <x-demo.matrix-cell :color="$color">
-                            <x-kit::button color="white" :color-checked="$color" :variant-checked="$variant" class="rounded-md ring-1 ring-inset">
+                            <x-kit::button color="white" :color-checked="$color" :variant-checked="$variant" @class(['rounded-md', $variant === 'elevated' ? 'not-has-checked:ring-1 not-has-checked:ring-inset' : 'ring-1 ring-inset'])>
                                 <x-slot:input>
                                     <input type="checkbox" name="button-color-checked[]" value="{{ $color }}-{{ $variant }}" checked />
                                 </x-slot:input>
@@ -330,7 +330,7 @@
         </x-kit::button.copy>
 
         <x-kit::button.copy copy="sk_test_1234" tooltip="Copy key" tooltip-checked="Copied!" color="gray"
-            size="sm" class="rounded-md ring-1 ring-inset" aria-label="Copy key">
+            size="sm" class="rounded-md" aria-label="Copy key">
             <x-slot:icon>
                 <iconify-icon icon="lucide:clipboard"></iconify-icon>
             </x-slot:icon>
@@ -342,7 +342,7 @@
 
     <x-demo.section title="Full width" description="Add w-full and justify-center to stretch.">
         <div class="flex w-full max-w-sm flex-col gap-2">
-            <x-kit::button color="black" class="w-full justify-center rounded-md ring-1 ring-inset">Sign in</x-kit::button>
+            <x-kit::button color="black" class="w-full justify-center rounded-md">Sign in</x-kit::button>
             <x-kit::button color="white" class="w-full justify-center rounded-md ring-1 ring-inset">
                 <x-slot:icon>
                     <iconify-icon icon="logos:google-icon"></iconify-icon>

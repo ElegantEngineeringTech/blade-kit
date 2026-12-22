@@ -17,7 +17,7 @@
                 <x-demo.matrix-row :label="$color">
                     @foreach ($demoVariants as $variant)
                         <x-demo.matrix-cell :color="$color">
-                            <x-kit::input :color="$color" :variant="$variant" class="w-full min-w-40 items-center rounded-md ring-1 ring-inset">
+                            <x-kit::input :color="$color" :variant="$variant" @class(['w-full min-w-40 items-center rounded-md', 'ring-1 ring-inset' => $color === 'white' && $variant !== 'elevated'])>
                                 <x-kit::input.icon>
                                     <iconify-icon icon="lucide:search"></iconify-icon>
                                 </x-kit::input.icon>
@@ -122,7 +122,7 @@
         </x-demo.item>
 
         <x-demo.item label="end: shortcut">
-            <x-kit::input color="gray" class="w-60 items-center rounded-md ring-1 ring-inset">
+            <x-kit::input color="gray" class="w-60 items-center rounded-md">
                 <x-kit::input.icon>
                     <iconify-icon icon="lucide:search"></iconify-icon>
                 </x-kit::input.icon>
@@ -164,7 +164,7 @@
         </x-demo.item>
 
         <x-demo.item label="readonly">
-            <x-kit::input.base color="gray" readonly class="w-48 rounded-md ring-1 ring-inset" value="Read only"
+            <x-kit::input.base color="gray" readonly class="w-48 rounded-md" value="Read only"
                 aria-label="Read only" />
         </x-demo.item>
 

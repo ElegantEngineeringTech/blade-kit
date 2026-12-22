@@ -248,7 +248,7 @@ export default function PopoverPage() {
                         <Button
                             {...trigger}
                             color="black"
-                            className="rounded-md ring-1 ring-inset"
+                            className="rounded-md"
                             onClick={toggle}
                             icon={<iconify-icon icon="lucide:message-square" />}
                         >
@@ -425,7 +425,7 @@ export default function PopoverPage() {
                             <InputGroup
                                 color="gray"
                                 size="sm"
-                                className="items-center rounded-md ring-1 ring-inset"
+                                className="items-center rounded-md"
                                 end={
                                     <ButtonCopy
                                         copy="https://example.com/p/42"

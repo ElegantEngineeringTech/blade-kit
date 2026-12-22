@@ -38,7 +38,8 @@ const countries = ["France", "Germany", "Italy", "Spain"];
                     default-value="Option"
                     :color="color"
                     :variant="variant"
-                    class="w-full min-w-40 rounded-md ring-1 ring-inset"
+                    class="w-full min-w-40 rounded-md"
+                    :class="{ 'ring-1 ring-inset': color === 'white' && variant !== 'elevated' }"
                     :aria-label="`${color} ${variant} select`"
                 >
                     <option>Option</option>

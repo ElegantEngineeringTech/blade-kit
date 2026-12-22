@@ -93,7 +93,8 @@ const toolbar = [
                     :color="color"
                     :variant="variant"
                     :rows="2"
-                    class="w-full min-w-40 rounded-md ring-1 ring-inset"
+                    class="w-full min-w-40 rounded-md"
+                    :class="{ 'ring-1 ring-inset': color === 'white' && variant !== 'elevated' }"
                     placeholder="Placeholder"
                     :aria-label="`${color} ${variant} textarea`"
                 />
@@ -131,7 +132,7 @@ const toolbar = [
                     :rows="2"
                     readonly
                     model-value="Read only"
-                    class="w-48 rounded-md ring-1 ring-inset"
+                    class="w-48 rounded-md"
                     aria-label="Read only"
                 />
             </DemoItem>

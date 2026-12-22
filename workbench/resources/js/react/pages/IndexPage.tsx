@@ -88,7 +88,13 @@ export default function IndexPage() {
                     >
                         Vue
                     </Button>
-                    <Button tag="a" href={url()} size="sm" color="white" className="shadow-sm">
+                    <Button
+                        tag="a"
+                        href={url()}
+                        size="sm"
+                        color="white"
+                        className="shadow-sm ring-1 ring-inset"
+                    >
                         React
                     </Button>
                 </div>
@@ -100,7 +106,7 @@ export default function IndexPage() {
                         <div className="flex flex-wrap items-center justify-center gap-2">
                             <Button
                                 color="black"
-                                className="rounded-md ring-1 ring-inset"
+                                className="rounded-md"
                                 icon={<iconify-icon icon="lucide:plus" />}
                             >
                                 New project
@@ -115,7 +121,7 @@ export default function IndexPage() {
                                 color="rose"
                                 variant="light"
                                 size="sm"
-                                className="rounded-md ring-1 ring-inset"
+                                className="rounded-md"
                                 icon={<iconify-icon icon="lucide:trash-2" />}
                             >
                                 Delete
@@ -256,7 +262,7 @@ export default function IndexPage() {
                         </InputGroup>
 
                         <Input
-                            color="gray"
+                            color="white"
                             className="w-full max-w-64 rounded-md ring-1 ring-inset"
                             placeholder="you@example.com"
                             aria-label="Email"

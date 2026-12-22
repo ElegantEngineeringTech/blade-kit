@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useState } from "react";
 import { Button, Tag, Tooltip } from "@/react/index";
 import DemoItem from "../demo/DemoItem";
@@ -41,7 +42,10 @@ export default function TagPage() {
                         <Tag
                             color={color}
                             variant={variant}
-                            className="rounded-md ring-1 ring-inset"
+                            className={clsx(
+                                "rounded-md",
+                                color === "white" && variant !== "elevated" && "ring-1 ring-inset",
+                            )}
                             icon={<iconify-icon icon="lucide:tag" />}
                         >
                             Tag

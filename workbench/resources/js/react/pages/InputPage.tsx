@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useState } from "react";
 import { Button, Input, InputGroup, InputIcon, Select, Tag } from "@/react/index";
 import DemoItem from "../demo/DemoItem";
@@ -39,7 +40,10 @@ export default function InputPage() {
                         <InputGroup
                             color={color}
                             variant={variant}
-                            className="w-full min-w-40 items-center rounded-md ring-1 ring-inset"
+                            className={clsx(
+                                "w-full min-w-40 items-center rounded-md",
+                                color === "white" && variant !== "elevated" && "ring-1 ring-inset",
+                            )}
                         >
                             <InputIcon>
                                 <iconify-icon icon="lucide:search" />
@@ -210,7 +214,7 @@ export default function InputPage() {
                 <DemoItem label="end: shortcut">
                     <InputGroup
                         color="gray"
-                        className="w-60 items-center rounded-md ring-1 ring-inset"
+                        className="w-60 items-center rounded-md"
                         end={
                             !search && (
                                 <Tag
@@ -290,7 +294,7 @@ export default function InputPage() {
                     <Input
                         color="gray"
                         readOnly
-                        className="w-48 rounded-md ring-1 ring-inset"
+                        className="w-48 rounded-md"
                         defaultValue="Read only"
                         aria-label="Read only"
                     />

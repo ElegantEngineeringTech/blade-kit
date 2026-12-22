@@ -7,7 +7,7 @@
         </div>
 
         <div class="flex rounded-lg bg-gray-200/70 p-1 text-sm *:rounded-md">
-            <x-kit::button tag="a" href="/" size="sm" color="white" class="shadow-sm">Blade</x-kit::button>
+            <x-kit::button tag="a" href="/" size="sm" color="white" class="shadow-sm ring-1 ring-inset">Blade</x-kit::button>
             <x-kit::button tag="a" href="/vue" size="sm" color="transparent" class="text-gray-600 hover:text-gray-900">Vue</x-kit::button>
             <x-kit::button tag="a" href="/react" size="sm" color="transparent" class="text-gray-600 hover:text-gray-900">React</x-kit::button>
         </div>
@@ -18,7 +18,7 @@
 
             <x-demo.cell title="Button" :href="route('blade.show', 'button')">
                 <div class="flex flex-wrap items-center justify-center gap-2">
-                    <x-kit::button color="black" class="rounded-md ring-1 ring-inset">
+                    <x-kit::button color="black" class="rounded-md">
                         <x-slot:icon>
                             <iconify-icon icon="lucide:plus"></iconify-icon>
                         </x-slot:icon>
@@ -31,7 +31,7 @@
                 </div>
 
                 <div class="flex flex-wrap items-center justify-center gap-2">
-                    <x-kit::button color="rose" variant="light" size="sm" class="rounded-md ring-1 ring-inset">
+                    <x-kit::button color="rose" variant="light" size="sm" class="rounded-md">
                         <x-slot:icon>
                             <iconify-icon icon="lucide:trash-2"></iconify-icon>
                         </x-slot:icon>
@@ -124,7 +124,7 @@
                     </x-slot:end>
                 </x-kit::input>
 
-                <x-kit::input.base color="gray" class="w-full max-w-64 rounded-md ring-1 ring-inset"
+                <x-kit::input.base color="white" class="w-full max-w-64 rounded-md ring-1 ring-inset"
                     placeholder="you@example.com" aria-label="Email" />
             </x-demo.cell>
 

@@ -2,6 +2,10 @@
     .el-tag {
         @apply font-semibold relative align-middle inline-flex items-center whitespace-nowrap;
 
+        &:where([data-variant="elevated"], .el-variant-elevated) {
+            @apply ring-1 ring-inset;
+        }
+
         & .el-tag-content {
             @apply inline-block grow text-center;
         }
