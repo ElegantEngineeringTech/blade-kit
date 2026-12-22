@@ -28,6 +28,13 @@ $components = [
 
 View::share('demoComponents', $components);
 
+/**
+ * Every value of the shared color and variant props (see resources/css/components/shared.css),
+ * used by the pages to showcase each combination in an x-demo.matrix.
+ */
+View::share('demoColors', ['white', 'black', 'gray', 'sky', 'emerald', 'rose', 'purple', 'yellow', 'amber', 'glass', 'transparent']);
+View::share('demoVariants', ['solid', 'light', 'elevated']);
+
 Route::get('/', function () {
     return view('blade.index');
 })->name('blade.index');

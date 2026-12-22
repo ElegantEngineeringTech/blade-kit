@@ -1,5 +1,5 @@
 @php
-    $colors = ['emerald', 'sky', 'rose', 'purple', 'amber', 'yellow', 'black', 'gray'];
+    $colors = array_diff($demoColors, ['glass', 'transparent']);
     $sizes = ['text-xs', 'text-sm', 'text-base', 'text-lg', 'text-xl', 'text-2xl'];
 @endphp
 
@@ -22,12 +22,18 @@
         </x-demo.item>
     </x-demo.section>
 
-    <x-demo.section title="Colors" description="emerald by default.">
-        @foreach ($colors as $color)
-            <x-demo.item :label="$color">
-                <x-kit::switch :color="$color" checked aria-label="{{ $color }}" />
-            </x-demo.item>
-        @endforeach
+    <x-demo.section title="Colors" description="emerald by default. The color only shows when the switch is on.">
+        <x-demo.matrix :columns="['off', 'on']">
+            @foreach ($colors as $color)
+                <x-demo.matrix-row :label="$color">
+                    @foreach ([false, true] as $checked)
+                        <x-demo.matrix-cell :color="$color">
+                            <x-kit::switch :color="$color" :checked="$checked" aria-label="{{ $color }}" />
+                        </x-demo.matrix-cell>
+                    @endforeach
+                </x-demo.matrix-row>
+            @endforeach
+        </x-demo.matrix>
     </x-demo.section>
 
     <x-demo.section title="Sizes" description="Change the font size on the switch or its parent.">

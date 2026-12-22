@@ -1,20 +1,10 @@
 import { useState } from "react";
 import { Button, Textarea, Tooltip } from "@/react/index";
 import DemoItem from "../demo/DemoItem";
+import DemoMatrix from "../demo/DemoMatrix";
 import DemoPage from "../demo/DemoPage";
 import DemoSection from "../demo/DemoSection";
 
-const colors = [
-    { color: "white", variant: "solid" },
-    { color: "gray", variant: "solid" },
-    { color: "gray", variant: "light" },
-    { color: "black", variant: "solid" },
-    { color: "sky", variant: "light" },
-    { color: "amber", variant: "light" },
-    { color: "white", variant: "elevated" },
-    { color: "gray", variant: "elevated" },
-    { color: "black", variant: "elevated" },
-];
 const sizes = ["xs", "sm", "base", "lg", "xl"];
 const maxLength = 120;
 
@@ -99,26 +89,22 @@ export default function TextareaPage() {
                 </DemoItem>
             </DemoSection>
 
-            <DemoSection title="Colors">
-                {colors.map((item) => (
-                    <DemoItem
-                        key={`${item.color}-${item.variant}`}
-                        label={
-                            item.variant !== "solid"
-                                ? `${item.color} (${item.variant})`
-                                : item.color
-                        }
-                    >
+            <DemoSection
+                title="Colors"
+                description="Every color in every variant. There is no light style for white, black, glass and transparent: they fall back to solid."
+            >
+                <DemoMatrix>
+                    {(color, variant) => (
                         <Textarea
-                            color={item.color}
-                            variant={item.variant}
+                            color={color}
+                            variant={variant}
                             rows={2}
-                            className="w-44 rounded-md ring-1 ring-inset"
+                            className="w-full min-w-40 rounded-md ring-1 ring-inset"
                             placeholder="Placeholder"
-                            aria-label={`${item.color} ${item.variant} textarea`}
+                            aria-label={`${color} ${variant} textarea`}
                         />
-                    </DemoItem>
-                ))}
+                    )}
+                </DemoMatrix>
             </DemoSection>
 
             <DemoSection title="Sizes">

@@ -2,24 +2,9 @@
 import { ref } from "vue";
 import { Badge, Button } from "@/vue/index";
 import DemoItem from "../demo/DemoItem.vue";
+import DemoMatrix from "../demo/DemoMatrix.vue";
 import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
-
-const colors = [
-    { color: "rose", variant: "solid" },
-    { color: "sky", variant: "solid" },
-    { color: "emerald", variant: "solid" },
-    { color: "amber", variant: "solid" },
-    { color: "purple", variant: "solid" },
-    { color: "black", variant: "solid" },
-    { color: "gray", variant: "solid" },
-    { color: "white", variant: "solid" },
-    { color: "rose", variant: "light" },
-    { color: "sky", variant: "light" },
-    { color: "black", variant: "elevated" },
-    { color: "sky", variant: "elevated" },
-    { color: "rose", variant: "elevated" },
-];
 
 const unread = ref(3);
 </script>
@@ -70,14 +55,15 @@ const unread = ref(3);
             </DemoItem>
         </DemoSection>
 
-        <DemoSection title="Colors">
-            <DemoItem
-                v-for="item in colors"
-                :key="`${item.color}-${item.variant}`"
-                :label="item.variant !== 'solid' ? `${item.color} (${item.variant})` : item.color"
-            >
-                <Badge :count="5" :color="item.color" :variant="item.variant" />
-            </DemoItem>
+        <DemoSection
+            title="Colors"
+            description="Every color in every variant, as a dot and as a count. There is no light style for white, black, glass and transparent: they fall back to solid."
+        >
+            <DemoMatrix v-slot="{ color, column: variant }">
+                <Badge :color="color" :variant="variant" />
+                <Badge :count="5" :color="color" :variant="variant" />
+                <Badge :count="100" :color="color" :variant="variant" />
+            </DemoMatrix>
         </DemoSection>
 
         <DemoSection

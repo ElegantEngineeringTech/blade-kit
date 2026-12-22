@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { Button, ButtonCopy, Tooltip } from "@/react/index";
 import DemoItem from "../demo/DemoItem";
+import DemoMatrix from "../demo/DemoMatrix";
 import DemoPage from "../demo/DemoPage";
 import DemoSection from "../demo/DemoSection";
 
-const solid = ["black", "white", "gray", "sky", "emerald", "rose", "purple", "yellow", "amber"];
-const light = ["gray", "sky", "emerald", "rose", "purple", "yellow", "amber"];
 const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
 
 const formatting = [
@@ -17,12 +16,15 @@ const formatting = [
 const formatOptions = ["Bold", "Italic", "Underline"];
 const sizeOptions = ["S", "M", "L", "XL"];
 const checkedColors = [
-    { color: "sky", variant: "solid" },
-    { color: "emerald", variant: "light" },
-    { color: "rose", variant: "solid" },
-    { color: "purple", variant: "light" },
-    { color: "black", variant: "elevated" },
-    { color: "sky", variant: "elevated" },
+    "white",
+    "black",
+    "gray",
+    "sky",
+    "emerald",
+    "rose",
+    "purple",
+    "yellow",
+    "amber",
 ];
 const periods = ["Day", "Week", "Month", "Year"];
 const views = [
@@ -51,46 +53,20 @@ export default function ButtonPage() {
             tags={["Button", "ButtonCopy"]}
         >
             <DemoSection
-                title="Solid colors"
-                description="The color prop sets background, text, ring, outline, border and hover colors."
+                title="Colors"
+                description="Every color in every variant. There is no light style for white, black, glass and transparent: they fall back to solid."
             >
-                {solid.map((color) => (
-                    <Button key={color} color={color} className="rounded-md ring-1 ring-inset">
-                        {color}
-                    </Button>
-                ))}
-            </DemoSection>
-
-            <DemoSection title="Light colors" description="Tinted variants, for secondary actions.">
-                {light.map((color) => (
-                    <Button
-                        key={color}
-                        color={color}
-                        variant="light"
-                        className="rounded-md ring-1 ring-inset"
-                    >
-                        {color}
-                    </Button>
-                ))}
-                <Button color="transparent" className="rounded-md hover:bg-gray-100">
-                    transparent
-                </Button>
-            </DemoSection>
-
-            <DemoSection
-                title="Elevated colors"
-                description="Tactile depth variant with a lit top edge, tinted shadow, and press feedback."
-            >
-                {solid.map((color) => (
-                    <Button
-                        key={color}
-                        color={color}
-                        variant="elevated"
-                        className="rounded-md ring-1 ring-inset"
-                    >
-                        {color}
-                    </Button>
-                ))}
+                <DemoMatrix>
+                    {(color, variant) => (
+                        <Button
+                            color={color}
+                            variant={variant}
+                            className="rounded-md ring-1 ring-inset"
+                        >
+                            Button
+                        </Button>
+                    )}
+                </DemoMatrix>
             </DemoSection>
 
             <DemoSection title="Sizes" description="Controls padding, font size and icon size.">
@@ -407,31 +383,31 @@ export default function ButtonPage() {
                         ))}
                     </div>
                 </DemoItem>
+            </DemoSection>
 
-                <DemoItem label="colorChecked">
-                    <div className="flex flex-wrap gap-2">
-                        {checkedColors.map((item) => (
-                            <Button
-                                key={`${item.color}-${item.variant}`}
-                                color="white"
-                                colorChecked={item.color}
-                                variantChecked={item.variant}
-                                className="rounded-md ring-1 ring-inset"
-                                input={
-                                    <input
-                                        type="checkbox"
-                                        value={`${item.color}-${item.variant}`}
-                                        defaultChecked
-                                    />
-                                }
-                            >
-                                {item.variant !== "solid"
-                                    ? `${item.color} (${item.variant})`
-                                    : item.color}
-                            </Button>
-                        ))}
-                    </div>
-                </DemoItem>
+            <DemoSection
+                title="Checked colors"
+                description="Every colorChecked in every variantChecked. Click to compare with the unchecked state. There is no light style for white and black: they fall back to solid."
+            >
+                <DemoMatrix colors={checkedColors}>
+                    {(color, variant) => (
+                        <Button
+                            color="white"
+                            colorChecked={color}
+                            variantChecked={variant}
+                            className="rounded-md ring-1 ring-inset"
+                            input={
+                                <input
+                                    type="checkbox"
+                                    value={`${color}-${variant}`}
+                                    defaultChecked
+                                />
+                            }
+                        >
+                            Button
+                        </Button>
+                    )}
+                </DemoMatrix>
             </DemoSection>
 
             <DemoSection title="Segmented control" description="Radio buttons on a tinted track.">

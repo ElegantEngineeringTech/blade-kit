@@ -1,35 +1,10 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { Alert, Button } from "@/vue/index";
+import DemoMatrix from "../demo/DemoMatrix.vue";
 import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
 
-const light = [
-    {
-        color: "sky",
-        icon: "lucide:info",
-        message: "A new version is available.",
-    },
-    {
-        color: "emerald",
-        icon: "lucide:circle-check",
-        message: "Your changes have been saved.",
-    },
-    {
-        color: "amber",
-        icon: "lucide:triangle-alert",
-        message: "Your trial ends in 3 days.",
-    },
-    {
-        color: "rose",
-        icon: "lucide:circle-x",
-        message: "We could not process your payment.",
-    },
-    { color: "purple", icon: "lucide:sparkles", message: "Try the new AI assistant." },
-    { color: "yellow", icon: "lucide:lightbulb", message: "Tip: press ⌘K to search." },
-    { color: "gray", icon: "lucide:archive", message: "This project is archived." },
-];
-const solid = ["sky", "emerald", "amber", "rose", "purple", "black", "white", "gray"];
 const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
 const styles = [
     { color: "emerald", variant: "light", class: "rounded-none", label: "rounded-none" },
@@ -54,60 +29,23 @@ const open = ref(true);
         description="A message banner with an optional icon. sky (light variant) and size lg by default."
         :tags="['Alert']"
     >
-        <DemoSection title="Light colors" description="The usual choice for inline feedback.">
-            <div class="flex w-full flex-col gap-2">
-                <Alert
-                    v-for="item in light"
-                    :key="item.color"
-                    :color="item.color"
-                    class="rounded-md"
-                >
-                    <template #icon>
-                        <iconify-icon :icon="item.icon"></iconify-icon>
-                    </template>
-                    <span class="grow">{{ item.message }}</span>
-                    <span class="font-mono text-xs opacity-60">{{ item.color }}</span>
-                </Alert>
-            </div>
-        </DemoSection>
-
-        <DemoSection title="Solid colors" description="For high-emphasis, page-level messages.">
-            <div class="grid w-full gap-2 sm:grid-cols-2">
-                <Alert
-                    v-for="color in solid"
-                    :key="color"
-                    :color="color"
-                    variant="solid"
-                    size="base"
-                    class="rounded-md ring-1 ring-inset"
-                >
-                    <template #icon>
-                        <iconify-icon icon="lucide:bell-ring"></iconify-icon>
-                    </template>
-                    {{ color }}
-                </Alert>
-            </div>
-        </DemoSection>
-
         <DemoSection
-            title="Elevated colors"
-            description="Tactile depth variant with a lit top edge and tinted shadow."
+            title="Colors"
+            description="Every color in every variant: light for inline feedback, solid and elevated for high-emphasis messages. There is no light style for white, black, glass and transparent: they fall back to solid."
         >
-            <div class="grid w-full gap-2 sm:grid-cols-2">
+            <DemoMatrix v-slot="{ color, column: variant }">
                 <Alert
-                    v-for="color in solid"
-                    :key="color"
                     :color="color"
-                    variant="elevated"
+                    :variant="variant"
                     size="base"
-                    class="rounded-md ring-1 ring-inset"
+                    class="w-full min-w-52 rounded-md ring-1 ring-inset"
                 >
                     <template #icon>
-                        <iconify-icon icon="lucide:bell-ring"></iconify-icon>
+                        <iconify-icon icon="lucide:info"></iconify-icon>
                     </template>
-                    {{ color }}
+                    Your trial ends soon.
                 </Alert>
-            </div>
+            </DemoMatrix>
         </DemoSection>
 
         <DemoSection title="Sizes" description="Scales padding, text and icon.">

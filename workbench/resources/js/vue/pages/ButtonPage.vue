@@ -2,11 +2,21 @@
 import { ref } from "vue";
 import { Button, ButtonCopy, Tooltip } from "@/vue/index";
 import DemoItem from "../demo/DemoItem.vue";
+import DemoMatrix from "../demo/DemoMatrix.vue";
 import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
 
-const solid = ["black", "white", "gray", "sky", "emerald", "rose", "purple", "yellow", "amber"];
-const light = ["gray", "sky", "emerald", "rose", "purple", "yellow", "amber"];
+const checkedColors = [
+    "white",
+    "black",
+    "gray",
+    "sky",
+    "emerald",
+    "rose",
+    "purple",
+    "yellow",
+    "amber",
+];
 const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
 
 const sending = ref(false);
@@ -33,45 +43,14 @@ function onFiles(event: Event) {
         :tags="['Button', 'ButtonCopy']"
     >
         <DemoSection
-            title="Solid colors"
-            description="The color prop sets background, text, ring, outline, border and hover colors."
+            title="Colors"
+            description="Every color in every variant. There is no light style for white, black, glass and transparent: they fall back to solid."
         >
-            <Button
-                v-for="color in solid"
-                :key="color"
-                :color="color"
-                class="rounded-md ring-1 ring-inset"
-            >
-                {{ color }}
-            </Button>
-        </DemoSection>
-
-        <DemoSection title="Light colors" description="Tinted variants, for secondary actions.">
-            <Button
-                v-for="color in light"
-                :key="color"
-                :color="color"
-                variant="light"
-                class="rounded-md ring-1 ring-inset"
-            >
-                {{ color }}
-            </Button>
-            <Button color="transparent" class="rounded-md hover:bg-gray-100">transparent</Button>
-        </DemoSection>
-
-        <DemoSection
-            title="Elevated colors"
-            description="Tactile depth variant with a lit top edge, tinted shadow, and press feedback."
-        >
-            <Button
-                v-for="color in solid"
-                :key="color"
-                :color="color"
-                variant="elevated"
-                class="rounded-md ring-1 ring-inset"
-            >
-                {{ color }}
-            </Button>
+            <DemoMatrix v-slot="{ color, column: variant }">
+                <Button :color="color" :variant="variant" class="rounded-md ring-1 ring-inset"
+                    >Button</Button
+                >
+            </DemoMatrix>
         </DemoSection>
 
         <DemoSection title="Sizes" description="Controls padding, font size and icon size.">
@@ -352,39 +331,25 @@ function onFiles(event: Event) {
                     </Button>
                 </div>
             </DemoItem>
+        </DemoSection>
 
-            <DemoItem label="color-checked">
-                <div class="flex flex-wrap gap-2">
-                    <Button
-                        v-for="item in [
-                            { color: 'sky', variant: 'solid' },
-                            { color: 'emerald', variant: 'light' },
-                            { color: 'rose', variant: 'solid' },
-                            { color: 'purple', variant: 'light' },
-                            { color: 'black', variant: 'elevated' },
-                            { color: 'sky', variant: 'elevated' },
-                        ]"
-                        :key="`${item.color}-${item.variant}`"
-                        color="white"
-                        :color-checked="item.color"
-                        :variant-checked="item.variant"
-                        class="rounded-md ring-1 ring-inset"
-                    >
-                        <template #input>
-                            <input
-                                type="checkbox"
-                                :value="`${item.color}-${item.variant}`"
-                                checked
-                            />
-                        </template>
-                        {{
-                            item.variant !== "solid"
-                                ? `${item.color} (${item.variant})`
-                                : item.color
-                        }}
-                    </Button>
-                </div>
-            </DemoItem>
+        <DemoSection
+            title="Checked colors"
+            description="Every color-checked in every variant-checked. Click to compare with the unchecked state. There is no light style for white and black: they fall back to solid."
+        >
+            <DemoMatrix v-slot="{ color, column: variant }" :colors="checkedColors">
+                <Button
+                    color="white"
+                    :color-checked="color"
+                    :variant-checked="variant"
+                    class="rounded-md ring-1 ring-inset"
+                >
+                    <template #input>
+                        <input type="checkbox" :value="`${color}-${variant}`" checked />
+                    </template>
+                    Button
+                </Button>
+            </DemoMatrix>
         </DemoSection>
 
         <DemoSection title="Segmented control" description="Radio buttons on a tinted track.">

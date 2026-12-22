@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { FieldInline, Switch } from "@/react/index";
 import DemoItem from "../demo/DemoItem";
+import DemoMatrix from "../demo/DemoMatrix";
 import DemoPage from "../demo/DemoPage";
 import DemoSection from "../demo/DemoSection";
 
-const colors = ["emerald", "sky", "rose", "purple", "amber", "yellow", "black", "gray"];
+const colors = ["white", "black", "gray", "sky", "emerald", "rose", "purple", "yellow", "amber"];
 const sizes = ["text-xs", "text-sm", "text-base", "text-lg", "text-xl", "text-2xl"];
 const shapes = [
     { className: "rounded", label: "rounded" },
@@ -60,12 +61,15 @@ export default function SwitchPage() {
                 </DemoItem>
             </DemoSection>
 
-            <DemoSection title="Colors" description="emerald by default.">
-                {colors.map((color) => (
-                    <DemoItem key={color} label={color}>
-                        <Switch color={color} defaultChecked aria-label={color} />
-                    </DemoItem>
-                ))}
+            <DemoSection
+                title="Colors"
+                description="emerald by default. The color only shows when the switch is on."
+            >
+                <DemoMatrix colors={colors} columns={["off", "on"]}>
+                    {(color, state) => (
+                        <Switch color={color} defaultChecked={state === "on"} aria-label={color} />
+                    )}
+                </DemoMatrix>
             </DemoSection>
 
             <DemoSection

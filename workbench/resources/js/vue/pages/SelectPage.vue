@@ -2,21 +2,10 @@
 import { ref } from "vue";
 import { Select, Tooltip } from "@/vue/index";
 import DemoItem from "../demo/DemoItem.vue";
+import DemoMatrix from "../demo/DemoMatrix.vue";
 import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
 
-const colors = [
-    { color: "white", variant: "solid" },
-    { color: "gray", variant: "solid" },
-    { color: "gray", variant: "light" },
-    { color: "black", variant: "solid" },
-    { color: "sky", variant: "light" },
-    { color: "emerald", variant: "light" },
-    { color: "rose", variant: "light" },
-    { color: "white", variant: "elevated" },
-    { color: "gray", variant: "elevated" },
-    { color: "black", variant: "elevated" },
-];
 const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
 
 const country = ref("France");
@@ -40,23 +29,22 @@ const countries = ["France", "Germany", "Italy", "Spain"];
             </DemoItem>
         </DemoSection>
 
-        <DemoSection title="Colors" description="white by default.">
-            <DemoItem
-                v-for="item in colors"
-                :key="`${item.color}-${item.variant}`"
-                :label="item.variant !== 'solid' ? `${item.color} (${item.variant})` : item.color"
-            >
+        <DemoSection
+            title="Colors"
+            description="white by default. There is no light style for white, black, glass and transparent: they fall back to solid."
+        >
+            <DemoMatrix v-slot="{ color, column: variant }">
                 <Select
                     default-value="Option"
-                    :color="item.color"
-                    :variant="item.variant"
-                    class="rounded-md ring-1 ring-inset"
-                    :aria-label="`${item.color} ${item.variant} select`"
+                    :color="color"
+                    :variant="variant"
+                    class="w-full min-w-40 rounded-md ring-1 ring-inset"
+                    :aria-label="`${color} ${variant} select`"
                 >
                     <option>Option</option>
                     <option>Another option</option>
                 </Select>
-            </DemoItem>
+            </DemoMatrix>
         </DemoSection>
 
         <DemoSection title="Sizes">

@@ -11,3 +11,12 @@
 }
 
 @import "../../../resources/css/styles.css";
+
+/* Soft pastel mesh behind the glass color, which has no background of its own */
+@utility demo-mesh {
+    background-color: var(--color-violet-200);
+    background-image:
+        radial-gradient(at 0% 0%, var(--color-sky-200), transparent 55%),
+        radial-gradient(at 100% 0%, var(--color-pink-200), transparent 55%),
+        radial-gradient(at 70% 100%, var(--color-indigo-200), transparent 60%);
+}

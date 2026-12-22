@@ -2,10 +2,11 @@
 import { ref } from "vue";
 import { FieldInline, Switch } from "@/vue/index";
 import DemoItem from "../demo/DemoItem.vue";
+import DemoMatrix from "../demo/DemoMatrix.vue";
 import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
 
-const colors = ["emerald", "sky", "rose", "purple", "amber", "yellow", "black", "gray"];
+const colors = ["white", "black", "gray", "sky", "emerald", "rose", "purple", "yellow", "amber"];
 const sizes = ["text-xs", "text-sm", "text-base", "text-lg", "text-xl", "text-2xl"];
 const shapes = [
     { class: "rounded", label: "rounded" },
@@ -56,10 +57,13 @@ const billing = ref("Monthly billing");
             </DemoItem>
         </DemoSection>
 
-        <DemoSection title="Colors" description="emerald by default.">
-            <DemoItem v-for="color in colors" :key="color" :label="color">
-                <Switch :color="color" default-checked :aria-label="color" />
-            </DemoItem>
+        <DemoSection
+            title="Colors"
+            description="emerald by default. The color only shows when the switch is on."
+        >
+            <DemoMatrix v-slot="{ color, column: state }" :colors="colors" :columns="['off', 'on']">
+                <Switch :color="color" :default-checked="state === 'on'" :aria-label="color" />
+            </DemoMatrix>
         </DemoSection>
 
         <DemoSection title="Sizes" description="Change the font size on the switch or its parent.">

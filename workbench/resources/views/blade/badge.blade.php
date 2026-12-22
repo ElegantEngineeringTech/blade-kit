@@ -1,21 +1,3 @@
-@php
-    $colors = [
-        ['rose', 'solid'],
-        ['sky', 'solid'],
-        ['emerald', 'solid'],
-        ['amber', 'solid'],
-        ['purple', 'solid'],
-        ['black', 'solid'],
-        ['gray', 'solid'],
-        ['white', 'solid'],
-        ['rose', 'light'],
-        ['sky', 'light'],
-        ['black', 'elevated'],
-        ['sky', 'elevated'],
-        ['rose', 'elevated'],
-    ];
-@endphp
-
 <x-demo.page title="Badge"
     description="A counter or dot for notifications. Counts of 0 or 1 render a dot, larger counts are capped at max. rose by default."
     :tags="['x-kit::badge']">
@@ -58,12 +40,20 @@
         </x-demo.item>
     </x-demo.section>
 
-    <x-demo.section title="Colors">
-        @foreach ($colors as [$color, $variant])
-            <x-demo.item :label="$variant !== 'solid' ? $color . ' (' . $variant . ')' : $color">
-                <x-kit::badge :count="5" :color="$color" :variant="$variant" />
-            </x-demo.item>
-        @endforeach
+    <x-demo.section title="Colors" description="Every color in every variant, as a dot and as a count. There is no light style for white, black, glass and transparent: they fall back to solid.">
+        <x-demo.matrix :columns="$demoVariants">
+            @foreach ($demoColors as $color)
+                <x-demo.matrix-row :label="$color">
+                    @foreach ($demoVariants as $variant)
+                        <x-demo.matrix-cell :color="$color">
+                            <x-kit::badge :color="$color" :variant="$variant" />
+                            <x-kit::badge :count="5" :color="$color" :variant="$variant" />
+                            <x-kit::badge :count="100" :color="$color" :variant="$variant" />
+                        </x-demo.matrix-cell>
+                    @endforeach
+                </x-demo.matrix-row>
+            @endforeach
+        </x-demo.matrix>
     </x-demo.section>
 
     <x-demo.section title="Accessible label" description="label adds screen-reader text and hides the visual number from assistive tech.">

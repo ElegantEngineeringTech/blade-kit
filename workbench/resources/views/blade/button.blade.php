@@ -1,6 +1,5 @@
 @php
-    $solid = ['black', 'white', 'gray', 'sky', 'emerald', 'rose', 'purple', 'yellow', 'amber'];
-    $light = ['gray', 'sky', 'emerald', 'rose', 'purple', 'yellow', 'amber'];
+    $checkedColors = array_diff($demoColors, ['glass', 'transparent']);
     $sizes = ['2xs', 'xs', 'sm', 'base', 'lg', 'xl'];
 @endphp
 
@@ -8,23 +7,18 @@
     description="Buttons, links, toggles and file pickers sharing one API. Radius and ring are left to you through utility classes."
     :tags="['x-kit::button', 'x-kit::button.copy', 'x-kit::button.loaders']">
 
-    <x-demo.section title="Solid colors" description="The color prop sets background, text, ring, outline, border and hover colors.">
-        @foreach ($solid as $color)
-            <x-kit::button :color="$color" class="rounded-md ring-1 ring-inset">{{ $color }}</x-kit::button>
-        @endforeach
-    </x-demo.section>
-
-    <x-demo.section title="Light colors" description="Tinted variants, for secondary actions.">
-        @foreach ($light as $color)
-            <x-kit::button :color="$color" variant="light" class="rounded-md ring-1 ring-inset">{{ $color }}</x-kit::button>
-        @endforeach
-        <x-kit::button color="transparent" class="rounded-md hover:bg-gray-100">transparent</x-kit::button>
-    </x-demo.section>
-
-    <x-demo.section title="Elevated colors" description="Tactile depth variant with a lit top edge, tinted shadow, and press feedback.">
-        @foreach ($solid as $color)
-            <x-kit::button :color="$color" variant="elevated" class="rounded-md ring-1 ring-inset">{{ $color }}</x-kit::button>
-        @endforeach
+    <x-demo.section title="Colors" description="Every color in every variant. There is no light style for white, black, glass and transparent: they fall back to solid.">
+        <x-demo.matrix :columns="$demoVariants">
+            @foreach ($demoColors as $color)
+                <x-demo.matrix-row :label="$color">
+                    @foreach ($demoVariants as $variant)
+                        <x-demo.matrix-cell :color="$color">
+                            <x-kit::button :color="$color" :variant="$variant" class="rounded-md ring-1 ring-inset">Button</x-kit::button>
+                        </x-demo.matrix-cell>
+                    @endforeach
+                </x-demo.matrix-row>
+            @endforeach
+        </x-demo.matrix>
     </x-demo.section>
 
     <x-demo.section title="Sizes" description="Controls padding, font size and icon size.">
@@ -246,19 +240,25 @@
                 @endforeach
             </div>
         </x-demo.item>
+    </x-demo.section>
 
-        <x-demo.item label="color-checked">
-            <div class="flex flex-wrap gap-2">
-                @foreach ([['sky', 'solid'], ['emerald', 'light'], ['rose', 'solid'], ['purple', 'light'], ['black', 'elevated'], ['sky', 'elevated']] as [$color, $variant])
-                    <x-kit::button color="white" :color-checked="$color" :variant-checked="$variant" class="rounded-md ring-1 ring-inset">
-                        <x-slot:input>
-                            <input type="checkbox" name="button-color-checked[]" value="{{ $color }}-{{ $variant }}" checked />
-                        </x-slot:input>
-                        {{ $variant !== 'solid' ? $color . ' (' . $variant . ')' : $color }}
-                    </x-kit::button>
-                @endforeach
-            </div>
-        </x-demo.item>
+    <x-demo.section title="Checked colors" description="Every color-checked in every variant-checked. Click to compare with the unchecked state. There is no light style for white and black: they fall back to solid.">
+        <x-demo.matrix :columns="$demoVariants">
+            @foreach ($checkedColors as $color)
+                <x-demo.matrix-row :label="$color">
+                    @foreach ($demoVariants as $variant)
+                        <x-demo.matrix-cell :color="$color">
+                            <x-kit::button color="white" :color-checked="$color" :variant-checked="$variant" class="rounded-md ring-1 ring-inset">
+                                <x-slot:input>
+                                    <input type="checkbox" name="button-color-checked[]" value="{{ $color }}-{{ $variant }}" checked />
+                                </x-slot:input>
+                                Button
+                            </x-kit::button>
+                        </x-demo.matrix-cell>
+                    @endforeach
+                </x-demo.matrix-row>
+            @endforeach
+        </x-demo.matrix>
     </x-demo.section>
 
     <x-demo.section title="Segmented control" description="Radio buttons on a tinted track.">

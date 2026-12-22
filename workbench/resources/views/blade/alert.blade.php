@@ -1,58 +1,27 @@
 @php
-    $light = [
-        'sky' => ['lucide:info', 'A new version is available.'],
-        'emerald' => ['lucide:circle-check', 'Your changes have been saved.'],
-        'amber' => ['lucide:triangle-alert', 'Your trial ends in 3 days.'],
-        'rose' => ['lucide:circle-x', 'We could not process your payment.'],
-        'purple' => ['lucide:sparkles', 'Try the new AI assistant.'],
-        'yellow' => ['lucide:lightbulb', 'Tip: press ⌘K to search.'],
-        'gray' => ['lucide:archive', 'This project is archived.'],
-    ];
-    $solid = ['sky', 'emerald', 'amber', 'rose', 'purple', 'black', 'white', 'gray'];
     $sizes = ['2xs', 'xs', 'sm', 'base', 'lg', 'xl'];
 @endphp
 
 <x-demo.page title="Alert" description="A message banner with an optional icon. sky (light variant) and size lg by default."
     :tags="['x-kit::alert']">
 
-    <x-demo.section title="Light colors" description="The usual choice for inline feedback.">
-        <div class="flex w-full flex-col gap-2">
-            @foreach ($light as $color => [$icon, $message])
-                <x-kit::alert :color="$color" class="rounded-md">
-                    <x-slot:icon>
-                        <iconify-icon icon="{{ $icon }}"></iconify-icon>
-                    </x-slot:icon>
-                    <span class="grow">{{ $message }}</span>
-                    <span class="font-mono text-xs opacity-60">{{ $color }}</span>
-                </x-kit::alert>
+    <x-demo.section title="Colors" description="Every color in every variant: light for inline feedback, solid and elevated for high-emphasis messages. There is no light style for white, black, glass and transparent: they fall back to solid.">
+        <x-demo.matrix :columns="$demoVariants">
+            @foreach ($demoColors as $color)
+                <x-demo.matrix-row :label="$color">
+                    @foreach ($demoVariants as $variant)
+                        <x-demo.matrix-cell :color="$color">
+                            <x-kit::alert :color="$color" :variant="$variant" size="base" class="w-full min-w-52 rounded-md ring-1 ring-inset">
+                                <x-slot:icon>
+                                    <iconify-icon icon="lucide:info"></iconify-icon>
+                                </x-slot:icon>
+                                Your trial ends soon.
+                            </x-kit::alert>
+                        </x-demo.matrix-cell>
+                    @endforeach
+                </x-demo.matrix-row>
             @endforeach
-        </div>
-    </x-demo.section>
-
-    <x-demo.section title="Solid colors" description="For high-emphasis, page-level messages.">
-        <div class="grid w-full gap-2 sm:grid-cols-2">
-            @foreach ($solid as $color)
-                <x-kit::alert :color="$color" variant="solid" size="base" class="rounded-md ring-1 ring-inset">
-                    <x-slot:icon>
-                        <iconify-icon icon="lucide:bell-ring"></iconify-icon>
-                    </x-slot:icon>
-                    {{ $color }}
-                </x-kit::alert>
-            @endforeach
-        </div>
-    </x-demo.section>
-
-    <x-demo.section title="Elevated colors" description="Tactile depth variant with a lit top edge and tinted shadow.">
-        <div class="grid w-full gap-2 sm:grid-cols-2">
-            @foreach ($solid as $color)
-                <x-kit::alert :color="$color" variant="elevated" size="base" class="rounded-md ring-1 ring-inset">
-                    <x-slot:icon>
-                        <iconify-icon icon="lucide:bell-ring"></iconify-icon>
-                    </x-slot:icon>
-                    {{ $color }}
-                </x-kit::alert>
-            @endforeach
-        </div>
+        </x-demo.matrix>
     </x-demo.section>
 
     <x-demo.section title="Sizes" description="Scales padding, text and icon.">

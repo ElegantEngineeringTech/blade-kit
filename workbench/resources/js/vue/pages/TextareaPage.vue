@@ -2,20 +2,10 @@
 import { ref } from "vue";
 import { Button, Textarea, Tooltip } from "@/vue/index";
 import DemoItem from "../demo/DemoItem.vue";
+import DemoMatrix from "../demo/DemoMatrix.vue";
 import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
 
-const colors = [
-    { color: "white", variant: "solid" },
-    { color: "gray", variant: "solid" },
-    { color: "gray", variant: "light" },
-    { color: "black", variant: "solid" },
-    { color: "sky", variant: "light" },
-    { color: "amber", variant: "light" },
-    { color: "white", variant: "elevated" },
-    { color: "gray", variant: "elevated" },
-    { color: "black", variant: "elevated" },
-];
 const sizes = ["xs", "sm", "base", "lg", "xl"];
 
 const bio = ref("I build things with Laravel and Vue.");
@@ -94,21 +84,20 @@ const toolbar = [
             </DemoItem>
         </DemoSection>
 
-        <DemoSection title="Colors">
-            <DemoItem
-                v-for="item in colors"
-                :key="`${item.color}-${item.variant}`"
-                :label="item.variant !== 'solid' ? `${item.color} (${item.variant})` : item.color"
-            >
+        <DemoSection
+            title="Colors"
+            description="Every color in every variant. There is no light style for white, black, glass and transparent: they fall back to solid."
+        >
+            <DemoMatrix v-slot="{ color, column: variant }">
                 <Textarea
-                    :color="item.color"
-                    :variant="item.variant"
+                    :color="color"
+                    :variant="variant"
                     :rows="2"
-                    class="w-44 rounded-md ring-1 ring-inset"
+                    class="w-full min-w-40 rounded-md ring-1 ring-inset"
                     placeholder="Placeholder"
-                    :aria-label="`${item.color} ${item.variant} textarea`"
+                    :aria-label="`${color} ${variant} textarea`"
                 />
-            </DemoItem>
+            </DemoMatrix>
         </DemoSection>
 
         <DemoSection title="Sizes">

@@ -1,15 +1,4 @@
 @php
-    $colors = [
-        ['white', 'solid'],
-        ['gray', 'solid'],
-        ['gray', 'light'],
-        ['black', 'solid'],
-        ['sky', 'light'],
-        ['amber', 'light'],
-        ['white', 'elevated'],
-        ['gray', 'elevated'],
-        ['black', 'elevated'],
-    ];
     $sizes = ['xs', 'sm', 'base', 'lg', 'xl'];
 @endphp
 
@@ -40,13 +29,19 @@ Line three</x-kit::textarea>
         </x-demo.item>
     </x-demo.section>
 
-    <x-demo.section title="Colors">
-        @foreach ($colors as [$color, $variant])
-            <x-demo.item :label="$variant !== 'solid' ? $color . ' (' . $variant . ')' : $color">
-                <x-kit::textarea :color="$color" :variant="$variant" rows="2" class="w-44 rounded-md ring-1 ring-inset"
-                    placeholder="Placeholder" aria-label="{{ $color }} {{ $variant }} textarea" />
-            </x-demo.item>
-        @endforeach
+    <x-demo.section title="Colors" description="Every color in every variant. There is no light style for white, black, glass and transparent: they fall back to solid.">
+        <x-demo.matrix :columns="$demoVariants">
+            @foreach ($demoColors as $color)
+                <x-demo.matrix-row :label="$color">
+                    @foreach ($demoVariants as $variant)
+                        <x-demo.matrix-cell :color="$color">
+                            <x-kit::textarea :color="$color" :variant="$variant" rows="2" class="w-full min-w-40 rounded-md ring-1 ring-inset"
+                                placeholder="Placeholder" aria-label="{{ $color }} {{ $variant }} textarea" />
+                        </x-demo.matrix-cell>
+                    @endforeach
+                </x-demo.matrix-row>
+            @endforeach
+        </x-demo.matrix>
     </x-demo.section>
 
     <x-demo.section title="Sizes">

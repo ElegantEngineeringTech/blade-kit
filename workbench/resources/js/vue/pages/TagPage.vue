@@ -2,11 +2,10 @@
 import { ref } from "vue";
 import { Button, Tag, Tooltip } from "@/vue/index";
 import DemoItem from "../demo/DemoItem.vue";
+import DemoMatrix from "../demo/DemoMatrix.vue";
 import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
 
-const solid = ["black", "white", "gray", "sky", "emerald", "rose", "purple", "yellow", "amber"];
-const light = ["gray", "sky", "emerald", "rose", "purple", "yellow", "amber"];
 const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
 
 const initialTags = ["design", "laravel", "vue", "tailwind"];
@@ -32,39 +31,18 @@ function toggleFilter(filter: string, checked: boolean) {
         description="A compact label for statuses, categories and filters, with optional icons and a trailing button. Size 2xs by default."
         :tags="['Tag', 'TagIcon']"
     >
-        <DemoSection title="Solid colors">
-            <Tag
-                v-for="color in solid"
-                :key="color"
-                :color="color"
-                class="rounded-md ring-1 ring-inset"
-            >
-                {{ color }}
-            </Tag>
-        </DemoSection>
-
-        <DemoSection title="Light colors">
-            <Tag
-                v-for="color in light"
-                :key="color"
-                :color="color"
-                variant="light"
-                class="rounded-md"
-            >
-                {{ color }}
-            </Tag>
-        </DemoSection>
-
-        <DemoSection title="Elevated colors">
-            <Tag
-                v-for="color in solid"
-                :key="color"
-                :color="color"
-                variant="elevated"
-                class="rounded-md ring-1 ring-inset"
-            >
-                {{ color }}
-            </Tag>
+        <DemoSection
+            title="Colors"
+            description="Every color in every variant. There is no light style for white, black, glass and transparent: they fall back to solid."
+        >
+            <DemoMatrix v-slot="{ color, column: variant }">
+                <Tag :color="color" :variant="variant" class="rounded-md ring-1 ring-inset">
+                    <template #icon>
+                        <iconify-icon icon="lucide:tag"></iconify-icon>
+                    </template>
+                    Tag
+                </Tag>
+            </DemoMatrix>
         </DemoSection>
 
         <DemoSection title="Sizes">

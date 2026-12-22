@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { Button, Tag, Tooltip } from "@/react/index";
 import DemoItem from "../demo/DemoItem";
+import DemoMatrix from "../demo/DemoMatrix";
 import DemoPage from "../demo/DemoPage";
 import DemoSection from "../demo/DemoSection";
 
-const solid = ["black", "white", "gray", "sky", "emerald", "rose", "purple", "yellow", "amber"];
-const light = ["gray", "sky", "emerald", "rose", "purple", "yellow", "amber"];
 const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
 
 const initialTags = ["design", "laravel", "vue", "tailwind"];
@@ -33,33 +32,22 @@ export default function TagPage() {
             description="A compact label for statuses, categories and filters, with optional icons and a trailing button. Size 2xs by default."
             tags={["Tag", "TagIcon"]}
         >
-            <DemoSection title="Solid colors">
-                {solid.map((color) => (
-                    <Tag key={color} color={color} className="rounded-md ring-1 ring-inset">
-                        {color}
-                    </Tag>
-                ))}
-            </DemoSection>
-
-            <DemoSection title="Light colors">
-                {light.map((color) => (
-                    <Tag key={color} color={color} variant="light" className="rounded-md">
-                        {color}
-                    </Tag>
-                ))}
-            </DemoSection>
-
-            <DemoSection title="Elevated colors">
-                {solid.map((color) => (
-                    <Tag
-                        key={color}
-                        color={color}
-                        variant="elevated"
-                        className="rounded-md ring-1 ring-inset"
-                    >
-                        {color}
-                    </Tag>
-                ))}
+            <DemoSection
+                title="Colors"
+                description="Every color in every variant. There is no light style for white, black, glass and transparent: they fall back to solid."
+            >
+                <DemoMatrix>
+                    {(color, variant) => (
+                        <Tag
+                            color={color}
+                            variant={variant}
+                            className="rounded-md ring-1 ring-inset"
+                            icon={<iconify-icon icon="lucide:tag" />}
+                        >
+                            Tag
+                        </Tag>
+                    )}
+                </DemoMatrix>
             </DemoSection>
 
             <DemoSection title="Sizes">

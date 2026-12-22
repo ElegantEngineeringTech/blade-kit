@@ -7,10 +7,12 @@ import DemoSection from "../demo/DemoSection";
 
 const colors = [
     "text-black",
+    "text-gray-500",
     "text-sky-500",
     "text-emerald-500",
     "text-rose-500",
     "text-purple-500",
+    "text-yellow-500",
     "text-amber-500",
 ];
 const sizes = ["text-xs", "text-sm", "text-base", "text-lg", "text-xl", "text-2xl"];

@@ -2,22 +2,10 @@
 import { ref } from "vue";
 import { Button, Input, InputGroup, InputIcon, Select, Tag } from "@/vue/index";
 import DemoItem from "../demo/DemoItem.vue";
+import DemoMatrix from "../demo/DemoMatrix.vue";
 import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
 
-const colors = [
-    { color: "white", variant: "solid" },
-    { color: "gray", variant: "solid" },
-    { color: "gray", variant: "light" },
-    { color: "black", variant: "solid" },
-    { color: "sky", variant: "light" },
-    { color: "emerald", variant: "light" },
-    { color: "rose", variant: "light" },
-    { color: "white", variant: "elevated" },
-    { color: "gray", variant: "elevated" },
-    { color: "black", variant: "elevated" },
-    { color: "transparent", variant: "solid" },
-];
 const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
 
 const name = ref("");
@@ -42,20 +30,26 @@ const search = ref("");
             />
         </DemoSection>
 
-        <DemoSection title="Colors" description="white by default.">
-            <DemoItem
-                v-for="item in colors"
-                :key="`${item.color}-${item.variant}`"
-                :label="item.variant !== 'solid' ? `${item.color} (${item.variant})` : item.color"
-            >
-                <Input
-                    :color="item.color"
-                    :variant="item.variant"
-                    class="w-44 rounded-md ring-1 ring-inset"
-                    placeholder="Placeholder"
-                    :aria-label="`${item.color} ${item.variant} input`"
-                />
-            </DemoItem>
+        <DemoSection
+            title="Colors"
+            description="white by default. The color also tints the placeholder and the icon. There is no light style for white, black, glass and transparent: they fall back to solid."
+        >
+            <DemoMatrix v-slot="{ color, column: variant }">
+                <InputGroup
+                    :color="color"
+                    :variant="variant"
+                    class="w-full min-w-40 items-center rounded-md ring-1 ring-inset"
+                >
+                    <InputIcon>
+                        <iconify-icon icon="lucide:search"></iconify-icon>
+                    </InputIcon>
+                    <input
+                        type="text"
+                        placeholder="Placeholder"
+                        :aria-label="`${color} ${variant} input`"
+                    />
+                </InputGroup>
+            </DemoMatrix>
         </DemoSection>
 
         <DemoSection title="Sizes">

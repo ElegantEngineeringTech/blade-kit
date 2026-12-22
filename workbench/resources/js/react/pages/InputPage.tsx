@@ -1,22 +1,10 @@
 import { useState } from "react";
 import { Button, Input, InputGroup, InputIcon, Select, Tag } from "@/react/index";
 import DemoItem from "../demo/DemoItem";
+import DemoMatrix from "../demo/DemoMatrix";
 import DemoPage from "../demo/DemoPage";
 import DemoSection from "../demo/DemoSection";
 
-const colors = [
-    { color: "white", variant: "solid" },
-    { color: "gray", variant: "solid" },
-    { color: "gray", variant: "light" },
-    { color: "black", variant: "solid" },
-    { color: "sky", variant: "light" },
-    { color: "emerald", variant: "light" },
-    { color: "rose", variant: "light" },
-    { color: "white", variant: "elevated" },
-    { color: "gray", variant: "elevated" },
-    { color: "black", variant: "elevated" },
-    { color: "transparent", variant: "solid" },
-];
 const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
 const iconSizes = ["xs", "sm", "base", "lg", "xl"];
 
@@ -42,25 +30,28 @@ export default function InputPage() {
                 />
             </DemoSection>
 
-            <DemoSection title="Colors" description="white by default.">
-                {colors.map((item) => (
-                    <DemoItem
-                        key={`${item.color}-${item.variant}`}
-                        label={
-                            item.variant !== "solid"
-                                ? `${item.color} (${item.variant})`
-                                : item.color
-                        }
-                    >
-                        <Input
-                            color={item.color}
-                            variant={item.variant}
-                            className="w-44 rounded-md ring-1 ring-inset"
-                            placeholder="Placeholder"
-                            aria-label={`${item.color} ${item.variant} input`}
-                        />
-                    </DemoItem>
-                ))}
+            <DemoSection
+                title="Colors"
+                description="white by default. The color also tints the placeholder and the icon. There is no light style for white, black, glass and transparent: they fall back to solid."
+            >
+                <DemoMatrix>
+                    {(color, variant) => (
+                        <InputGroup
+                            color={color}
+                            variant={variant}
+                            className="w-full min-w-40 items-center rounded-md ring-1 ring-inset"
+                        >
+                            <InputIcon>
+                                <iconify-icon icon="lucide:search" />
+                            </InputIcon>
+                            <input
+                                type="text"
+                                placeholder="Placeholder"
+                                aria-label={`${color} ${variant} input`}
+                            />
+                        </InputGroup>
+                    )}
+                </DemoMatrix>
             </DemoSection>
 
             <DemoSection title="Sizes">

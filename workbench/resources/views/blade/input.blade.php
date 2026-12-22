@@ -1,17 +1,4 @@
 @php
-    $colors = [
-        ['white', 'solid'],
-        ['gray', 'solid'],
-        ['gray', 'light'],
-        ['black', 'solid'],
-        ['sky', 'light'],
-        ['emerald', 'light'],
-        ['rose', 'light'],
-        ['white', 'elevated'],
-        ['gray', 'elevated'],
-        ['black', 'elevated'],
-        ['transparent', 'solid'],
-    ];
     $sizes = ['2xs', 'xs', 'sm', 'base', 'lg', 'xl'];
 @endphp
 
@@ -24,13 +11,23 @@
             aria-label="Your name" />
     </x-demo.section>
 
-    <x-demo.section title="Colors">
-        @foreach ($colors as [$color, $variant])
-            <x-demo.item :label="$variant !== 'solid' ? $color . ' (' . $variant . ')' : $color">
-                <x-kit::input.base :color="$color" :variant="$variant" class="w-44 rounded-md ring-1 ring-inset" placeholder="Placeholder"
-                    aria-label="{{ $color }} {{ $variant }} input" />
-            </x-demo.item>
-        @endforeach
+    <x-demo.section title="Colors" description="Every color in every variant. The color also tints the placeholder and the icon. There is no light style for white, black, glass and transparent: they fall back to solid.">
+        <x-demo.matrix :columns="$demoVariants">
+            @foreach ($demoColors as $color)
+                <x-demo.matrix-row :label="$color">
+                    @foreach ($demoVariants as $variant)
+                        <x-demo.matrix-cell :color="$color">
+                            <x-kit::input :color="$color" :variant="$variant" class="w-full min-w-40 items-center rounded-md ring-1 ring-inset">
+                                <x-kit::input.icon>
+                                    <iconify-icon icon="lucide:search"></iconify-icon>
+                                </x-kit::input.icon>
+                                <input type="text" placeholder="Placeholder" aria-label="{{ $color }} {{ $variant }} input" />
+                            </x-kit::input>
+                        </x-demo.matrix-cell>
+                    @endforeach
+                </x-demo.matrix-row>
+            @endforeach
+        </x-demo.matrix>
     </x-demo.section>
 
     <x-demo.section title="Sizes">

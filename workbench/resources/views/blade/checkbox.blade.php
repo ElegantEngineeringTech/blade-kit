@@ -1,5 +1,5 @@
 @php
-    $colors = ['text-black', 'text-sky-500', 'text-emerald-500', 'text-rose-500', 'text-purple-500', 'text-amber-500'];
+    $colors = ['text-black', 'text-gray-500', 'text-sky-500', 'text-emerald-500', 'text-rose-500', 'text-purple-500', 'text-yellow-500', 'text-amber-500'];
     $sizes = ['text-xs', 'text-sm', 'text-base', 'text-lg', 'text-xl', 'text-2xl'];
 @endphp
 
