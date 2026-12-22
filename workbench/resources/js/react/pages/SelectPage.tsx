@@ -1,4 +1,3 @@
-import clsx from "clsx";
 import { useState } from "react";
 import { Select, Tooltip } from "@/react/index";
 import DemoItem from "../demo/DemoItem";
@@ -46,10 +45,7 @@ export default function SelectPage() {
                         <Select
                             color={color}
                             variant={variant}
-                            className={clsx(
-                                "w-full min-w-40 rounded-md",
-                                color === "white" && variant !== "elevated" && "ring-1 ring-inset",
-                            )}
+                            className="w-full min-w-40 rounded-md"
                             aria-label={`${color} ${variant} select`}
                         >
                             <option>Option</option>

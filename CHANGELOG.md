@@ -2,6 +2,36 @@
 
 All notable changes to `blade-kit` will be documented in this file.
 
+## v3.18.0
+
+### White components now have their own ring
+
+`color="white"` components now draw a 1px inset ring in every variant, not only `elevated`, so you no longer need to add `ring-1 ring-inset` yourself.
+
+```diff
+- <x-kit::button color="white" class="rounded-md ring-1 ring-inset">Save</x-kit::button>
++ <x-kit::button color="white" class="rounded-md">Save</x-kit::button>
+```
+
+- Applies to buttons, tags, alerts, inputs, selects and textareas, in Blade, React and Vue. Badges and other colors are unchanged.
+- **Input groups and selects are white by default**, as are React and Vue inputs, so they get the ring even without a `color`.
+- Input cards, which are always white, get the ring too.
+- The ring stays while a white button is checked, in the color of its checked state.
+- Buttons that only turn white once checked (`color="transparent" color-checked="white"`) are unchanged.
+
+### Migrating from v3.17
+
+Update the package, then rebuild your assets. White components that already have `ring-1 ring-inset` look the same as before. Otherwise, check these cases:
+
+| On a white component you have                 | What happens                   | What to do                                         |
+| --------------------------------------------- | ------------------------------ | -------------------------------------------------- |
+| No ring, on purpose                           | A 1px ring appears             | Add `ring-0`                                       |
+| `border`                                      | The edge looks doubled         | Remove `border`, or add `ring-0`                   |
+| A border on one side only, such as `border-b` | A ring appears all around      | Add `ring-0`                                       |
+| `ring-1` or `ring-2` without `ring-inset`     | The ring moves inside the edge | Add `[--tw-ring-inset:initial]` to keep it outside |
+
+White buttons with `variant-checked="elevated"` no longer need `ring-1 ring-inset` for their unchecked state.
+
 ## v3.17.0
 
 ### Elevated components now have their own ring

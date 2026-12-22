@@ -300,6 +300,16 @@
 
         .el-ring {
             --tw-ring-color: var(--el-ring);
+
+            /*
+             * White has no edge of its own on a white page. Elevated is left out because
+             * each component draws its ring, and a button drops it once checked.
+             */
+            &:where([data-color="white"], .el-color-white):where(
+                    :not([data-variant="elevated"], .el-variant-elevated)
+                ) {
+                @apply ring-1 ring-inset;
+            }
         }
 
         .el-border {

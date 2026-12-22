@@ -4,7 +4,7 @@
 @endphp
 
 <x-demo.page title="Button"
-    description="Buttons, links, toggles and file pickers sharing one API. Radius and ring are left to you through utility classes, except on elevated, which has its own ring."
+    description="Buttons, links, toggles and file pickers sharing one API. Radius and ring are left to you through utility classes, except on white and elevated, which have their own ring."
     :tags="['x-kit::button', 'x-kit::button.copy', 'x-kit::button.loaders']">
 
     <x-demo.section title="Colors" description="Every color in every variant. There is no light style for white, black, glass and transparent: they fall back to solid.">
@@ -13,7 +13,7 @@
                 <x-demo.matrix-row :label="$color">
                     @foreach ($demoVariants as $variant)
                         <x-demo.matrix-cell :color="$color">
-                            <x-kit::button :color="$color" :variant="$variant" @class(['rounded-md', 'ring-1 ring-inset' => $color === 'white' && $variant !== 'elevated'])>Button</x-kit::button>
+                            <x-kit::button :color="$color" :variant="$variant" class="rounded-md">Button</x-kit::button>
                         </x-demo.matrix-cell>
                     @endforeach
                 </x-demo.matrix-row>
@@ -248,7 +248,7 @@
                 <x-demo.matrix-row :label="$color">
                     @foreach ($demoVariants as $variant)
                         <x-demo.matrix-cell :color="$color">
-                            <x-kit::button color="white" :color-checked="$color" :variant-checked="$variant" @class(['rounded-md', $variant === 'elevated' ? 'not-has-checked:ring-1 not-has-checked:ring-inset' : 'ring-1 ring-inset'])>
+                            <x-kit::button color="white" :color-checked="$color" :variant-checked="$variant" class="rounded-md">
                                 <x-slot:input>
                                     <input type="checkbox" name="button-color-checked[]" value="{{ $color }}-{{ $variant }}" checked />
                                 </x-slot:input>

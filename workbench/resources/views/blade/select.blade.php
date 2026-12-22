@@ -20,7 +20,7 @@
                 <x-demo.matrix-row :label="$color">
                     @foreach ($demoVariants as $variant)
                         <x-demo.matrix-cell :color="$color">
-                            <x-kit::select :color="$color" :variant="$variant" @class(['w-full min-w-40 rounded-md', 'ring-1 ring-inset' => $color === 'white' && $variant !== 'elevated']) aria-label="{{ $color }} {{ $variant }} select">
+                            <x-kit::select :color="$color" :variant="$variant" class="w-full min-w-40 rounded-md" aria-label="{{ $color }} {{ $variant }} select">
                                 <option>Option</option>
                                 <option>Another option</option>
                             </x-kit::select>

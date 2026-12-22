@@ -1,4 +1,3 @@
-import clsx from "clsx";
 import { useState } from "react";
 import { Button, ButtonCopy, Tooltip } from "@/react/index";
 import DemoItem from "../demo/DemoItem";
@@ -50,7 +49,7 @@ export default function ButtonPage() {
     return (
         <DemoPage
             title="Button"
-            description="Buttons, links, toggles and file pickers sharing one API. Radius and ring are left to you through utility classes, except on elevated, which has its own ring."
+            description="Buttons, links, toggles and file pickers sharing one API. Radius and ring are left to you through utility classes, except on white and elevated, which have their own ring."
             tags={["Button", "ButtonCopy"]}
         >
             <DemoSection
@@ -59,14 +58,7 @@ export default function ButtonPage() {
             >
                 <DemoMatrix>
                     {(color, variant) => (
-                        <Button
-                            color={color}
-                            variant={variant}
-                            className={clsx(
-                                "rounded-md",
-                                color === "white" && variant !== "elevated" && "ring-1 ring-inset",
-                            )}
-                        >
+                        <Button color={color} variant={variant} className="rounded-md">
                             Button
                         </Button>
                     )}
@@ -390,12 +382,7 @@ export default function ButtonPage() {
                             color="white"
                             colorChecked={color}
                             variantChecked={variant}
-                            className={clsx(
-                                "rounded-md",
-                                variant === "elevated"
-                                    ? "not-has-checked:ring-1 not-has-checked:ring-inset"
-                                    : "ring-1 ring-inset",
-                            )}
+                            className="rounded-md"
                             input={
                                 <input
                                     type="checkbox"

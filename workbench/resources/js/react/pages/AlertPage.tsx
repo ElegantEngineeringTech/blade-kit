@@ -1,4 +1,3 @@
-import clsx from "clsx";
 import { useState } from "react";
 import { Alert, Button } from "@/react/index";
 import DemoMatrix from "../demo/DemoMatrix";
@@ -54,10 +53,7 @@ export default function AlertPage() {
                             color={color}
                             variant={variant}
                             size="base"
-                            className={clsx(
-                                "w-full min-w-52 rounded-md",
-                                color === "white" && variant !== "elevated" && "ring-1 ring-inset",
-                            )}
+                            className="w-full min-w-52 rounded-md"
                             icon={<iconify-icon icon="lucide:info" />}
                         >
                             Your trial ends soon.

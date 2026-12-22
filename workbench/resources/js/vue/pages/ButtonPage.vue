@@ -39,7 +39,7 @@ function onFiles(event: Event) {
 <template>
     <DemoPage
         title="Button"
-        description="Buttons, links, toggles and file pickers sharing one API. Radius and ring are left to you through utility classes, except on elevated, which has its own ring."
+        description="Buttons, links, toggles and file pickers sharing one API. Radius and ring are left to you through utility classes, except on white and elevated, which have their own ring."
         :tags="['Button', 'ButtonCopy']"
     >
         <DemoSection
@@ -47,13 +47,7 @@ function onFiles(event: Event) {
             description="Every color in every variant. There is no light style for white, black, glass and transparent: they fall back to solid."
         >
             <DemoMatrix v-slot="{ color, column: variant }">
-                <Button
-                    :color="color"
-                    :variant="variant"
-                    class="rounded-md"
-                    :class="{ 'ring-1 ring-inset': color === 'white' && variant !== 'elevated' }"
-                    >Button</Button
-                >
+                <Button :color="color" :variant="variant" class="rounded-md">Button</Button>
             </DemoMatrix>
         </DemoSection>
 
@@ -336,11 +330,6 @@ function onFiles(event: Event) {
                     :color-checked="color"
                     :variant-checked="variant"
                     class="rounded-md"
-                    :class="
-                        variant === 'elevated'
-                            ? 'not-has-checked:ring-1 not-has-checked:ring-inset'
-                            : 'ring-1 ring-inset'
-                    "
                 >
                     <template #input>
                         <input type="checkbox" :value="`${color}-${variant}`" checked />

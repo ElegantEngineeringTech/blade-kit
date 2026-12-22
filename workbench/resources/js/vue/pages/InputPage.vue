@@ -39,7 +39,6 @@ const search = ref("");
                     :color="color"
                     :variant="variant"
                     class="w-full min-w-40 items-center rounded-md"
-                    :class="{ 'ring-1 ring-inset': color === 'white' && variant !== 'elevated' }"
                 >
                     <InputIcon>
                         <iconify-icon icon="lucide:search"></iconify-icon>
@@ -291,7 +290,7 @@ const search = ref("");
                 <input type="search" placeholder="rounded-full" aria-label="Pill search" />
             </InputGroup>
             <Input
-                class="w-48 border-b-2 focus:border-black"
+                class="w-48 border-b-2 ring-0 focus:border-black"
                 placeholder="underline"
                 aria-label="Underline"
             />

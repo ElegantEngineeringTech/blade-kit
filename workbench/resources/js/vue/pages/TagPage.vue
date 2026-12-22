@@ -36,12 +36,7 @@ function toggleFilter(filter: string, checked: boolean) {
             description="Every color in every variant. There is no light style for white, black, glass and transparent: they fall back to solid."
         >
             <DemoMatrix v-slot="{ color, column: variant }">
-                <Tag
-                    :color="color"
-                    :variant="variant"
-                    class="rounded-md"
-                    :class="{ 'ring-1 ring-inset': color === 'white' && variant !== 'elevated' }"
-                >
+                <Tag :color="color" :variant="variant" class="rounded-md">
                     <template #icon>
                         <iconify-icon icon="lucide:tag"></iconify-icon>
                     </template>

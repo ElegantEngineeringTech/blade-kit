@@ -39,7 +39,6 @@ const open = ref(true);
                     :variant="variant"
                     size="base"
                     class="w-full min-w-52 rounded-md"
-                    :class="{ 'ring-1 ring-inset': color === 'white' && variant !== 'elevated' }"
                 >
                     <template #icon>
                         <iconify-icon icon="lucide:info"></iconify-icon>

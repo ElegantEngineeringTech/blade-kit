@@ -94,7 +94,6 @@ const toolbar = [
                     :variant="variant"
                     :rows="2"
                     class="w-full min-w-40 rounded-md"
-                    :class="{ 'ring-1 ring-inset': color === 'white' && variant !== 'elevated' }"
                     placeholder="Placeholder"
                     :aria-label="`${color} ${variant} textarea`"
                 />

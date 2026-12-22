@@ -17,7 +17,7 @@
                 <x-demo.matrix-row :label="$color">
                     @foreach ($demoVariants as $variant)
                         <x-demo.matrix-cell :color="$color">
-                            <x-kit::input :color="$color" :variant="$variant" @class(['w-full min-w-40 items-center rounded-md', 'ring-1 ring-inset' => $color === 'white' && $variant !== 'elevated'])>
+                            <x-kit::input :color="$color" :variant="$variant" class="w-full min-w-40 items-center rounded-md">
                                 <x-kit::input.icon>
                                     <iconify-icon icon="lucide:search"></iconify-icon>
                                 </x-kit::input.icon>
@@ -185,7 +185,7 @@
             </x-kit::input.icon>
             <input type="search" placeholder="rounded-full" aria-label="Pill search" />
         </x-kit::input>
-        <x-kit::input.base color="white" class="w-48 border-b-2 focus:border-black" placeholder="underline"
+        <x-kit::input.base color="white" class="w-48 border-b-2 ring-0 focus:border-black" placeholder="underline"
             aria-label="Underline" />
     </x-demo.section>
 

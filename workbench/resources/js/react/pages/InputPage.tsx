@@ -1,4 +1,3 @@
-import clsx from "clsx";
 import { useState } from "react";
 import { Button, Input, InputGroup, InputIcon, Select, Tag } from "@/react/index";
 import DemoItem from "../demo/DemoItem";
@@ -40,10 +39,7 @@ export default function InputPage() {
                         <InputGroup
                             color={color}
                             variant={variant}
-                            className={clsx(
-                                "w-full min-w-40 items-center rounded-md",
-                                color === "white" && variant !== "elevated" && "ring-1 ring-inset",
-                            )}
+                            className="w-full min-w-40 items-center rounded-md"
                         >
                             <InputIcon>
                                 <iconify-icon icon="lucide:search" />
@@ -328,7 +324,7 @@ export default function InputPage() {
                     <input type="search" placeholder="rounded-full" aria-label="Pill search" />
                 </InputGroup>
                 <Input
-                    className="w-48 border-b-2 focus:border-black"
+                    className="w-48 border-b-2 ring-0 focus:border-black"
                     placeholder="underline"
                     aria-label="Underline"
                 />

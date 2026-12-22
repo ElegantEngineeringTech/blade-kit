@@ -1,4 +1,3 @@
-import clsx from "clsx";
 import { useState } from "react";
 import { Button, Textarea, Tooltip } from "@/react/index";
 import DemoItem from "../demo/DemoItem";
@@ -100,10 +99,7 @@ export default function TextareaPage() {
                             color={color}
                             variant={variant}
                             rows={2}
-                            className={clsx(
-                                "w-full min-w-40 rounded-md",
-                                color === "white" && variant !== "elevated" && "ring-1 ring-inset",
-                            )}
+                            className="w-full min-w-40 rounded-md"
                             placeholder="Placeholder"
                             aria-label={`${color} ${variant} textarea`}
                         />

@@ -11,7 +11,7 @@
                 <x-demo.matrix-row :label="$color">
                     @foreach ($demoVariants as $variant)
                         <x-demo.matrix-cell :color="$color">
-                            <x-kit::alert :color="$color" :variant="$variant" size="base" @class(['w-full min-w-52 rounded-md', 'ring-1 ring-inset' => $color === 'white' && $variant !== 'elevated'])>
+                            <x-kit::alert :color="$color" :variant="$variant" size="base" class="w-full min-w-52 rounded-md">
                                 <x-slot:icon>
                                     <iconify-icon icon="lucide:info"></iconify-icon>
                                 </x-slot:icon>
