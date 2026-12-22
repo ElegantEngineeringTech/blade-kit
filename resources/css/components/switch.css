@@ -16,7 +16,7 @@
             @apply absolute top-0 inline-block outline-offset-0 w-full h-full bg-gray-300 shadow-[inset_0_0_#000];
         }
 
-        &:focus::before {
+        &:focus-visible::before {
             @apply outline-1;
         }
 
