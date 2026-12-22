@@ -2,6 +2,11 @@
     .el-textarea {
         @apply block;
 
+        /* Raised edge only: a gradient would make a text field read as a button */
+        &:where([data-variant="elevated"], .el-variant-elevated) {
+            background-image: none;
+        }
+
         &[autosized] {
             field-sizing: content;
         }

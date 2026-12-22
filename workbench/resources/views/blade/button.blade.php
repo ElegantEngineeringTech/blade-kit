@@ -21,7 +21,7 @@
         <x-kit::button color="transparent" class="rounded-md hover:bg-gray-100">transparent</x-kit::button>
     </x-demo.section>
 
-    <x-demo.section title="Elevated colors" description="Tactile depth variant with subtle gradient, inset bevel, and press feedback.">
+    <x-demo.section title="Elevated colors" description="Tactile depth variant with a lit top edge, tinted shadow, and press feedback.">
         @foreach ($solid as $color)
             <x-kit::button :color="$color" variant="elevated" class="rounded-md ring-1 ring-inset">{{ $color }}</x-kit::button>
         @endforeach

@@ -2,6 +2,11 @@
     .el-input {
         @apply flex has-focus-visible:outline-1;
 
+        /* Raised edge only: a gradient would make a text field read as a button */
+        &:where([data-variant="elevated"], .el-variant-elevated) {
+            background-image: none;
+        }
+
         & input {
             @apply outline-none text-inherit w-full;
             font-size: inherit;

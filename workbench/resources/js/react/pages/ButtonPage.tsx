@@ -79,7 +79,7 @@ export default function ButtonPage() {
 
             <DemoSection
                 title="Elevated colors"
-                description="Tactile depth variant with subtle gradient, inset bevel, and press feedback."
+                description="Tactile depth variant with a lit top edge, tinted shadow, and press feedback."
             >
                 {solid.map((color) => (
                     <Button

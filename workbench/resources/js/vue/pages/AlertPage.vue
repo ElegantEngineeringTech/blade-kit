@@ -91,7 +91,7 @@ const open = ref(true);
 
         <DemoSection
             title="Elevated colors"
-            description="Tactile depth variant with subtle gradient and inset bevel."
+            description="Tactile depth variant with a lit top edge and tinted shadow."
         >
             <div class="grid w-full gap-2 sm:grid-cols-2">
                 <Alert

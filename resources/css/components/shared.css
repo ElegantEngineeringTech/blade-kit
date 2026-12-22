@@ -79,11 +79,10 @@
         --el-hover-bg: initial;
         --el-hover-fg: initial;
         --el-icon: initial;
-        --el-surface: initial;
         --el-bg-image: initial;
-        --el-elevated-light: initial;
-        --el-elevated-dark: initial;
-        --el-elevated-to: initial;
+        --el-shade: initial;
+        --el-glint: initial;
+        --el-lift: initial;
     }
 
     [data-color="white"],
@@ -98,9 +97,9 @@
         --el-icon: var(--color-gray-400);
 
         &:where([data-variant="elevated"], .el-variant-elevated) {
+            --el-ring: color-mix(in oklab, var(--color-black) 11%, transparent);
             --el-hover-bg: var(--color-gray-50);
-            --el-elevated-light: transparent;
-            --el-elevated-to: oklch(from var(--el-surface) calc(l - 0.02) c h);
+            --el-glint: 90%;
         }
     }
 
@@ -117,9 +116,16 @@
         --el-icon: var(--el-placeholder);
 
         &:where([data-variant="elevated"], .el-variant-elevated) {
-            --el-bg: oklch(from var(--color-black) calc(l + 0.24) c h);
-            --el-ring: color-mix(in oklab, var(--color-black) 40%, transparent);
-            --el-hover-bg: oklch(from var(--color-black) calc(l + 0.3) c h);
+            --el-bg: color-mix(in oklab, var(--color-black) 70%, var(--color-white));
+            --el-shadow: color-mix(in oklab, var(--color-black) 30%, transparent);
+            --el-hover-bg: color-mix(in oklab, var(--color-black) 64%, var(--color-white));
+            --el-shade: color-mix(in oklab, var(--color-black) 50%, transparent);
+            --el-glint: 16%;
+
+            /* Text fields have no gradient, so match its middle tone instead of its top */
+            &:where(.el-input, .el-textarea) {
+                --el-bg: color-mix(in oklab, var(--color-black) 78%, var(--color-white));
+            }
         }
     }
 
@@ -146,8 +152,9 @@
         }
 
         &:where([data-variant="elevated"], .el-variant-elevated) {
-            --el-elevated-light: color-mix(in oklab, var(--color-white) 45%, transparent);
-            --el-elevated-to: oklch(from var(--el-surface) calc(l - 0.02) c h);
+            --el-ring: color-mix(in oklab, var(--color-black) 11%, transparent);
+            --el-hover-bg: color-mix(in oklab, var(--color-gray-100), var(--color-gray-200));
+            --el-glint: 90%;
         }
     }
 
@@ -236,7 +243,11 @@
         }
 
         &:where([data-variant="elevated"], .el-variant-elevated) {
-            --el-ring: color-mix(in oklab, var(--el-c-600) 30%, transparent);
+            --el-ring: color-mix(in oklab, var(--el-c-600), var(--el-c-800) 25%);
+            --el-shadow: color-mix(in oklab, var(--el-c-600) 45%, transparent);
+            /* Stops short of 600, or the face would match its own shade and go flat */
+            --el-hover-bg: color-mix(in oklab, var(--el-c-500), var(--el-c-600) 45%);
+            --el-shade: color-mix(in oklab, var(--el-c-600) 85%, transparent);
         }
     }
 
@@ -256,6 +267,8 @@
         --el-outline: transparent;
         --el-border: transparent;
         --el-icon: inherit;
+        --el-shade: transparent;
+        --el-glint: 0%;
     }
 
     .el-bg {
@@ -266,21 +279,28 @@
             color: var(--el-placeholder, color-mix(in oklab, currentcolor 50%, transparent));
         }
 
-        &:where([data-variant="elevated"], .el-variant-elevated) {
-            --el-surface: var(--el-bg, transparent);
-            --_el-light: var(--el-elevated-light, oklch(from var(--el-surface) calc(l + 0.1) c h));
-            --_el-dark: var(--el-elevated-dark, oklch(from var(--el-surface) calc(l - 0.15) c h));
+        /*
+         * Light comes from above: a glint just inside the 1px ring, a face deepening
+         * to --el-shade, then a contact shadow and a softer one tinted by --el-shadow.
+         * The gradient is translucent so background-color shows through and can transition.
+         */
+        &:where(
+            [data-variant="elevated"],
+            .el-variant-elevated,
+            [data-color-checked][data-variant-checked="elevated"]:has(:checked)
+        ) {
             --el-bg-image: linear-gradient(
-                var(--el-surface) 50%,
-                var(--el-elevated-to, oklch(from var(--el-surface) calc(l + 0.01) c h))
+                color-mix(in oklab, var(--color-white) var(--el-glint, 25%), transparent) 2px,
+                transparent 2px,
+                var(--el-shade, color-mix(in oklab, var(--color-black) 4%, transparent))
             );
 
             background-image: var(--el-bg-image);
-            --tw-inset-shadow:
-                inset 0 -1.5px 1px -1px var(--_el-dark), inset 0 1.5px 0.5px -0.5px var(--_el-light);
+            --tw-inset-shadow: inset 0 0 #0000;
             --tw-shadow:
-                0 1px 2px color-mix(in oklab, var(--color-black) 10%, transparent),
-                0 1px 1px color-mix(in oklab, var(--color-black) 6%, transparent);
+                0 1px 2px color-mix(in oklab, var(--color-black) 12%, transparent),
+                0 var(--el-lift, 4px) calc(var(--el-lift, 4px) * 2) -3px
+                    var(--el-shadow, color-mix(in oklab, var(--color-black) 12%, transparent));
             box-shadow:
                 var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow),
                 var(--tw-ring-shadow), var(--tw-shadow);

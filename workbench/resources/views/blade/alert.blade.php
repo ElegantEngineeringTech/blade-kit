@@ -42,7 +42,7 @@
         </div>
     </x-demo.section>
 
-    <x-demo.section title="Elevated colors" description="Tactile depth variant with subtle gradient and inset bevel.">
+    <x-demo.section title="Elevated colors" description="Tactile depth variant with a lit top edge and tinted shadow.">
         <div class="grid w-full gap-2 sm:grid-cols-2">
             @foreach ($solid as $color)
                 <x-kit::alert :color="$color" variant="elevated" size="base" class="rounded-md ring-1 ring-inset">

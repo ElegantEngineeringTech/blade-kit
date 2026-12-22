@@ -1,5 +1,11 @@
 @layer components {
     .el-badge {
         @apply flex items-center justify-center rounded-full border-2 border-white text-[0.5rem] font-bold leading-none;
+
+        /* Too small for the glint and the full shadow */
+        &:where([data-variant="elevated"], .el-variant-elevated) {
+            --el-glint: 0%;
+            --el-lift: 2px;
+        }
     }
 }

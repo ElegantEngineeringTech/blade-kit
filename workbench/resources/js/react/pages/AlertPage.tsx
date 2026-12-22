@@ -103,7 +103,7 @@ export default function AlertPage() {
 
             <DemoSection
                 title="Elevated colors"
-                description="Tactile depth variant with subtle gradient and inset bevel."
+                description="Tactile depth variant with a lit top edge and tinted shadow."
             >
                 <div className="grid w-full gap-2 sm:grid-cols-2">
                     {solid.map((color) => (
