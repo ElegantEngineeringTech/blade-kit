@@ -27,7 +27,7 @@ import {
     RangeProgress,
     RangeTicks,
     RangeTooltip,
-    RangeTooltipContainer,
+    RangeTooltipContent,
     Select,
     Switch,
     Tag,
@@ -366,9 +366,9 @@ export default function IndexPage() {
                                 aria-label="Volume"
                             />
                             <RangeTicks className="px-2.5" />
-                            <RangeTooltipContainer>
-                                <RangeTooltip className="rounded" />
-                            </RangeTooltipContainer>
+                            <RangeTooltip>
+                                <RangeTooltipContent className="rounded" />
+                            </RangeTooltip>
                             <RangeProgress />
                         </Range>
                     </DemoCell>

@@ -6,7 +6,7 @@ import {
     RangeProgress,
     RangeTicks,
     RangeTooltip,
-    RangeTooltipContainer,
+    RangeTooltipContent,
 } from "@/vue/index";
 import DemoItem from "../demo/DemoItem.vue";
 import DemoPage from "../demo/DemoPage.vue";
@@ -28,8 +28,8 @@ const budget = ref(250);
             'RangeInput',
             'RangeProgress',
             'RangeTicks',
-            'RangeTooltipContainer',
             'RangeTooltip',
+            'RangeTooltipContent',
         ]"
     >
         <DemoSection
@@ -80,25 +80,25 @@ const budget = ref(250);
                     class="w-full"
                     aria-label="Range with tooltip"
                 />
-                <RangeTooltipContainer>
-                    <RangeTooltip class="rounded" />
-                </RangeTooltipContainer>
+                <RangeTooltip>
+                    <RangeTooltipContent class="rounded" />
+                </RangeTooltip>
                 <RangeProgress />
             </Range>
         </DemoSection>
 
         <DemoSection
             title="Custom tooltip"
-            description="RangeTooltip's slot receives value. It stays inside the track, however wide it gets."
+            description="RangeTooltipContent's slot receives value. It stays inside the track, however wide it gets."
             class="pt-14"
         >
             <Range v-model="budget" class="w-64 rounded-full">
                 <RangeInput :max="2000" :step="50" class="w-full" aria-label="Budget" />
-                <RangeTooltipContainer>
-                    <RangeTooltip v-slot="{ value }" class="rounded whitespace-nowrap">
+                <RangeTooltip>
+                    <RangeTooltipContent v-slot="{ value }" class="rounded whitespace-nowrap">
                         ${{ Number(value).toLocaleString("en-US") }} / month
-                    </RangeTooltip>
-                </RangeTooltipContainer>
+                    </RangeTooltipContent>
+                </RangeTooltip>
                 <RangeProgress />
             </Range>
         </DemoSection>
@@ -118,9 +118,9 @@ const budget = ref(250);
                     aria-label="Balance"
                 />
                 <RangeTicks class="px-2.5" />
-                <RangeTooltipContainer>
-                    <RangeTooltip class="rounded" />
-                </RangeTooltipContainer>
+                <RangeTooltip>
+                    <RangeTooltipContent class="rounded" />
+                </RangeTooltip>
                 <RangeProgress />
             </Range>
         </DemoSection>
@@ -140,9 +140,9 @@ const budget = ref(250);
                             :aria-label="`${color} range`"
                         />
                         <RangeTicks class="px-2.5" />
-                        <RangeTooltipContainer>
-                            <RangeTooltip class="rounded" />
-                        </RangeTooltipContainer>
+                        <RangeTooltip>
+                            <RangeTooltipContent class="rounded" />
+                        </RangeTooltip>
                         <RangeProgress />
                     </Range>
                 </DemoItem>

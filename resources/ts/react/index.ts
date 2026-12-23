@@ -35,8 +35,8 @@ import Range from "./components/Range";
 import RangeInput from "./components/RangeInput";
 import RangeProgress from "./components/RangeProgress";
 import RangeTicks from "./components/RangeTicks";
-import RangeTooltipContainer from "./components/RangeTooltipContainer";
 import RangeTooltip from "./components/RangeTooltip";
+import RangeTooltipContent from "./components/RangeTooltipContent";
 
 export {
     Badge,
@@ -76,6 +76,6 @@ export {
     RangeInput,
     RangeProgress,
     RangeTicks,
-    RangeTooltipContainer,
     RangeTooltip,
+    RangeTooltipContent,
 };

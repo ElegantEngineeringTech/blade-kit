@@ -246,31 +246,38 @@ grep -rnE '<(x-kit::alert|Alert)([ >]|$)' resources
 grep -rnE '<(x-kit::field(\.inline)?|Field|FieldInline)([ >]|$)' resources
 ```
 
-### `range` is now the container
+### `range` and `range.tooltip` are now the containers
 
 ```blade
 <x-kit::range class="rounded-full">
     <x-kit::range.input min="0" max="100" value="60" class="w-full" x-model="value" x-ref="input" />
+    <x-kit::range.tooltip>
+        <x-kit::range.tooltip.content class="rounded" />
+    </x-kit::range.tooltip>
     <x-kit::range.progress />
 </x-kit::range>
 ```
 
-The container is now `x-kit::range` / `Range`, and the input in it is `x-kit::range.input` / `RangeInput`. Only the names change: their props, and the other parts, are the same as before.
+The container is now `x-kit::range` / `Range`, and the input in it is `x-kit::range.input` / `RangeInput`. In the same way, `x-kit::range.tooltip` / `RangeTooltip` is now what places the tooltip above the thumb, and the bubble in it is `x-kit::range.tooltip.content` / `RangeTooltipContent`. Only the names change: their props, and the other parts, are the same as before.
 
-| Before (Blade / Vue and React)              | After                               |
-| ------------------------------------------- | ----------------------------------- |
-| `x-kit::range` / `Range`                    | `x-kit::range.input` / `RangeInput` |
-| `x-kit::range.container` / `RangeContainer` | `x-kit::range` / `Range`            |
-| `.el-range` in your CSS                     | `.el-range-input`                   |
-| `.el-range-container` in your CSS           | `.el-range`                         |
+| Before (Blade / Vue and React)                             | After                                                  |
+| ---------------------------------------------------------- | ------------------------------------------------------ |
+| `x-kit::range` / `Range`                                   | `x-kit::range.input` / `RangeInput`                    |
+| `x-kit::range.container` / `RangeContainer`                | `x-kit::range` / `Range`                               |
+| `x-kit::range.tooltip` / `RangeTooltip`                    | `x-kit::range.tooltip.content` / `RangeTooltipContent` |
+| `x-kit::range.tooltip.container` / `RangeTooltipContainer` | `x-kit::range.tooltip` / `RangeTooltip`                |
+| `.el-range` in your CSS                                    | `.el-range-input`                                      |
+| `.el-range-container` in your CSS                          | `.el-range`                                            |
+| `.el-range-tooltip` in your CSS                            | `.el-range-tooltip-content`                            |
+| `.el-range-tooltip-container` in your CSS                  | `.el-range-tooltip`                                    |
 
-Rename the inputs first, then the containers, so you don't mix them up. **In Blade and Vue, a leftover `range` gives no error:** it is now an empty container, so the input is just not displayed. To list the ranges to rename:
+Rename the inputs and the tooltips first, then the containers, so you don't mix them up. **In Blade and Vue, a leftover `range` or `range.tooltip` gives no error:** it is now an empty container, so the input or the value is just not displayed. To list the ranges to rename:
 
 ```bash
-grep -rnE '<(x-kit::range(\.container)?|Range(Container)?)([ >]|$)' resources
+grep -rnE '<(x-kit::range(\.tooltip)?(\.container)?|Range(Tooltip)?(Container)?)([ >]|$)' resources
 ```
 
-**Published views:** delete `range/container.blade.php`, which is no longer used.
+**Published views:** delete `range/container.blade.php` and `range/tooltip/container.blade.php`, which are no longer used.
 
 ### Blade components have no `tooltip` prop
 

@@ -1,6 +1,6 @@
 <x-demo.page title="Range"
     description="A native range input. Wrap it in x-kit::range to add a filled track, ticks and a value tooltip, all driven by Alpine."
-    :tags="['x-kit::range', 'x-kit::range.input', 'x-kit::range.progress', 'x-kit::range.ticks', 'x-kit::range.tooltip.container', 'x-kit::range.tooltip']">
+    :tags="['x-kit::range', 'x-kit::range.input', 'x-kit::range.progress', 'x-kit::range.ticks', 'x-kit::range.tooltip', 'x-kit::range.tooltip.content']">
 
     <x-demo.section title="Basic" description="Just the x-kit::range.input. Its radius comes from the class you give it.">
         <x-kit::range.input min="0" max="100" value="30" class="w-64 rounded-full" aria-label="Basic range" />
@@ -27,22 +27,22 @@
         <x-kit::range class="w-64 rounded-full">
             <x-kit::range.input min="0" max="100" step="5" value="25" class="w-full" x-model="value" x-ref="input"
                 aria-label="Range with tooltip" />
-            <x-kit::range.tooltip.container>
-                <x-kit::range.tooltip class="rounded" />
-            </x-kit::range.tooltip.container>
+            <x-kit::range.tooltip>
+                <x-kit::range.tooltip.content class="rounded" />
+            </x-kit::range.tooltip>
             <x-kit::range.progress />
         </x-kit::range>
     </x-demo.section>
 
-    <x-demo.section title="Custom tooltip" description="Put your own content in x-kit::range.tooltip. It stays inside the track, however wide it gets." class="pt-14">
+    <x-demo.section title="Custom tooltip" description="Put your own content in x-kit::range.tooltip.content. It stays inside the track, however wide it gets." class="pt-14">
         <x-kit::range class="w-64 rounded-full">
             <x-kit::range.input min="0" max="2000" step="50" value="250" class="w-full" x-model="value" x-ref="input"
                 aria-label="Budget" />
-            <x-kit::range.tooltip.container>
-                <x-kit::range.tooltip class="rounded whitespace-nowrap">
+            <x-kit::range.tooltip>
+                <x-kit::range.tooltip.content class="rounded whitespace-nowrap">
                     <span x-text="'$' + Number(value).toLocaleString('en-US') + ' / month'"></span>
-                </x-kit::range.tooltip>
-            </x-kit::range.tooltip.container>
+                </x-kit::range.tooltip.content>
+            </x-kit::range.tooltip>
             <x-kit::range.progress />
         </x-kit::range>
     </x-demo.section>
@@ -52,9 +52,9 @@
             <x-kit::range.input min="-50" max="50" step="10" value="0" class="mb-1 w-full" x-model="value" x-ref="input"
                 aria-label="Balance" />
             <x-kit::range.ticks class="px-2.5" />
-            <x-kit::range.tooltip.container>
-                <x-kit::range.tooltip class="rounded" />
-            </x-kit::range.tooltip.container>
+            <x-kit::range.tooltip>
+                <x-kit::range.tooltip.content class="rounded" />
+            </x-kit::range.tooltip>
             <x-kit::range.progress />
         </x-kit::range>
     </x-demo.section>
@@ -67,9 +67,9 @@
                     <x-kit::range.input min="0" max="100" step="10" :value="30 + $loop->index * 20" class="mb-1 w-full"
                         x-model="value" x-ref="input" aria-label="{{ $color }} range" />
                     <x-kit::range.ticks class="px-2.5" />
-                    <x-kit::range.tooltip.container>
-                        <x-kit::range.tooltip class="rounded" />
-                    </x-kit::range.tooltip.container>
+                    <x-kit::range.tooltip>
+                        <x-kit::range.tooltip.content class="rounded" />
+                    </x-kit::range.tooltip>
                     <x-kit::range.progress />
                 </x-kit::range>
             </x-demo.item>

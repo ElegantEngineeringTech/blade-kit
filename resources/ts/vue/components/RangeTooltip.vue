@@ -2,16 +2,12 @@
 import { useRange } from "./range";
 
 const range = useRange("RangeTooltip");
-
-defineSlots<{
-    default?(props: { value: number | undefined }): any;
-}>();
 </script>
 
 <template>
-    <div class="el-range-tooltip">
-        <slot :value="range.value.value">
-            <span>{{ range.value.value }}</span>
-        </slot>
+    <div class="el-range-tooltip" :style="{ '--el-range-progress': range.progress.value }">
+        <div class="el-range-tooltip-position">
+            <slot />
+        </div>
     </div>
 </template>

@@ -5,7 +5,7 @@ import {
     RangeProgress,
     RangeTicks,
     RangeTooltip,
-    RangeTooltipContainer,
+    RangeTooltipContent,
 } from "@/react/index";
 import DemoItem from "../demo/DemoItem";
 import DemoPage from "../demo/DemoPage";
@@ -29,8 +29,8 @@ export default function RangePage() {
                 "RangeInput",
                 "RangeProgress",
                 "RangeTicks",
-                "RangeTooltipContainer",
                 "RangeTooltip",
+                "RangeTooltipContent",
             ]}
         >
             <DemoSection
@@ -90,25 +90,25 @@ export default function RangePage() {
                         className="w-full"
                         aria-label="Range with tooltip"
                     />
-                    <RangeTooltipContainer>
-                        <RangeTooltip className="rounded" />
-                    </RangeTooltipContainer>
+                    <RangeTooltip>
+                        <RangeTooltipContent className="rounded" />
+                    </RangeTooltip>
                     <RangeProgress />
                 </Range>
             </DemoSection>
 
             <DemoSection
                 title="Custom tooltip"
-                description="RangeTooltip's children can be a function of value. It stays inside the track, however wide it gets."
+                description="RangeTooltipContent's children can be a function of value. It stays inside the track, however wide it gets."
                 className="pt-14"
             >
                 <Range value={budget} onValueChange={setBudget} className="w-64 rounded-full">
                     <RangeInput max={2000} step={50} className="w-full" aria-label="Budget" />
-                    <RangeTooltipContainer>
-                        <RangeTooltip className="rounded whitespace-nowrap">
+                    <RangeTooltip>
+                        <RangeTooltipContent className="rounded whitespace-nowrap">
                             {({ value }) => <>${Number(value).toLocaleString("en-US")} / month</>}
-                        </RangeTooltip>
-                    </RangeTooltipContainer>
+                        </RangeTooltipContent>
+                    </RangeTooltip>
                     <RangeProgress />
                 </Range>
             </DemoSection>
@@ -128,9 +128,9 @@ export default function RangePage() {
                         aria-label="Balance"
                     />
                     <RangeTicks className="px-2.5" />
-                    <RangeTooltipContainer>
-                        <RangeTooltip className="rounded" />
-                    </RangeTooltipContainer>
+                    <RangeTooltip>
+                        <RangeTooltipContent className="rounded" />
+                    </RangeTooltip>
                     <RangeProgress />
                 </Range>
             </DemoSection>
@@ -151,9 +151,9 @@ export default function RangePage() {
                                     aria-label={`${color} range`}
                                 />
                                 <RangeTicks className="px-2.5" />
-                                <RangeTooltipContainer>
-                                    <RangeTooltip className="rounded" />
-                                </RangeTooltipContainer>
+                                <RangeTooltip>
+                                    <RangeTooltipContent className="rounded" />
+                                </RangeTooltip>
                                 <RangeProgress />
                             </Range>
                         </DemoItem>

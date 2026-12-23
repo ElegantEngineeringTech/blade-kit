@@ -1,18 +1,22 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, CSSProperties } from "react";
 import clsx from "clsx";
 import { useRange } from "./range-context";
-import { renderSlot, type Slot } from "./utils";
 
-type RangeTooltipProps = Omit<ComponentProps<"div">, "children"> & {
-    children?: Slot<{ value: number | undefined }>;
-};
-
-export default function RangeTooltip({ children, className, ...props }: RangeTooltipProps) {
-    const { value } = useRange("RangeTooltip");
+export default function RangeTooltip({
+    children,
+    className,
+    style,
+    ...props
+}: ComponentProps<"div">) {
+    const { progress } = useRange("RangeTooltip");
 
     return (
-        <div {...props} className={clsx("el-range-tooltip", className)}>
-            {renderSlot(children, { value }, <span>{value}</span>)}
+        <div
+            {...props}
+            className={clsx("el-range-tooltip", className)}
+            style={{ ...style, "--el-range-progress": progress } as CSSProperties}
+        >
+            <div className="el-range-tooltip-position">{children}</div>
         </div>
     );
 }

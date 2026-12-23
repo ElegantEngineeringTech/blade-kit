@@ -198,9 +198,9 @@
 
                     <x-kit::range.ticks class="px-2.5" />
 
-                    <x-kit::range.tooltip.container>
-                        <x-kit::range.tooltip class="rounded" />
-                    </x-kit::range.tooltip.container>
+                    <x-kit::range.tooltip>
+                        <x-kit::range.tooltip.content class="rounded" />
+                    </x-kit::range.tooltip>
 
                     <x-kit::range.progress />
                 </x-kit::range>

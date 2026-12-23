@@ -1,7 +1,7 @@
-<div {{ $attributes->class(['el-range-tooltip']) }}>
-    @if ($slot->isEmpty())
-        <span x-text="value"></span>
-    @else
+<div {{ $attributes->class(['el-range-tooltip']) }} x-bind:style="{
+    '--el-range-progress': progress
+}">
+    <div class="el-range-tooltip-position">
         {{ $slot }}
-    @endif
+    </div>
 </div>

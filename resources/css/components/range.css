@@ -47,7 +47,7 @@
             --el-range-color: inherit;
         }
 
-        &[data-color="white"] .el-range-tooltip {
+        &[data-color="white"] .el-range-tooltip-content {
             @apply text-black;
         }
     }
@@ -85,7 +85,7 @@
      * A rail as wide as the track. Being a size container, it lets the tooltip
      * measure the track (100cqw) against its own width (100%) to stay inside it.
      */
-    .el-range-tooltip-container {
+    .el-range-tooltip {
         @apply absolute inset-x-0 bottom-full flex pb-2.5 pointer-events-none;
         container-type: inline-size;
         /* Must match the thumb size: the thumb center travels from size/2 to 100% - size/2. */
@@ -105,7 +105,7 @@
         translate: clamp(0px, calc(var(--el-range-thumb-center) - 50%), calc(100cqw - 100%)) 0;
     }
 
-    .el-range-tooltip {
+    .el-range-tooltip-content {
         @apply p-1 text-xs font-semibold text-white;
         background-color: var(--el-range-color, var(--color-black));
     }

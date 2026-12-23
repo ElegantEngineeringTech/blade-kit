@@ -27,7 +27,7 @@ import {
     RangeProgress,
     RangeTicks,
     RangeTooltip,
-    RangeTooltipContainer,
+    RangeTooltipContent,
     Select,
     Switch,
     Tag,
@@ -349,9 +349,9 @@ const plans = [
                         aria-label="Volume"
                     />
                     <RangeTicks class="px-2.5" />
-                    <RangeTooltipContainer>
-                        <RangeTooltip class="rounded" />
-                    </RangeTooltipContainer>
+                    <RangeTooltip>
+                        <RangeTooltipContent class="rounded" />
+                    </RangeTooltip>
                     <RangeProgress />
                 </Range>
             </DemoCell>

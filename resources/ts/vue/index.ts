@@ -35,8 +35,8 @@ import Range from "./components/Range.vue";
 import RangeInput from "./components/RangeInput.vue";
 import RangeProgress from "./components/RangeProgress.vue";
 import RangeTicks from "./components/RangeTicks.vue";
-import RangeTooltipContainer from "./components/RangeTooltipContainer.vue";
 import RangeTooltip from "./components/RangeTooltip.vue";
+import RangeTooltipContent from "./components/RangeTooltipContent.vue";
 
 export {
     Badge,
@@ -76,6 +76,6 @@ export {
     RangeInput,
     RangeProgress,
     RangeTicks,
-    RangeTooltipContainer,
     RangeTooltip,
+    RangeTooltipContent,
 };
