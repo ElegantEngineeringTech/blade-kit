@@ -1,86 +1,48 @@
 <script setup lang="ts">
-import { computed, inject, onMounted, useTemplateRef, watch, watchEffect } from "vue";
+import { computed, provide, ref } from "vue";
 import { rangeKey } from "./range";
 
-const props = withDefaults(
+withDefaults(
     defineProps<{
-        min?: number | string;
-        max?: number | string;
-        step?: number | string;
-        disabled?: boolean;
-        required?: boolean;
         color?: string;
     }>(),
     {
-        min: 0,
-        max: 100,
-        step: 1,
-        disabled: false,
-        required: false,
         color: "black",
     },
 );
 
-const model = defineModel<number>();
+const value = defineModel<number>();
 
-const input = useTemplateRef("input");
+// Set by the RangeInput inside it.
+const min = ref(0);
+const max = ref(100);
+const step = ref(1);
 
-// Inside a RangeContainer the container owns the value, so progress, ticks
-// and tooltip can follow it. A v-model on the Range itself is kept in sync.
-const container = inject(rangeKey, null);
-
-if (container) {
-    watchEffect(() => {
-        container.min.value = Number(props.min);
-        container.max.value = Number(props.max);
-        container.step.value = Number(props.step);
-    });
-
-    if (container.value.value === undefined) {
-        container.value.value = model.value;
-    }
-
-    watch(model, (next) => {
-        if (next !== undefined) container.value.value = next;
-    });
-
-    watch(container.value, (next) => {
-        if (next !== model.value) model.value = next;
-    });
-}
-
-const value = computed({
-    get: () => (container ? container.value.value : model.value),
-    set: (next) => {
-        if (container) container.value.value = next;
-        else model.value = next;
-    },
+const progress = computed(() => {
+    const span = max.value - min.value;
+    if (value.value === undefined || span <= 0) return 0;
+    return Math.min(Math.max((value.value - min.value) / span, 0), 1);
 });
 
-onMounted(() => {
-    // Without a value, the browser picks the midpoint: share it.
-    if (value.value === undefined && input.value) {
-        value.value = input.value.valueAsNumber;
-    }
+const ticks = computed(() => {
+    if (!(step.value > 0)) return [];
+    const count = Math.floor((max.value - min.value) / step.value) + 1;
+    return Array.from(
+        { length: Math.max(count, 0) },
+        // Rounded to hide floating point noise with decimal steps.
+        (_, i) => Math.round((min.value + i * step.value) * 1e9) / 1e9,
+    );
 });
 
-function onInput(event: Event) {
-    value.value = (event.target as HTMLInputElement).valueAsNumber;
-}
+provide(rangeKey, { value, min, max, step, progress, ticks });
+
+defineSlots<{
+    default?(props: { value: number | undefined; progress: number }): any;
+}>();
 </script>
 
 <template>
-    <input
-        ref="input"
-        class="el-range"
-        type="range"
-        :min="min"
-        :max="max"
-        :step="step"
-        :value="value"
-        :data-color="color"
-        :disabled="disabled"
-        :required="required"
-        @input="onInput"
-    />
+    <div class="el-range" :data-color="color">
+        <slot :value="value" :progress="progress" />
+    </div>
 </template>

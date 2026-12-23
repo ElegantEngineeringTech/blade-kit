@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
     Range,
-    RangeContainer,
+    RangeInput,
     RangeProgress,
     RangeTicks,
     RangeTooltip,
@@ -23,10 +23,10 @@ export default function RangePage() {
     return (
         <DemoPage
             title="Range"
-            description="A native range input, controlled with value and onValueChange. Wrap it in RangeContainer to add a filled track, ticks and a value tooltip."
+            description="A native range input, controlled with value and onValueChange. Wrap it in Range to add a filled track, ticks and a value tooltip."
             tags={[
                 "Range",
-                "RangeContainer",
+                "RangeInput",
                 "RangeProgress",
                 "RangeTicks",
                 "RangeTooltipContainer",
@@ -35,10 +35,10 @@ export default function RangePage() {
         >
             <DemoSection
                 title="Basic"
-                description="Just the input, with value and onValueChange. Its radius comes from the class you give it."
+                description="Just the RangeInput, with value and onValueChange. Its radius comes from the class you give it."
             >
                 <DemoItem label={`value: ${basic}`}>
-                    <Range
+                    <RangeInput
                         value={basic}
                         onValueChange={setBasic}
                         className="w-64 rounded-full"
@@ -49,20 +49,24 @@ export default function RangePage() {
 
             <DemoSection
                 title="Progress"
-                description="RangeProgress fills the track up to the thumb. The container reads min, max and value from the Range inside it."
+                description="RangeProgress fills the track up to the thumb. The container reads min, max and value from the RangeInput inside it."
             >
-                <RangeContainer className="w-64 rounded-full">
-                    <Range defaultValue={60} className="w-full" aria-label="Range with progress" />
+                <Range className="w-64 rounded-full">
+                    <RangeInput
+                        defaultValue={60}
+                        className="w-full"
+                        aria-label="Range with progress"
+                    />
                     <RangeProgress />
-                </RangeContainer>
+                </Range>
             </DemoSection>
 
             <DemoSection
                 title="Ticks"
                 description="One tick per step. Pad the ticks by half the thumb width so they line up."
             >
-                <RangeContainer className="w-64 rounded-full">
-                    <Range
+                <Range className="w-64 rounded-full">
+                    <RangeInput
                         min={0}
                         max={10}
                         defaultValue={4}
@@ -71,7 +75,7 @@ export default function RangePage() {
                     />
                     <RangeTicks className="px-2.5" />
                     <RangeProgress />
-                </RangeContainer>
+                </Range>
             </DemoSection>
 
             <DemoSection
@@ -79,8 +83,8 @@ export default function RangePage() {
                 description="Shows the current value above the thumb."
                 className="pt-14"
             >
-                <RangeContainer className="w-64 rounded-full">
-                    <Range
+                <Range className="w-64 rounded-full">
+                    <RangeInput
                         step={5}
                         defaultValue={25}
                         className="w-full"
@@ -90,7 +94,7 @@ export default function RangePage() {
                         <RangeTooltip className="rounded" />
                     </RangeTooltipContainer>
                     <RangeProgress />
-                </RangeContainer>
+                </Range>
             </DemoSection>
 
             <DemoSection
@@ -98,19 +102,15 @@ export default function RangePage() {
                 description="RangeTooltip's children can be a function of value. It stays inside the track, however wide it gets."
                 className="pt-14"
             >
-                <RangeContainer
-                    value={budget}
-                    onValueChange={setBudget}
-                    className="w-64 rounded-full"
-                >
-                    <Range max={2000} step={50} className="w-full" aria-label="Budget" />
+                <Range value={budget} onValueChange={setBudget} className="w-64 rounded-full">
+                    <RangeInput max={2000} step={50} className="w-full" aria-label="Budget" />
                     <RangeTooltipContainer>
                         <RangeTooltip className="rounded whitespace-nowrap">
                             {({ value }) => <>${Number(value).toLocaleString("en-US")} / month</>}
                         </RangeTooltip>
                     </RangeTooltipContainer>
                     <RangeProgress />
-                </RangeContainer>
+                </Range>
             </DemoSection>
 
             <DemoSection
@@ -118,8 +118,8 @@ export default function RangePage() {
                 description="min, max and step can be any number."
                 className="pt-14"
             >
-                <RangeContainer className="w-64 rounded-full">
-                    <Range
+                <Range className="w-64 rounded-full">
+                    <RangeInput
                         min={-50}
                         max={50}
                         step={10}
@@ -132,7 +132,7 @@ export default function RangePage() {
                         <RangeTooltip className="rounded" />
                     </RangeTooltipContainer>
                     <RangeProgress />
-                </RangeContainer>
+                </Range>
             </DemoSection>
 
             <DemoSection
@@ -143,8 +143,8 @@ export default function RangePage() {
                 <div className="flex flex-wrap gap-12">
                     {colors.map((color, i) => (
                         <DemoItem key={color} label={color}>
-                            <RangeContainer color={color} className="w-48 rounded-full">
-                                <Range
+                            <Range color={color} className="w-48 rounded-full">
+                                <RangeInput
                                     step={10}
                                     defaultValue={30 + i * 20}
                                     className="mb-1 w-full"
@@ -155,7 +155,7 @@ export default function RangePage() {
                                     <RangeTooltip className="rounded" />
                                 </RangeTooltipContainer>
                                 <RangeProgress />
-                            </RangeContainer>
+                            </Range>
                         </DemoItem>
                     ))}
                 </div>
@@ -168,14 +168,14 @@ export default function RangePage() {
                 <div className="flex flex-wrap gap-12">
                     {shapes.map((shape) => (
                         <DemoItem key={shape} label={shape}>
-                            <RangeContainer className={`w-48 ${shape}`}>
-                                <Range
+                            <Range className={`w-48 ${shape}`}>
+                                <RangeInput
                                     defaultValue={50}
                                     className="w-full"
                                     aria-label={`${shape} range`}
                                 />
                                 <RangeProgress />
-                            </RangeContainer>
+                            </Range>
                         </DemoItem>
                     ))}
                 </div>
@@ -187,14 +187,10 @@ export default function RangePage() {
             >
                 <div className="flex w-full max-w-sm items-center gap-4">
                     <iconify-icon icon="lucide:volume-2" className="text-xl text-gray-500" />
-                    <RangeContainer
-                        value={volume}
-                        onValueChange={setVolume}
-                        className="grow rounded-full"
-                    >
-                        <Range className="w-full" aria-label="Volume" />
+                    <Range value={volume} onValueChange={setVolume} className="grow rounded-full">
+                        <RangeInput className="w-full" aria-label="Volume" />
                         <RangeProgress />
-                    </RangeContainer>
+                    </Range>
                     <span className="w-10 text-right font-mono text-sm tabular-nums">
                         {volume}%
                     </span>
@@ -214,15 +210,15 @@ export default function RangePage() {
             </DemoSection>
 
             <DemoSection title="Disabled" description="Native disabled. Add your own dimming.">
-                <RangeContainer className="w-64 rounded-full opacity-50">
-                    <Range
+                <Range className="w-64 rounded-full opacity-50">
+                    <RangeInput
                         defaultValue={70}
                         disabled
                         className="w-full"
                         aria-label="Disabled range"
                     />
                     <RangeProgress />
-                </RangeContainer>
+                </Range>
             </DemoSection>
         </DemoPage>
     );

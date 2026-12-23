@@ -123,7 +123,7 @@
                 @apply p-2 min-w-9;
 
                 & .el-button-icon {
-                    @apply size-7 p-0.5;
+                    @apply size-7 p-0.5 text-2xl;
                 }
             }
 

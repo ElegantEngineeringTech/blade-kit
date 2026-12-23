@@ -17,7 +17,7 @@ export function useRange(component: string): RangeContextValue {
     const context = useContext(RangeContext);
 
     if (!context) {
-        throw new Error(`${component} must be used inside a RangeContainer.`);
+        throw new Error(`${component} must be used inside a Range.`);
     }
 
     return context;

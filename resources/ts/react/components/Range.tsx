@@ -1,100 +1,61 @@
-import { useCallback, useContext, useEffect, useRef, type ComponentProps } from "react";
+import { useCallback, useMemo, useState, type ComponentProps } from "react";
 import clsx from "clsx";
 import { RangeContext } from "./range-context";
-import { assignRef, useControllableState } from "./utils";
+import { renderSlot, useControllableState, type Slot } from "./utils";
 
-type RangeProps = Omit<
-    ComponentProps<"input">,
-    "type" | "value" | "defaultValue" | "min" | "max" | "step"
-> & {
-    min?: number | string;
-    max?: number | string;
-    step?: number | string;
+type RangeProps = Omit<ComponentProps<"div">, "children" | "defaultValue"> & {
     color?: string;
     value?: number;
     defaultValue?: number;
     onValueChange?: (value: number) => void;
+    children?: Slot<{ value: number | undefined; progress: number }>;
 };
 
 export default function Range({
-    ref,
-    min = 0,
-    max = 100,
-    step = 1,
     color = "black",
     value: valueProp,
     defaultValue,
     onValueChange,
-    onChange,
+    children,
     className,
     ...props
 }: RangeProps) {
-    const input = useRef<HTMLInputElement>(null);
+    const [value, setValue] = useControllableState(valueProp, defaultValue, onValueChange);
 
-    // Inside a RangeContainer the container owns the value, so progress, ticks
-    // and tooltip can follow it. A value on the Range itself is kept in sync.
-    const container = useContext(RangeContext);
-    const [own, setOwn] = useControllableState(valueProp, defaultValue, onValueChange);
+    // Set by the RangeInput inside it.
+    const [bounds, setBoundsState] = useState({ min: 0, max: 100, step: 1 });
 
-    const value = container ? container.value : own;
-    const setValue = container ? container.setValue : setOwn;
-
-    const setBounds = container?.setBounds;
-    useEffect(() => {
-        setBounds?.(Number(min), Number(max), Number(step));
-    }, [setBounds, min, max, step]);
-
-    // On mount: hand the Range's value to a container that has none, and without
-    // any value share the one the browser picks, the midpoint.
-    useEffect(() => {
-        if (value !== undefined || !input.current) return;
-        setValue(own ?? input.current.valueAsNumber);
+    const setBounds = useCallback((min: number, max: number, step: number) => {
+        setBoundsState((previous) =>
+            previous.min === min && previous.max === max && previous.step === step
+                ? previous
+                : { min, max, step },
+        );
     }, []);
 
-    // Range value → container, when it changes after mount.
-    const previousProp = useRef(valueProp);
-    useEffect(() => {
-        if (container && valueProp !== undefined && valueProp !== previousProp.current) {
-            container.setValue(valueProp);
-        }
-        previousProp.current = valueProp;
-    }, [container, valueProp]);
+    const { min, max, step } = bounds;
 
-    // Container value → Range, whoever changed it.
-    const containerValue = container?.value;
-    const previousContainerValue = useRef(containerValue);
-    useEffect(() => {
-        if (containerValue === previousContainerValue.current) return;
-        previousContainerValue.current = containerValue;
-        if (containerValue !== undefined && containerValue !== valueProp) {
-            onValueChange?.(containerValue);
-        }
-    }, [containerValue, valueProp, onValueChange]);
+    const progress = useMemo(() => {
+        const span = max - min;
+        if (value === undefined || span <= 0) return 0;
+        return Math.min(Math.max((value - min) / span, 0), 1);
+    }, [value, min, max]);
 
-    const setInput = useCallback(
-        (element: HTMLInputElement | null) => {
-            input.current = element;
-            assignRef(ref, element);
-        },
-        [ref],
-    );
+    const ticks = useMemo(() => {
+        if (!(step > 0)) return [];
+        const count = Math.floor((max - min) / step) + 1;
+        return Array.from(
+            { length: Math.max(count, 0) },
+            // Rounded to hide floating point noise with decimal steps.
+            (_, i) => Math.round((min + i * step) * 1e9) / 1e9,
+        );
+    }, [min, max, step]);
 
     return (
-        <input
-            {...props}
-            ref={setInput}
-            className={clsx("el-range", className)}
-            type="range"
-            min={min}
-            max={max}
-            step={step}
-            // Empty while unset: the browser shows the midpoint, and the input stays controlled.
-            value={value ?? ""}
-            data-color={color}
-            onChange={(event) => {
-                setValue(event.currentTarget.valueAsNumber);
-                onChange?.(event);
-            }}
-        />
+        <RangeContext value={{ value, setValue, min, max, step, setBounds, progress, ticks }}>
+            <div {...props} className={clsx("el-range", className)} data-color={color}>
+                {renderSlot(children, { value, progress })}
+            </div>
+        </RangeContext>
     );
 }

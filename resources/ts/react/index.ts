@@ -32,7 +32,7 @@ import FieldLabel from "./components/FieldLabel";
 import FieldHelp from "./components/FieldHelp";
 import FieldError from "./components/FieldError";
 import Range from "./components/Range";
-import RangeContainer from "./components/RangeContainer";
+import RangeInput from "./components/RangeInput";
 import RangeProgress from "./components/RangeProgress";
 import RangeTicks from "./components/RangeTicks";
 import RangeTooltipContainer from "./components/RangeTooltipContainer";
@@ -73,7 +73,7 @@ export {
     FieldHelp,
     FieldError,
     Range,
-    RangeContainer,
+    RangeInput,
     RangeProgress,
     RangeTicks,
     RangeTooltipContainer,

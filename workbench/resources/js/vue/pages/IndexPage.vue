@@ -23,7 +23,7 @@ import {
     Popover,
     Radio,
     Range,
-    RangeContainer,
+    RangeInput,
     RangeProgress,
     RangeTicks,
     RangeTooltip,
@@ -341,14 +341,19 @@ const plans = [
             </DemoCell>
 
             <DemoCell title="Range" :href="url('range')">
-                <RangeContainer class="w-52 rounded-full">
-                    <Range :step="10" :model-value="40" class="mb-1 w-full" aria-label="Volume" />
+                <Range class="w-52 rounded-full">
+                    <RangeInput
+                        :step="10"
+                        :model-value="40"
+                        class="mb-1 w-full"
+                        aria-label="Volume"
+                    />
                     <RangeTicks class="px-2.5" />
                     <RangeTooltipContainer>
                         <RangeTooltip class="rounded" />
                     </RangeTooltipContainer>
                     <RangeProgress />
-                </RangeContainer>
+                </Range>
             </DemoCell>
 
             <DemoCell title="Input card" :href="url('input-card')">

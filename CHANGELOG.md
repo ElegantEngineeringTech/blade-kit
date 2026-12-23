@@ -37,6 +37,8 @@ Buttons no longer have slots. You put the parts you need inside, in the order yo
 - Vue: the `type` of a `Tag` was ignored.
 - Input groups: icons overlapped the text in `2xs`, and on the right side in `xs`.
 - Alerts: the icon was too small and off-center in `xl`.
+- Buttons and tags: the icon was too small in `xl`.
+- Range: only `emerald`, `rose` and `transparent` had an effect, and `rose` only on the container. It now takes the same colors as the switch.
 - Input groups: icons were too small and off-center in `2xs`, `sm`, `lg` and `xl`, and further from the text in `sm` and `lg` than in the other sizes.
 
 ### Migrating from v3
@@ -243,6 +245,32 @@ grep -rnE '<(x-kit::alert|Alert)([ >]|$)' resources
 ```bash
 grep -rnE '<(x-kit::field(\.inline)?|Field|FieldInline)([ >]|$)' resources
 ```
+
+### `range` is now the container
+
+```blade
+<x-kit::range class="rounded-full">
+    <x-kit::range.input min="0" max="100" value="60" class="w-full" x-model="value" x-ref="input" />
+    <x-kit::range.progress />
+</x-kit::range>
+```
+
+The container is now `x-kit::range` / `Range`, and the input in it is `x-kit::range.input` / `RangeInput`. Only the names change: their props, and the other parts, are the same as before.
+
+| Before (Blade / Vue and React)              | After                               |
+| ------------------------------------------- | ----------------------------------- |
+| `x-kit::range` / `Range`                    | `x-kit::range.input` / `RangeInput` |
+| `x-kit::range.container` / `RangeContainer` | `x-kit::range` / `Range`            |
+| `.el-range` in your CSS                     | `.el-range-input`                   |
+| `.el-range-container` in your CSS           | `.el-range`                         |
+
+Rename the inputs first, then the containers, so you don't mix them up. **In Blade and Vue, a leftover `range` gives no error:** it is now an empty container, so the input is just not displayed. To list the ranges to rename:
+
+```bash
+grep -rnE '<(x-kit::range(\.container)?|Range(Container)?)([ >]|$)' resources
+```
+
+**Published views:** delete `range/container.blade.php`, which is no longer used.
 
 ### Blade components have no `tooltip` prop
 

@@ -98,7 +98,7 @@
             }
 
             & .el-tag-icon {
-                @apply size-7 p-0.5;
+                @apply size-7 p-0.5 text-2xl;
             }
         }
     }

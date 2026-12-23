@@ -32,7 +32,7 @@ import FieldLabel from "./components/FieldLabel.vue";
 import FieldHelp from "./components/FieldHelp.vue";
 import FieldError from "./components/FieldError.vue";
 import Range from "./components/Range.vue";
-import RangeContainer from "./components/RangeContainer.vue";
+import RangeInput from "./components/RangeInput.vue";
 import RangeProgress from "./components/RangeProgress.vue";
 import RangeTicks from "./components/RangeTicks.vue";
 import RangeTooltipContainer from "./components/RangeTooltipContainer.vue";
@@ -73,7 +73,7 @@ export {
     FieldHelp,
     FieldError,
     Range,
-    RangeContainer,
+    RangeInput,
     RangeProgress,
     RangeTicks,
     RangeTooltipContainer,

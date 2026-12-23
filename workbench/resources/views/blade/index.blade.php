@@ -192,8 +192,8 @@
             </x-demo.cell>
 
             <x-demo.cell title="Range" :href="route('blade.show', 'range')">
-                <x-kit::range.container class="w-52 rounded-full">
-                    <x-kit::range min="0" max="100" step="10" value="40" class="mb-1 w-full" x-model="value"
+                <x-kit::range class="w-52 rounded-full">
+                    <x-kit::range.input min="0" max="100" step="10" value="40" class="mb-1 w-full" x-model="value"
                         x-ref="input" aria-label="Volume" />
 
                     <x-kit::range.ticks class="px-2.5" />
@@ -203,7 +203,7 @@
                     </x-kit::range.tooltip.container>
 
                     <x-kit::range.progress />
-                </x-kit::range.container>
+                </x-kit::range>
             </x-demo.cell>
 
             <x-demo.cell title="Input card" :href="route('blade.show', 'input-card')">

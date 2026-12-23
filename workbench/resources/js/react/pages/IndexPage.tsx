@@ -23,7 +23,7 @@ import {
     Popover,
     Radio,
     Range,
-    RangeContainer,
+    RangeInput,
     RangeProgress,
     RangeTicks,
     RangeTooltip,
@@ -358,8 +358,8 @@ export default function IndexPage() {
                     </DemoCell>
 
                     <DemoCell title="Range" href={url("range")}>
-                        <RangeContainer className="w-52 rounded-full">
-                            <Range
+                        <Range className="w-52 rounded-full">
+                            <RangeInput
                                 step={10}
                                 defaultValue={40}
                                 className="mb-1 w-full"
@@ -370,7 +370,7 @@ export default function IndexPage() {
                                 <RangeTooltip className="rounded" />
                             </RangeTooltipContainer>
                             <RangeProgress />
-                        </RangeContainer>
+                        </Range>
                     </DemoCell>
 
                     <DemoCell title="Input card" href={url("input-card")}>
