@@ -4,6 +4,26 @@ All notable changes to `blade-kit` will be documented in this file.
 
 ## Unreleased
 
+### Icon in a select
+
+Put your own `<select>` in the new `x-kit::select.group` / `SelectGroup`, with an `x-kit::select.icon` / `SelectIcon` before it. The icon is on the left, and clicking it opens the select.
+
+```blade
+<x-kit::select.group class="rounded-md">
+    <x-kit::select.icon>
+        <iconify-icon icon="lucide:globe"></iconify-icon>
+    </x-kit::select.icon>
+    <select name="country">
+        <option>France</option>
+        <option>Germany</option>
+    </select>
+</x-kit::select.group>
+```
+
+- It works like an input group: `size`, `color`, `variant` and your classes go on the group, and `name`, `disabled`, `v-model` or `onChange` on your own `<select>`.
+- To style the group while the select is disabled, use `has-[select:disabled]:`. `has-disabled:` also matches a disabled option.
+- `x-kit::select` / `Select` is unchanged.
+
 ### Animated icon in the copy button
 
 Put two icons in the new `x-kit::button.copy.icon` / `ButtonCopyIcon`. The second one replaces the first one with an animation while `copied`, so you don't need `x-show` or `copied` for the icon anymore.

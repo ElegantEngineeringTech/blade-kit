@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Select, Tooltip } from "@/react/index";
+import { Select, SelectGroup, SelectIcon, Tooltip } from "@/react/index";
 import DemoItem from "../demo/DemoItem";
 import DemoMatrix from "../demo/DemoMatrix";
 import DemoPage from "../demo/DemoPage";
@@ -16,7 +16,7 @@ export default function SelectPage() {
         <DemoPage
             title="Select"
             description="A native select with a custom chevron. Keyboard, mobile pickers and forms work out of the box."
-            tags={["Select"]}
+            tags={["Select", "SelectGroup", "SelectIcon"]}
         >
             <DemoSection
                 title="Basic"
@@ -67,6 +67,67 @@ export default function SelectPage() {
                             <option>Option</option>
                             <option>Another option</option>
                         </Select>
+                    </DemoItem>
+                ))}
+            </DemoSection>
+
+            <DemoSection
+                title="Icon"
+                description="Put SelectIcon and your own select in SelectGroup, with value and onChange on the select. Clicking the icon opens the select."
+            >
+                <DemoItem label="white">
+                    <SelectGroup className="rounded-md ring-1 ring-inset">
+                        <SelectIcon>
+                            <iconify-icon icon="lucide:globe"></iconify-icon>
+                        </SelectIcon>
+                        <select
+                            value={country}
+                            onChange={(event) => setCountry(event.target.value)}
+                            aria-label="Country with an icon"
+                        >
+                            {countries.map((option) => (
+                                <option key={option}>{option}</option>
+                            ))}
+                        </select>
+                    </SelectGroup>
+                </DemoItem>
+
+                <DemoItem label="elevated">
+                    <SelectGroup color="black" variant="elevated" className="rounded-md">
+                        <SelectIcon>
+                            <iconify-icon icon="lucide:arrow-up-down"></iconify-icon>
+                        </SelectIcon>
+                        <select aria-label="Sort with an icon">
+                            <option>Newest first</option>
+                            <option>Oldest first</option>
+                        </select>
+                    </SelectGroup>
+                </DemoItem>
+
+                <DemoItem label="disabled">
+                    <SelectGroup className="rounded-md ring-1 ring-inset has-[select:disabled]:opacity-50">
+                        <SelectIcon>
+                            <iconify-icon icon="lucide:lock"></iconify-icon>
+                        </SelectIcon>
+                        <select disabled aria-label="Disabled select with an icon">
+                            <option>Disabled</option>
+                        </select>
+                    </SelectGroup>
+                </DemoItem>
+            </DemoSection>
+
+            <DemoSection title="Icon sizes" description="Icons scale with the size prop.">
+                {sizes.map((size) => (
+                    <DemoItem key={size} label={size}>
+                        <SelectGroup size={size} className="rounded-md ring-1 ring-inset">
+                            <SelectIcon>
+                                <iconify-icon icon="lucide:globe"></iconify-icon>
+                            </SelectIcon>
+                            <select aria-label={`${size} select with an icon`}>
+                                <option>Option</option>
+                                <option>Another option</option>
+                            </select>
+                        </SelectGroup>
                     </DemoItem>
                 ))}
             </DemoSection>

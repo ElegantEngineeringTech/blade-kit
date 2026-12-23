@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Select, Tooltip } from "@/vue/index";
+import { Select, SelectGroup, SelectIcon, Tooltip } from "@/vue/index";
 import DemoItem from "../demo/DemoItem.vue";
 import DemoMatrix from "../demo/DemoMatrix.vue";
 import DemoPage from "../demo/DemoPage.vue";
@@ -16,7 +16,7 @@ const countries = ["France", "Germany", "Italy", "Spain"];
     <DemoPage
         title="Select"
         description="A native select with a custom chevron. Keyboard, mobile pickers and forms work out of the box."
-        :tags="['Select']"
+        :tags="['Select', 'SelectGroup', 'SelectIcon']"
     >
         <DemoSection
             title="Basic"
@@ -58,6 +58,59 @@ const countries = ["France", "Germany", "Italy", "Spain"];
                     <option>Option</option>
                     <option>Another option</option>
                 </Select>
+            </DemoItem>
+        </DemoSection>
+
+        <DemoSection
+            title="Icon"
+            description="Put SelectIcon and your own select in SelectGroup, with v-model on the select. Clicking the icon opens the select."
+        >
+            <DemoItem label="white">
+                <SelectGroup class="rounded-md ring-1 ring-inset">
+                    <SelectIcon>
+                        <iconify-icon icon="lucide:globe"></iconify-icon>
+                    </SelectIcon>
+                    <select v-model="country" aria-label="Country with an icon">
+                        <option v-for="option in countries" :key="option">{{ option }}</option>
+                    </select>
+                </SelectGroup>
+            </DemoItem>
+
+            <DemoItem label="elevated">
+                <SelectGroup color="black" variant="elevated" class="rounded-md">
+                    <SelectIcon>
+                        <iconify-icon icon="lucide:arrow-up-down"></iconify-icon>
+                    </SelectIcon>
+                    <select aria-label="Sort with an icon">
+                        <option>Newest first</option>
+                        <option>Oldest first</option>
+                    </select>
+                </SelectGroup>
+            </DemoItem>
+
+            <DemoItem label="disabled">
+                <SelectGroup class="rounded-md ring-1 ring-inset has-[select:disabled]:opacity-50">
+                    <SelectIcon>
+                        <iconify-icon icon="lucide:lock"></iconify-icon>
+                    </SelectIcon>
+                    <select disabled aria-label="Disabled select with an icon">
+                        <option>Disabled</option>
+                    </select>
+                </SelectGroup>
+            </DemoItem>
+        </DemoSection>
+
+        <DemoSection title="Icon sizes" description="Icons scale with the size prop.">
+            <DemoItem v-for="size in sizes" :key="size" :label="size">
+                <SelectGroup :size="size" class="rounded-md ring-1 ring-inset">
+                    <SelectIcon>
+                        <iconify-icon icon="lucide:globe"></iconify-icon>
+                    </SelectIcon>
+                    <select :aria-label="`${size} select with an icon`">
+                        <option>Option</option>
+                        <option>Another option</option>
+                    </select>
+                </SelectGroup>
             </DemoItem>
         </DemoSection>
 

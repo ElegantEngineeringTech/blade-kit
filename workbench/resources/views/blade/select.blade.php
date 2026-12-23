@@ -3,7 +3,7 @@
 @endphp
 
 <x-demo.page title="Select" description="A native select with a custom chevron. Keyboard, mobile pickers and forms work out of the box."
-    :tags="['x-kit::select']">
+    :tags="['x-kit::select', 'x-kit::select.group', 'x-kit::select.icon']">
 
     <x-demo.section title="Basic">
         <x-kit::select color="white" class="rounded-md ring-1 ring-inset" aria-label="Country">
@@ -38,6 +38,62 @@
                     <option>Option</option>
                     <option>Another option</option>
                 </x-kit::select>
+            </x-demo.item>
+        @endforeach
+    </x-demo.section>
+
+    <x-demo.section title="Icon"
+        description="Put x-kit::select.icon and your own select in x-kit::select.group. Clicking the icon opens the select.">
+        <x-demo.item label="white">
+            <x-kit::select.group color="white" class="rounded-md ring-1 ring-inset">
+                <x-kit::select.icon>
+                    <iconify-icon icon="lucide:globe"></iconify-icon>
+                </x-kit::select.icon>
+                <select aria-label="Country with an icon">
+                    <option>France</option>
+                    <option>Germany</option>
+                    <option>Italy</option>
+                    <option>Spain</option>
+                </select>
+            </x-kit::select.group>
+        </x-demo.item>
+
+        <x-demo.item label="elevated">
+            <x-kit::select.group color="black" variant="elevated" class="rounded-md">
+                <x-kit::select.icon>
+                    <iconify-icon icon="lucide:arrow-up-down"></iconify-icon>
+                </x-kit::select.icon>
+                <select aria-label="Sort with an icon">
+                    <option>Newest first</option>
+                    <option>Oldest first</option>
+                </select>
+            </x-kit::select.group>
+        </x-demo.item>
+
+        <x-demo.item label="disabled">
+            <x-kit::select.group color="white" class="rounded-md ring-1 ring-inset has-[select:disabled]:opacity-50">
+                <x-kit::select.icon>
+                    <iconify-icon icon="lucide:lock"></iconify-icon>
+                </x-kit::select.icon>
+                <select disabled aria-label="Disabled select with an icon">
+                    <option>Disabled</option>
+                </select>
+            </x-kit::select.group>
+        </x-demo.item>
+    </x-demo.section>
+
+    <x-demo.section title="Icon sizes" description="Icons scale with the size prop.">
+        @foreach ($sizes as $size)
+            <x-demo.item :label="$size">
+                <x-kit::select.group :size="$size" color="white" class="rounded-md ring-1 ring-inset">
+                    <x-kit::select.icon>
+                        <iconify-icon icon="lucide:globe"></iconify-icon>
+                    </x-kit::select.icon>
+                    <select aria-label="{{ $size }} select with an icon">
+                        <option>Option</option>
+                        <option>Another option</option>
+                    </select>
+                </x-kit::select.group>
             </x-demo.item>
         @endforeach
     </x-demo.section>

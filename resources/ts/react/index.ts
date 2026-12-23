@@ -12,6 +12,8 @@ import Switch from "./components/Switch";
 import Textarea from "./components/Textarea";
 import Tag from "./components/Tag";
 import Select from "./components/Select";
+import SelectGroup from "./components/SelectGroup";
+import SelectIcon from "./components/SelectIcon";
 import Alert from "./components/Alert";
 import AlertIcon from "./components/AlertIcon";
 import AlertContent from "./components/AlertContent";
@@ -54,6 +56,8 @@ export {
     Textarea,
     Tag,
     Select,
+    SelectGroup,
+    SelectIcon,
     Alert,
     AlertIcon,
     AlertContent,

@@ -12,6 +12,8 @@ import Switch from "./components/Switch.vue";
 import Textarea from "./components/Textarea.vue";
 import Tag from "./components/Tag.vue";
 import Select from "./components/Select.vue";
+import SelectGroup from "./components/SelectGroup.vue";
+import SelectIcon from "./components/SelectIcon.vue";
 import Alert from "./components/Alert.vue";
 import AlertIcon from "./components/AlertIcon.vue";
 import AlertContent from "./components/AlertContent.vue";
@@ -54,6 +56,8 @@ export {
     Textarea,
     Tag,
     Select,
+    SelectGroup,
+    SelectIcon,
     Alert,
     AlertIcon,
     AlertContent,
