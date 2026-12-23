@@ -1,4 +1,4 @@
-@layer components {
+@layer components.parts {
     .el-accordion-button {
         & > .el-button-content {
             @apply grow text-start;

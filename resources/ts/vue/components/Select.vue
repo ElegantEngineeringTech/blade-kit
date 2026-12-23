@@ -25,7 +25,7 @@ if (model.value === undefined) {
 <template>
     <select
         v-model="model"
-        class="el-select el-text el-bg el-ring"
+        class="el-select el-color el-size el-text el-bg el-ring el-border el-shadow"
         :data-size="size"
         :data-color="color"
         :data-variant="variant"

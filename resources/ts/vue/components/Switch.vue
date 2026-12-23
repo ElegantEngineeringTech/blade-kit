@@ -27,7 +27,7 @@ if (props.defaultChecked && model.value === undefined) {
 <template>
     <input
         v-model="model"
-        class="el-switch"
+        class="el-switch el-color"
         :data-color="color"
         :type="type"
         :role="type === 'checkbox' ? 'switch' : undefined"

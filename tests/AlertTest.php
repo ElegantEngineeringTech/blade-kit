@@ -13,7 +13,7 @@ it('renders its parts in the order they are written', function () {
         ->toStartWith('<div class="el-alert ')
         ->toContain('rounded-md" data-color="rose" data-variant="light" data-size="lg"')
         ->toContain(
-            '<span class="el-alert-icon opacity-50">!</span>'
+            '<span class="el-alert-icon el-icon opacity-50">!</span>'
             .'<div class="el-alert-content truncate">Payment failed</div>'
             .'<button class="el-button '
         );

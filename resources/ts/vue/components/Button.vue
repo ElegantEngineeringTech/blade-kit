@@ -27,7 +27,7 @@ withDefaults(
 <template>
     <component
         :is="tag"
-        class="el-button el-text el-bg el-ring el-border el-shadow"
+        class="el-button el-color el-size el-text el-bg el-ring el-border el-shadow"
         :data-size="size"
         :data-color="color"
         :data-variant="variant"

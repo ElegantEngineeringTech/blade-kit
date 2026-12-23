@@ -1,4 +1,4 @@
-@layer components {
+@layer components.parts {
     .el-popover {
         @apply w-max absolute z-40 max-w-full;
 

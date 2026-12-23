@@ -17,7 +17,10 @@ export default function Alert({
     return (
         <div
             {...props}
-            className={clsx("el-alert el-text el-bg el-ring el-border el-shadow", className)}
+            className={clsx(
+                "el-alert el-color el-size el-text el-bg el-ring el-border el-shadow",
+                className,
+            )}
             data-color={color}
             data-variant={variant}
             data-size={size}

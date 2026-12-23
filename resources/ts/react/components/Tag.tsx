@@ -21,7 +21,10 @@ export default function Tag<T extends ElementType = "span">({
     return (
         <Component
             {...props}
-            className={clsx("el-tag el-text el-bg el-ring el-border el-shadow", className)}
+            className={clsx(
+                "el-tag el-color el-size el-text el-bg el-ring el-border el-shadow",
+                className,
+            )}
             data-size={size}
             data-color={color}
             data-variant={variant}

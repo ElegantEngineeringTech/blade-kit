@@ -40,6 +40,14 @@ Buttons no longer have slots. You put the parts you need inside, in the order yo
 - Buttons and tags: the icon was too small in `xl`.
 - Range: only `emerald`, `rose` and `transparent` had an effect, and `rose` only on the container. It now takes the same colors as the switch.
 - Input groups: icons were too small and off-center in `2xs`, `sm`, `lg` and `xl`, and further from the text in `sm` and `lg` than in the other sizes.
+- Input groups: a checkbox or a radio in the group was stretched like a text input.
+- Selects: a `border` took the color of the text instead of the one of the select.
+- Buttons: once checked, `yellow` and `amber` had a different edge from the other colors.
+- Elevated: a shadow color, like `shadow-rose-500`, had no effect.
+- Selects: the arrow was gray on every color, and hard to see on dark ones. It is now white where the text is white.
+- Buttons: once checked, `light` had a faint darker edge, and `glass` a dark outline.
+- Input groups: the icon was much darker in `light` `gray` than in the other `light` colors.
+- Inputs: the placeholder of a `white`, `gray`, `glass` or `transparent` input had a different color from the one of a textarea. Both are now half of the color of the text, so it is a little darker in white inputs.
 
 ### Migrating from v3
 
@@ -306,6 +314,83 @@ The `tooltip` prop is gone from `x-kit::button`, `button.copy`, `tag`, `select`,
 ```bash
 grep -rnE '(^|[[:space:]]):?tooltip(-checked|Checked)?=' resources/views
 ```
+
+### Sizes and colors are easier to customize
+
+The CSS now has one place for the sizes and one for the colors, which every component reads. Except for the fixes above, components look the same as before.
+
+**Change a size with a class,** on any component with a `size`, at a breakpoint too. Before, a class could only make a component bigger, and it had no effect on a select.
+
+```blade
+<x-kit::button size="sm" class="md:el-size-lg">
+    <x-kit::button.content>Save</x-kit::button.content>
+</x-kit::button>
+```
+
+**Add your own color** with four shades. It works with every component and variant, and as a `color-checked`:
+
+```css
+/* After the import of blade-kit */
+@layer components.tokens {
+    .el-color:where([data-color="brand"]),
+    .el-color[data-color-checked="brand"]:has(:checked) {
+        --el-color-400: var(--color-indigo-400);
+        --el-color-500: var(--color-indigo-500);
+        --el-color-600: var(--color-indigo-600);
+        --el-color-800: var(--color-indigo-800);
+    }
+}
+```
+
+```blade
+<x-kit::tag color="brand" variant="light">
+    <x-kit::tag.content>New</x-kit::tag.content>
+</x-kit::tag>
+```
+
+**Change one component everywhere** in `@layer components`. Your rules now always win over the ones of the kit:
+
+```css
+@layer components {
+    .el-button {
+        border-radius: var(--radius-lg);
+    }
+}
+```
+
+**Change one color of a component** with its variable. They all start with `--el-color-`, like `--el-color-bg`, `--el-color-fg`, `--el-color-ring` and `--el-color-hover-bg`:
+
+```blade
+<x-kit::button color="black" class="[--el-color-hover-bg:var(--color-indigo-600)]">
+    <x-kit::button.content>Save</x-kit::button.content>
+</x-kit::button>
+```
+
+There is nothing to do if you only use the components. If you use the classes of the kit in your own markup or CSS:
+
+| Before                                                                           | After                                                                                                                                     |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `el-bg`, `el-ring`, `el-border` or `el-shadow` in your markup                    | Add `el-color`, which reads `data-color` and `data-variant`                                                                               |
+| `el-text` in your markup                                                         | Add `el-size`, which reads `data-size`. `el-text` now sets the color of the text too                                                      |
+| `el-color-sky`, `el-variant-light`                                               | `data-color="sky"`, `data-variant="light"`, with `el-color`                                                                               |
+| `el-spacing`                                                                     | `el-size px-(--el-padding-x) py-(--el-padding)`                                                                                           |
+| `el-button-icon`, `el-tag-icon`, `el-alert-icon`, `el-input-icon` in your markup | Add `el-icon`                                                                                                                             |
+| `--el-bg`, `--el-fg`, `--el-ring`, `--el-hover-bg` and the other color variables | The same with `--el-color-`: `--el-color-bg`, `--el-color-fg`, `--el-color-ring`, `--el-color-hover-bg`… `--el-c-500` is `--el-color-500` |
+| `--el-checked-bg`, `--el-checked-fg`, `--el-checked-accent`                      | `--el-color-bg`, `--el-color-fg`, `--el-color-ring` and `--el-color-border`, for example `has-checked:[--el-color-bg:…]`                  |
+| `--el-switch-checked`                                                            | `--el-color-accent`                                                                                                                       |
+
+To find them:
+
+```bash
+grep -rnE 'el-(bg|fg|text|placeholder|ring|border|shadow|hover|icon|shade|c-[0-9]|spacing|color|variant|checked|switch-checked|(button|tag|alert|input)-icon)' resources
+```
+
+Four details can change how your app looks:
+
+- Rules you wrote for the kit in `@layer components` and that had no effect, because the kit had a more specific selector, now apply.
+- A shadow you add to a colored input, select, textarea or badge, like `shadow-md`, is tinted with its color, as on buttons.
+- If you already styled a `data-color` of your own, its text is white unless you set `--el-color-fg`. With a dark text, also set `--el-select-icon: initial`, or the arrow of its selects is white.
+- If you changed the arrow of selects with `--background-image-select`, set `--background-image-select-white` too, for the colors with white text.
 
 ### Buttons are white by default
 

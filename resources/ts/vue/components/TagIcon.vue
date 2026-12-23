@@ -1,3 +1,3 @@
 <template>
-    <span class="el-tag-icon"><slot /></span>
+    <span class="el-tag-icon el-icon"><slot /></span>
 </template>

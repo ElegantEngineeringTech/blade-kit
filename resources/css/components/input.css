@@ -1,4 +1,4 @@
-@layer components {
+@layer components.parts {
     .el-input {
         @apply flex items-center;
 
@@ -9,27 +9,36 @@
         }
 
         /* Raised edge only: a gradient would make a text field read as a button */
-        &:where([data-variant="elevated"], .el-variant-elevated) {
-            @apply ring-1 ring-inset;
+        @variant el-elevated {
             background-image: none;
-        }
-
-        & input {
-            @apply outline-none text-inherit w-full flex-1;
-            font-size: inherit;
-            line-height: inherit;
         }
 
         input& {
             @apply block;
         }
 
-        & input,
+        /* A checkbox or a radio in a group keeps its own size */
+        & input:where(:not([type="checkbox"], [type="radio"])),
         input& {
+            padding: var(--el-padding) var(--el-padding-x);
+            min-width: var(--el-min-width);
+        }
+
+        & input:where(:not([type="checkbox"], [type="radio"])) {
+            @apply outline-none text-inherit w-full flex-1;
+            font-size: inherit;
+            line-height: inherit;
+
+            --el-input-icon-margin: calc((var(--el-icon-size) + var(--el-padding) * 2) * -1);
+            --el-input-icon-padding: calc(
+                var(--el-padding) + var(--el-icon-size) + var(--el-icon-gap)
+            );
+
+            /* Same as el-text, which is on the wrapper */
             &::placeholder {
                 color: var(
-                    --el-placeholder,
-                    color-mix(in oklab, var(--color-black) 40%, transparent)
+                    --el-color-placeholder,
+                    color-mix(in oklab, currentcolor 50%, transparent)
                 );
             }
         }
@@ -39,8 +48,19 @@
          * them with its padding, so clicking an icon focuses the input.
          */
         & .el-input-icon {
-            @apply relative shrink-0 leading-none pointer-events-none;
-            color: var(--el-icon);
+            @apply relative pointer-events-none;
+            margin-inline: var(--el-padding);
+            color: var(--el-color-icon);
+        }
+
+        & .el-input-icon + input {
+            margin-inline-start: var(--el-input-icon-margin);
+            padding-inline-start: var(--el-input-icon-padding);
+        }
+
+        & input:has(+ .el-input-icon) {
+            margin-inline-end: var(--el-input-icon-margin);
+            padding-inline-end: var(--el-input-icon-padding);
         }
 
         & > :is(.el-button, .el-tag, .el-select) {
@@ -50,145 +70,5 @@
                 margin-inline: 0 var(--el-addon-space);
             }
         }
-
-        &[data-size="2xs"],
-        &.el-size-2xs {
-            & input,
-            input& {
-                @apply px-2 py-1 min-w-6;
-            }
-
-            & .el-input-icon {
-                @apply size-4 p-px mx-1 text-sm;
-            }
-
-            & .el-input-icon + input {
-                @apply -ms-6 ps-6;
-            }
-
-            & input:has(+ .el-input-icon) {
-                @apply -me-6 pe-6;
-            }
-        }
-
-        &[data-size="xs"],
-        &.el-size-xs {
-            & input,
-            input& {
-                @apply px-2.5 py-1.5 min-w-7;
-            }
-
-            & .el-input-icon {
-                @apply size-4 mx-1.5 text-base;
-            }
-
-            & .el-input-icon + input {
-                @apply -ms-7 ps-7;
-            }
-
-            & input:has(+ .el-input-icon) {
-                @apply -me-7 pe-7;
-            }
-        }
-
-        &[data-size="sm"],
-        &.el-size-sm {
-            & input,
-            input& {
-                @apply px-2.5 py-1.5 min-w-8;
-            }
-
-            & .el-input-icon {
-                @apply size-5 p-0.5 mx-1.5 text-base;
-            }
-
-            & .el-input-icon + input {
-                @apply -ms-8 ps-7.5;
-            }
-
-            & input:has(+ .el-input-icon) {
-                @apply -me-8 pe-7.5;
-            }
-        }
-
-        &[data-size="md"],
-        &.el-size-md {
-            & input,
-            input& {
-                @apply px-3 py-2 min-w-9;
-            }
-
-            & .el-input-icon {
-                @apply size-5 p-0.5 mx-2 text-base;
-            }
-
-            & .el-input-icon + input {
-                @apply -ms-9 ps-8;
-            }
-
-            & input:has(+ .el-input-icon) {
-                @apply -me-9 pe-8;
-            }
-        }
-
-        &[data-size="lg"],
-        &.el-size-lg {
-            & input,
-            input& {
-                @apply px-3 py-2 min-w-9;
-            }
-
-            & .el-input-icon {
-                @apply size-6 p-0.5 mx-2 text-xl;
-            }
-
-            & .el-input-icon + input {
-                @apply -ms-10 ps-9;
-            }
-
-            & input:has(+ .el-input-icon) {
-                @apply -me-10 pe-9;
-            }
-        }
-
-        &[data-size="xl"],
-        &.el-size-xl {
-            & input,
-            input& {
-                @apply px-3 py-2 min-w-9;
-            }
-
-            & .el-input-icon {
-                @apply size-7 p-0.5 mx-2 text-2xl;
-            }
-
-            & .el-input-icon + input {
-                @apply -ms-11 ps-10;
-            }
-
-            & input:has(+ .el-input-icon) {
-                @apply -me-11 pe-10;
-            }
-        }
-    }
-
-    .el-checkbox,
-    .el-radio {
-        @apply appearance-none p-0 inline-block align-bottom box-border shrink-0 text-black size-4 border shadow-sm border-black/20 transition-colors 
-            focus:ring-1
-            checked:border-transparent checked:bg-current checked:bg-cover checked:bg-center checked:bg-no-repeat;
-
-        height: 1em;
-        width: 1em;
-        margin-top: calc((1lh - 1em) / 2);
-        margin-bottom: calc((1lh - 1em) / 2);
-    }
-}
-
-@layer components {
-    .el-input-card {
-        @apply flex cursor-pointer items-start gap-3 p-3 relative
-        bg-white ring-1 ring-inset ring-gray-200 border-gray-200
-        hover:bg-gray-50 has-checked:ring-black has-checked:border-black;
     }
 }

@@ -75,7 +75,7 @@ export default function IndexPage() {
                 <div className="flex items-baseline gap-2">
                     <h1 className="font-bold">Blade Kit</h1>
                     <span className="text-sm text-gray-500">
-                        {components.length} React components
+                        {components.length} React examples
                     </span>
                 </div>
 
@@ -466,6 +466,47 @@ export default function IndexPage() {
                                 </Button>
                             </Tag>
                         </div>
+                    </DemoCell>
+
+                    <DemoCell title="Sizes" href={url("sizes")}>
+                        {["sm", "md", "lg"].map((size) => (
+                            <div key={size} className="flex items-start gap-2">
+                                <Button size={size} className="rounded-md">
+                                    <ButtonContent>Button</ButtonContent>
+                                </Button>
+                                <Tag size={size} color="white" className="rounded-md">
+                                    <TagContent>Tag</TagContent>
+                                </Tag>
+                                <Input
+                                    size={size}
+                                    className="w-24 rounded-md"
+                                    placeholder="Input"
+                                    aria-label={`${size} input`}
+                                />
+                            </div>
+                        ))}
+                    </DemoCell>
+
+                    <DemoCell title="Colors" href={url("colors")}>
+                        {["sky", "emerald", "rose"].map((color) => (
+                            <div
+                                key={color}
+                                className="flex *:first:rounded-l-md *:last:rounded-r-md"
+                            >
+                                <Button color={color}>
+                                    <ButtonContent>Button</ButtonContent>
+                                </Button>
+                                <Tag color={color} size="md">
+                                    <TagContent>Tag</TagContent>
+                                </Tag>
+                                <Input
+                                    color={color}
+                                    className="w-24"
+                                    placeholder="Input"
+                                    aria-label={`${color} input`}
+                                />
+                            </div>
+                        ))}
                     </DemoCell>
                 </div>
             </div>

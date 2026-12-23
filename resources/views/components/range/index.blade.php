@@ -1,6 +1,6 @@
 @props(['color' => 'black'])
 
-<div {{ $attributes->class(['el-range']) }} x-data="{
+<div {{ $attributes->class(['el-range el-color']) }} x-data="{
     value: 0,
     get min() {
         return parseInt(this.input.min || 0);

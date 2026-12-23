@@ -23,7 +23,7 @@ if (model.value === undefined) {
 <template>
     <input
         v-model="model"
-        class="el-input el-text el-bg el-ring el-border"
+        class="el-input el-color el-size el-text el-bg el-ring el-border el-shadow"
         :data-color="color"
         :data-variant="variant"
         :data-size="size"

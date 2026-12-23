@@ -1,10 +1,17 @@
-@layer components {
-    /* One @supports for the whole file, see shared.css */
+@layer components.parts {
+    /* One @supports for the whole file, see tokens/color.css */
     @supports (color: color-mix(in lab, red, red)) {
         .el-button {
             @apply shrink-0 relative align-middle inline-flex items-center transition-colors cursor-pointer
                 disabled:cursor-not-allowed disabled:opacity-50
                 select-none;
+
+            /*
+             * The padding is the same on every side, so a button with only an icon is square.
+             * A part that needs more room adds its own, like the content does.
+             */
+            padding: var(--el-padding);
+            min-width: var(--el-min-width);
 
             /* The input is invisible, so the label shows the browser focus ring for it */
             label&:has(> input:focus-visible) {
@@ -66,234 +73,39 @@
             }
 
             & .el-button-icon {
-                @apply relative shrink-0 leading-none;
-            }
-
-            /*
-             * The padding is the same on every side, so a button with only an icon is square.
-             * A part that needs more room adds its own, like the content does.
-             */
-            &[data-size="2xs"],
-            &.el-size-2xs {
-                @apply p-1 min-w-6;
-
-                & .el-button-icon {
-                    @apply size-4 p-px text-sm;
-                }
-            }
-
-            &[data-size="xs"],
-            &.el-size-xs {
-                @apply p-1.5 min-w-7;
-
-                & .el-button-icon {
-                    @apply size-4 text-base;
-                }
-            }
-
-            &[data-size="sm"],
-            &.el-size-sm {
-                @apply p-1.5 min-w-8;
-
-                & .el-button-icon {
-                    @apply size-5 p-0.5 text-base;
-                }
-            }
-
-            &[data-size="md"],
-            &.el-size-md {
-                @apply p-2 min-w-9;
-
-                & .el-button-icon {
-                    @apply size-5 p-0.5 text-base;
-                }
-            }
-
-            &[data-size="lg"],
-            &.el-size-lg {
-                @apply p-2 min-w-9;
-
-                & .el-button-icon {
-                    @apply size-6 p-0.5 text-xl;
-                }
-            }
-
-            &[data-size="xl"],
-            &.el-size-xl {
-                @apply p-2 min-w-9;
-
-                & .el-button-icon {
-                    @apply size-7 p-0.5 text-2xl;
-                }
+                @apply relative;
             }
 
             @media (hover: hover) {
                 &:hover {
                     --el-lift: 6px;
-                    background-color: var(--el-hover-bg, var(--el-bg));
-                    color: var(--el-hover-fg, var(--el-fg));
+                    background-color: var(--el-color-hover-bg, var(--el-color-bg));
+                    color: var(--el-color-hover-fg, var(--el-color-fg));
                 }
             }
 
-            &[data-color-checked="white"] {
-                --el-checked-bg: var(--color-white);
-                --el-checked-fg: var(--color-black);
-                --el-checked-accent: var(--color-gray-200);
-            }
+            /* Checked, it has no hover color, and an edge in the color of its background */
+            &:where([data-color-checked]:has(:checked)) {
+                --el-color-hover-bg: initial;
+                --el-color-hover-fg: initial;
 
-            &[data-color-checked="black"] {
-                --el-checked-bg: var(--color-black);
-                --el-checked-fg: var(--color-white);
-                --el-checked-accent: var(--color-black);
-            }
-
-            &[data-color-checked="black"]:where([data-variant-checked="elevated"]) {
-                --el-checked-bg: color-mix(in oklab, var(--color-black) 70%, var(--color-white));
-            }
-
-            &[data-color-checked="gray"] {
-                --el-checked-bg: var(--color-gray-100);
-                --el-checked-fg: var(--color-gray-600);
-                --el-checked-accent: var(--color-gray-100);
-            }
-
-            &[data-color-checked="gray"]:where([data-variant-checked="light"]) {
-                --el-checked-bg: color-mix(in oklab, var(--color-gray-400) 20%, transparent);
-                --el-checked-fg: var(--color-gray-800);
-                --el-checked-accent: var(--el-checked-bg);
-            }
-
-            &[data-color-checked="sky"] {
-                --el-checked-bg: var(--color-sky-500);
-                --el-checked-fg: var(--color-white);
-                --el-checked-600: var(--color-sky-600);
-                --el-checked-800: var(--color-sky-800);
-                --el-checked-accent: var(--color-sky-500);
-            }
-
-            &[data-color-checked="sky"]:where([data-variant-checked="light"]) {
-                --el-checked-bg: color-mix(in oklab, var(--color-sky-400) 20%, transparent);
-                --el-checked-fg: var(--color-sky-800);
-                --el-checked-accent: var(--el-checked-bg);
-            }
-
-            &[data-color-checked="emerald"] {
-                --el-checked-bg: var(--color-emerald-500);
-                --el-checked-fg: var(--color-white);
-                --el-checked-600: var(--color-emerald-600);
-                --el-checked-800: var(--color-emerald-800);
-                --el-checked-accent: var(--color-emerald-500);
-            }
-
-            &[data-color-checked="emerald"]:where([data-variant-checked="light"]) {
-                --el-checked-bg: color-mix(in oklab, var(--color-emerald-400) 20%, transparent);
-                --el-checked-fg: var(--color-emerald-800);
-                --el-checked-accent: var(--el-checked-bg);
-            }
-
-            &[data-color-checked="rose"] {
-                --el-checked-bg: var(--color-rose-500);
-                --el-checked-fg: var(--color-white);
-                --el-checked-600: var(--color-rose-600);
-                --el-checked-800: var(--color-rose-800);
-                --el-checked-accent: var(--color-rose-500);
-            }
-
-            &[data-color-checked="rose"]:where([data-variant-checked="light"]) {
-                --el-checked-bg: color-mix(in oklab, var(--color-rose-400) 20%, transparent);
-                --el-checked-fg: var(--color-rose-800);
-                --el-checked-accent: var(--el-checked-bg);
-            }
-
-            &[data-color-checked="purple"] {
-                --el-checked-bg: var(--color-purple-500);
-                --el-checked-fg: var(--color-white);
-                --el-checked-600: var(--color-purple-600);
-                --el-checked-800: var(--color-purple-800);
-                --el-checked-accent: var(--color-purple-500);
-            }
-
-            &[data-color-checked="purple"]:where([data-variant-checked="light"]) {
-                --el-checked-bg: color-mix(in oklab, var(--color-purple-400) 20%, transparent);
-                --el-checked-fg: var(--color-purple-800);
-                --el-checked-accent: var(--el-checked-bg);
-            }
-
-            &[data-color-checked="yellow"] {
-                --el-checked-bg: var(--color-yellow-500);
-                --el-checked-fg: var(--color-white);
-                --el-checked-600: var(--color-yellow-600);
-                --el-checked-800: var(--color-yellow-800);
-                --el-checked-accent: color-mix(in oklab, var(--color-yellow-400) 20%, transparent);
-            }
-
-            &[data-color-checked="yellow"]:where([data-variant-checked="light"]) {
-                --el-checked-bg: color-mix(in oklab, var(--color-yellow-400) 20%, transparent);
-                --el-checked-fg: var(--color-yellow-800);
-                --el-checked-accent: var(--el-checked-bg);
-            }
-
-            &[data-color-checked="amber"] {
-                --el-checked-bg: var(--color-amber-500);
-                --el-checked-fg: var(--color-white);
-                --el-checked-600: var(--color-amber-600);
-                --el-checked-800: var(--color-amber-800);
-                --el-checked-accent: color-mix(in oklab, var(--color-amber-400) 20%, transparent);
-            }
-
-            &[data-color-checked="amber"]:where([data-variant-checked="light"]) {
-                --el-checked-bg: color-mix(in oklab, var(--color-amber-400) 20%, transparent);
-                --el-checked-fg: var(--color-amber-800);
-                --el-checked-accent: var(--el-checked-bg);
-            }
-
-            &[data-color-checked]:has(:checked) {
-                background-color: var(--el-checked-bg);
-                color: var(--el-checked-fg);
-                --tw-ring-color: var(--el-checked-accent);
-                border-color: var(--el-checked-accent);
-
-                &:where([data-variant="elevated"], .el-variant-elevated):not(
-                        [data-variant-checked="elevated"]
-                    ) {
-                    @apply bg-none shadow-none;
+                &:where(:not([data-color-checked="white"], [data-variant-checked="elevated"])) {
+                    --el-color-ring: var(--el-color-bg, transparent);
                 }
 
-                /* The recipe itself lives in .el-bg, only its colors change here */
-                &[data-variant-checked="elevated"] {
-                    --el-shade: color-mix(in oklab, var(--el-checked-600) 85%, transparent);
-                    --el-shadow: color-mix(in oklab, var(--el-checked-600) 45%, transparent);
-                    --el-glint: initial;
-                    --tw-ring-color: color-mix(
-                        in oklab,
-                        var(--el-checked-600),
-                        var(--el-checked-800) 25%
-                    );
+                &:where(:not([data-color-checked="white"])) {
+                    --el-color-border: var(--el-color-bg, transparent);
 
-                    &[data-color-checked="black"] {
-                        --el-shade: color-mix(in oklab, var(--color-black) 50%, transparent);
-                        --el-shadow: color-mix(in oklab, var(--color-black) 30%, transparent);
-                        --el-glint: 16%;
-                        --tw-ring-color: var(--color-black);
-                    }
-
-                    &[data-color-checked="white"],
-                    &[data-color-checked="gray"] {
-                        --el-shade: initial;
-                        --el-shadow: initial;
-                        --el-glint: 90%;
-                        --tw-ring-color: color-mix(in oklab, var(--color-black) 11%, transparent);
+                    /* This background is translucent: over itself, its color would show as a darker edge */
+                    @variant el-light {
+                        --el-color-ring: transparent;
+                        --el-color-border: transparent;
                     }
                 }
             }
 
-            &:where(
-                :is([data-variant="elevated"], .el-variant-elevated):not(
-                    [data-color-checked]:not([data-variant-checked="elevated"]):has(:checked)
-                ),
-                [data-color-checked][data-variant-checked="elevated"]:has(:checked)
-            ) {
-                @apply ring-1 ring-inset transition duration-150 motion-reduce:transition-none;
+            @variant el-elevated {
+                @apply transition duration-150 motion-reduce:transition-none;
 
                 &:active:not(:disabled, [data-loading], .el-loading) {
                     background-image: linear-gradient(

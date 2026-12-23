@@ -1,3 +1,3 @@
 @blaze()
 
-<span {{ $attributes->class(['el-button-icon']) }}>{{ $slot }}</span>
+<span {{ $attributes->class(['el-button-icon el-icon']) }}>{{ $slot }}</span>

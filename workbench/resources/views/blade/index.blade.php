@@ -3,7 +3,7 @@
     <header class="flex items-center justify-between gap-3 border-b border-gray-200 px-4 py-3">
         <div class="flex items-baseline gap-2">
             <h1 class="font-bold">Blade Kit</h1>
-            <span class="text-sm text-gray-500">{{ count($demoComponents) }} components</span>
+            <span class="text-sm text-gray-500">{{ count($demoComponents) }} examples</span>
         </div>
 
         <div class="flex rounded-lg bg-gray-200/70 p-1 text-sm *:rounded-md">
@@ -286,6 +286,35 @@
                         </x-kit::button>
                     </x-kit::tag>
                 </div>
+            </x-demo.cell>
+
+            <x-demo.cell title="Sizes" :href="route('blade.show', 'sizes')">
+                @foreach (['sm', 'md', 'lg'] as $size)
+                    <div class="flex items-start gap-2">
+                        <x-kit::button :size="$size" class="rounded-md">
+                            <x-kit::button.content>Button</x-kit::button.content>
+                        </x-kit::button>
+                        <x-kit::tag :size="$size" color="white" class="rounded-md">
+                            <x-kit::tag.content>Tag</x-kit::tag.content>
+                        </x-kit::tag>
+                        <x-kit::input.base :size="$size" color="white" class="w-24 rounded-md" placeholder="Input"
+                            aria-label="{{ $size }} input" />
+                    </div>
+                @endforeach
+            </x-demo.cell>
+
+            <x-demo.cell title="Colors" :href="route('blade.show', 'colors')">
+                @foreach (['sky', 'emerald', 'rose'] as $color)
+                    <div class="flex *:first:rounded-l-md *:last:rounded-r-md">
+                        <x-kit::button :color="$color">
+                            <x-kit::button.content>Button</x-kit::button.content>
+                        </x-kit::button>
+                        <x-kit::tag :color="$color" size="md">
+                            <x-kit::tag.content>Tag</x-kit::tag.content>
+                        </x-kit::tag>
+                        <x-kit::input.base :color="$color" class="w-24" placeholder="Input" aria-label="{{ $color }} input" />
+                    </div>
+                @endforeach
             </x-demo.cell>
 
         </div>

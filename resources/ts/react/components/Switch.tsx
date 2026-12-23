@@ -8,7 +8,7 @@ export default function Switch({ color = "emerald", className, ...props }: Switc
         <input
             role={type === "checkbox" ? "switch" : undefined}
             {...props}
-            className={clsx("el-switch", className)}
+            className={clsx("el-switch el-color", className)}
             data-color={color}
             type={type}
         />

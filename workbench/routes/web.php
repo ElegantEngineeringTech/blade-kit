@@ -24,12 +24,14 @@ $components = [
     'alert' => 'Alert',
     'badge' => 'Badge',
     'tag' => 'Tag',
+    'sizes' => 'Sizes',
+    'colors' => 'Colors',
 ];
 
 View::share('demoComponents', $components);
 
 /**
- * Every value of the shared color and variant props (see resources/css/components/shared.css),
+ * Every value of the shared color and variant props (see resources/css/tokens/color.css),
  * used by the pages to showcase each combination in an x-demo.matrix.
  */
 View::share('demoColors', ['white', 'black', 'gray', 'sky', 'emerald', 'rose', 'purple', 'yellow', 'amber', 'glass', 'transparent']);

@@ -30,7 +30,7 @@
 @endphp
 
 {{-- blade-formatter-disable --}}
-<{{ $tag }} {{ $attributes->class(['el-button el-text el-bg el-ring el-border el-shadow']) }}
+<{{ $tag }} {{ $attributes->class(['el-button el-color el-size el-text el-bg el-ring el-border el-shadow']) }}
     data-size="{{ $size }}" data-color="{{ $color }}" data-variant="{{ $variant }}" @if($colorChecked) data-color-checked="{{ $colorChecked }}" data-variant-checked="{{ $variantChecked }}" @endif
     @disabled($disabled) @if ($type) type="{{ $type }}" @endif
     @if (is_string($download)) download="{{ $download }}" @elseif($download) download @endif>

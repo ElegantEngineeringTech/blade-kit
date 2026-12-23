@@ -1,0 +1,17 @@
+/*
+ * A tag, button or select directly in an input or an alert has the same space beside it as
+ * above and below it: half of what it is smaller by. The input and the alert place it with
+ * --el-addon-space.
+ */
+@layer components.parts {
+    .el-input,
+    .el-alert {
+        --el-group-height: var(--el-height);
+    }
+
+    :is(.el-input, .el-alert) > :is(.el-button, .el-tag, .el-select) {
+        --el-addon-space: calc(
+            max(0, var(--el-group-height) - var(--el-height)) / 2 * var(--spacing)
+        );
+    }
+}

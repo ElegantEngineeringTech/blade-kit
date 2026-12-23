@@ -1,5 +1,0 @@
-@layer components {
-    .el-checkbox {
-        @apply checked:bg-checkbox rounded;
-    }
-}

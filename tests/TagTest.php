@@ -13,9 +13,9 @@ it('renders its parts in the order they are written', function () {
         ->toStartWith('<span class="el-tag ')
         ->toContain('data-size="2xs" data-color="sky" data-variant="solid"')
         ->toContain(
-            '<span class="el-tag-icon">L</span>'
+            '<span class="el-tag-icon el-icon">L</span>'
             .'<span class="el-tag-content truncate">Paid</span>'
-            .'<span class="el-tag-icon opacity-50">R</span>'
+            .'<span class="el-tag-icon el-icon opacity-50">R</span>'
         );
 });
 

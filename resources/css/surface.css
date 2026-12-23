@@ -1,0 +1,87 @@
+/*
+ * One class for each thing to paint, with the variables of el-color and el-size.
+ * None of them should name a size, and only the ring needs to know a color.
+ */
+@layer components.surface {
+    /* One @supports for the whole file, see tokens/color.css */
+    @supports (color: color-mix(in lab, red, red)) {
+        .el-bg {
+            background-color: var(--el-color-bg);
+
+            /*
+             * Light comes from above: a glint just inside the 1px ring, then a face deepening
+             * to --el-color-shade. The gradient is translucent so background-color shows through
+             * and can transition.
+             */
+            @variant el-elevated {
+                --el-bg-image: linear-gradient(
+                    color-mix(in oklab, var(--color-white) var(--el-glint, 25%), transparent) 2px,
+                    transparent 2px,
+                    var(--el-color-shade, color-mix(in oklab, var(--color-black) 4%, transparent))
+                );
+
+                background-image: var(--el-bg-image);
+            }
+        }
+
+        .el-text {
+            color: var(--el-color-fg);
+            font-size: var(--el-font-size);
+            line-height: var(--tw-leading, var(--el-line-height));
+
+            &::placeholder {
+                color: var(
+                    --el-color-placeholder,
+                    color-mix(in oklab, currentcolor 50%, transparent)
+                );
+            }
+        }
+
+        .el-icon {
+            @apply shrink-0 leading-none;
+            width: var(--el-icon-size);
+            height: var(--el-icon-size);
+            padding: var(--el-icon-padding);
+            font-size: var(--el-icon-font-size);
+        }
+
+        .el-ring {
+            --tw-ring-color: var(--el-color-ring);
+
+            /*
+             * White has no edge of its own on a white page. It keeps its ring while checked,
+             * unless it is elevated.
+             */
+            &:where([data-color="white"]:not([data-variant="elevated"])) {
+                @apply ring-1 ring-inset;
+            }
+
+            @variant el-elevated {
+                @apply ring-1 ring-inset;
+            }
+        }
+
+        .el-border {
+            border-color: var(--el-color-border);
+        }
+
+        .el-shadow {
+            --tw-shadow-color: var(--el-color-shadow);
+
+            /* A contact shadow and a softer one, further away as --el-lift grows */
+            @variant el-elevated {
+                --tw-inset-shadow: inset 0 0 #0000;
+                --tw-shadow:
+                    0 1px 2px color-mix(in oklab, var(--color-black) 12%, transparent),
+                    0 var(--el-lift, 4px) calc(var(--el-lift, 4px) * 2) -3px
+                        var(
+                            --tw-shadow-color,
+                            color-mix(in oklab, var(--color-black) 12%, transparent)
+                        );
+                box-shadow:
+                    var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+                    var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+            }
+        }
+    }
+}

@@ -27,6 +27,8 @@ export const components: DemoComponent[] = [
     { slug: "alert", name: "Alert", page: () => import("./pages/AlertPage.vue") },
     { slug: "badge", name: "Badge", page: () => import("./pages/BadgePage.vue") },
     { slug: "tag", name: "Tag", page: () => import("./pages/TagPage.vue") },
+    { slug: "sizes", name: "Sizes", page: () => import("./pages/SizesPage.vue") },
+    { slug: "colors", name: "Colors", page: () => import("./pages/ColorsPage.vue") },
 ];
 
 export function url(slug?: string): string {

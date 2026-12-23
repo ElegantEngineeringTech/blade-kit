@@ -1,0 +1,7 @@
+@layer components.parts {
+    .el-input-card {
+        @apply flex cursor-pointer items-start gap-3 p-3 relative
+        bg-white ring-1 ring-inset ring-gray-200 border-gray-200
+        hover:bg-gray-50 has-checked:ring-black has-checked:border-black;
+    }
+}

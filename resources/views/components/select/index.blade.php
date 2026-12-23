@@ -6,7 +6,7 @@
     'variant' => 'solid',
 ])
 
-<select {{ $attributes->class(['el-select el-text el-bg el-ring']) }} data-size="{{ $size }}" data-color="{{ $color }}" data-variant="{{ $variant }}"
+<select {{ $attributes->class(['el-select el-color el-size el-text el-bg el-ring el-border el-shadow']) }} data-size="{{ $size }}" data-color="{{ $color }}" data-variant="{{ $variant }}"
     @disabled($disabled) @required($required)>
     {{ $slot }}
 </select>

@@ -1,42 +1,29 @@
-@layer components {
+@layer components.parts {
     .el-select {
-        @apply select-none bg-select bg-no-repeat appearance-none inline-block;
-        background-size: var(--el-select-icon-size, 1.5rem);
-        background-position: var(--el-select-icon-position, right 0.5rem center);
+        @apply select-none bg-no-repeat appearance-none inline-block;
+        padding: var(--el-padding) var(--el-padding-x);
+        min-width: var(--el-min-width);
+        min-height: calc(var(--el-height) * var(--spacing));
 
-        &[data-size="2xs"] {
-            @apply min-h-4 pl-2 pr-6 py-1 min-w-5;
-            --el-select-icon-size: 1rem;
-            --el-select-icon-position: right 0.25rem center;
-        }
+        /*
+         * The arrow is a background, with the same space on both of its sides. An image can't
+         * follow the color of the text, so --el-select-icon is a white one where the text is white.
+         */
+        background-image: var(--el-select-icon, var(--background-image-select));
+        --el-select-icon-size: var(--el-caret-size, 1.5rem);
+        --el-select-icon-position: right var(--el-caret-space, 0.5rem) center;
+        padding-right: calc(var(--el-caret-size) + var(--el-caret-space) * 2);
+        background-size: var(--el-select-icon-size);
+        background-position: var(--el-select-icon-position);
 
-        &[data-size="xs"] {
-            @apply min-h-6 pl-2.5 pr-8 py-1.5 min-w-7;
-            --el-select-icon-size: 1rem;
-        }
-
-        &[data-size="sm"] {
-            @apply min-h-8 pl-2.5 pr-10 py-1.5 min-w-8;
-        }
-
-        &[data-size="md"] {
-            @apply min-h-9 pl-3 pr-10 py-2 min-w-9;
-        }
-
-        &[data-size="lg"] {
-            @apply min-h-10 pl-3 pr-10 py-2 min-w-9;
-        }
-        &[data-size="xl"] {
-            @apply min-h-11 pl-3 pr-10 py-2 min-w-9;
-        }
-
-        &:where([data-variant="elevated"], .el-variant-elevated) {
-            @apply ring-1 ring-inset;
-            background-image: var(--background-image-select), var(--el-bg-image);
+        /* The arrow goes over the gradient of the background */
+        @variant el-elevated {
+            background-image:
+                var(--el-select-icon, var(--background-image-select)), var(--el-bg-image);
             background-size:
-                var(--el-select-icon-size, 1.5rem),
+                var(--el-select-icon-size),
                 100% 100%;
-            background-position: var(--el-select-icon-position, right 0.5rem center), center;
+            background-position: var(--el-select-icon-position), center;
         }
     }
 }

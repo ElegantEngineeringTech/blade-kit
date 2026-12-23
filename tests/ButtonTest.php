@@ -13,9 +13,9 @@ it('renders its parts in the order they are written', function () {
         ->toStartWith('<button class="el-button ')
         ->toContain('type="button"')
         ->toContain(
-            '<span class="el-button-icon">L</span>'
+            '<span class="el-button-icon el-icon">L</span>'
             .'<span class="el-button-content truncate">Save</span>'
-            .'<span class="el-button-icon ml-auto">R</span>'
+            .'<span class="el-button-icon el-icon ml-auto">R</span>'
         );
 });
 

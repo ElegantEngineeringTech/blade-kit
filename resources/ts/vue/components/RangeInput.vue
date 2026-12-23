@@ -72,7 +72,7 @@ function onInput(event: Event) {
 <template>
     <input
         ref="input"
-        class="el-range-input"
+        class="el-range-input el-color"
         type="range"
         :min="min"
         :max="max"

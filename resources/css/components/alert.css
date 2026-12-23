@@ -1,11 +1,8 @@
-@layer components {
+@layer components.parts {
     .el-alert {
         @apply flex items-start;
+        --el-alert-padding: var(--el-padding);
         padding: var(--el-alert-padding);
-
-        &:where([data-variant="elevated"], .el-variant-elevated) {
-            @apply ring-1 ring-inset;
-        }
 
         & a:not(.el-button) {
             @apply underline;
@@ -14,10 +11,6 @@
         /* Text needs a bit more room on its sides than the even padding of the alert */
         & .el-alert-content {
             @apply min-w-0 grow px-1;
-        }
-
-        & .el-alert-icon {
-            @apply shrink-0 leading-none;
         }
 
         /* Level with the first line, without making the alert taller */
@@ -32,60 +25,6 @@
 
             &:last-child {
                 margin-inline-end: var(--el-addon-margin);
-            }
-        }
-
-        &[data-size="2xs"],
-        &.el-size-2xs {
-            --el-alert-padding: --spacing(1);
-
-            & .el-alert-icon {
-                @apply size-4 p-px text-sm;
-            }
-        }
-
-        &[data-size="xs"],
-        &.el-size-xs {
-            --el-alert-padding: --spacing(1.5);
-
-            & .el-alert-icon {
-                @apply size-4 text-base;
-            }
-        }
-
-        &[data-size="sm"],
-        &.el-size-sm {
-            --el-alert-padding: --spacing(1.5);
-
-            & .el-alert-icon {
-                @apply size-5 p-0.5 text-base;
-            }
-        }
-
-        &[data-size="md"],
-        &.el-size-md {
-            --el-alert-padding: --spacing(2);
-
-            & .el-alert-icon {
-                @apply size-5 p-0.5 text-base;
-            }
-        }
-
-        &[data-size="lg"],
-        &.el-size-lg {
-            --el-alert-padding: --spacing(2);
-
-            & .el-alert-icon {
-                @apply size-6 p-0.5 text-xl;
-            }
-        }
-
-        &[data-size="xl"],
-        &.el-size-xl {
-            --el-alert-padding: --spacing(2);
-
-            & .el-alert-icon {
-                @apply size-7 p-0.5 text-2xl;
             }
         }
     }

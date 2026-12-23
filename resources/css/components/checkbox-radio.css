@@ -1,0 +1,21 @@
+@layer components.parts {
+    .el-checkbox,
+    .el-radio {
+        @apply appearance-none p-0 inline-block align-bottom box-border shrink-0 text-black size-4 border shadow-sm border-black/20 transition-colors
+            focus:ring-1
+            checked:border-transparent checked:bg-current checked:bg-cover checked:bg-center checked:bg-no-repeat;
+
+        height: 1em;
+        width: 1em;
+        margin-top: calc((1lh - 1em) / 2);
+        margin-bottom: calc((1lh - 1em) / 2);
+    }
+
+    .el-checkbox {
+        @apply checked:bg-checkbox rounded;
+    }
+
+    .el-radio {
+        @apply checked:bg-radio rounded-full;
+    }
+}

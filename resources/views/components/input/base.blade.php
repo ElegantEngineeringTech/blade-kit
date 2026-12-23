@@ -7,5 +7,5 @@
     'disabled' => false,
 ])
 
-<input {{ $attributes->class(['el-input el-text el-bg el-ring el-border']) }} data-color="{{ $color }}"
+<input {{ $attributes->class(['el-input el-color el-size el-text el-bg el-ring el-border el-shadow']) }} data-color="{{ $color }}"
     data-variant="{{ $variant }}" data-size="{{ $size }}" @disabled($disabled) />

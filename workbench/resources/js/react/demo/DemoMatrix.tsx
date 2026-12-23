@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import type { ReactNode } from "react";
 
-/** Every value of the shared color and variant props (see resources/css/components/shared.css). */
+/** Every value of the shared color and variant props (see resources/css/tokens/color.css). */
 const allColors = [
     "white",
     "black",

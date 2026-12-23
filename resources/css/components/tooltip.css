@@ -1,4 +1,4 @@
-@layer components {
+@layer components.parts {
     .el-tooltip {
         @apply bg-gray-700 text-white text-sm rounded-sm py-1 px-2 shadow text-center;
     }

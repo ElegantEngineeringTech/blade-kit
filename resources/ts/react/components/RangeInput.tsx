@@ -83,7 +83,7 @@ export default function RangeInput({
         <input
             {...props}
             ref={setInput}
-            className={clsx("el-range-input", className)}
+            className={clsx("el-range-input el-color", className)}
             type="range"
             min={min}
             max={max}

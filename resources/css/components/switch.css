@@ -1,4 +1,4 @@
-@layer components {
+@layer components.parts {
     .el-switch {
         @apply appearance-none cursor-pointer inline-block border-0 w-10 relative rounded-xl align-bottom flex-none
                 disabled:cursor-not-allowed disabled:opacity-50
@@ -16,7 +16,7 @@
         }
 
         &:checked::before {
-            background-color: var(--el-switch-checked);
+            background-color: var(--el-color-accent);
         }
 
         &::after {
@@ -48,34 +48,6 @@
 
         &.rounded-lg::after {
             @apply rounded-md;
-        }
-
-        &[data-color="white"] {
-            --el-switch-checked: var(--color-white);
-        }
-        &[data-color="black"] {
-            --el-switch-checked: var(--color-black);
-        }
-        &[data-color="gray"] {
-            --el-switch-checked: var(--color-gray-500);
-        }
-        &[data-color="emerald"] {
-            --el-switch-checked: var(--color-emerald-500);
-        }
-        &[data-color="sky"] {
-            --el-switch-checked: var(--color-sky-500);
-        }
-        &[data-color="rose"] {
-            --el-switch-checked: var(--color-rose-500);
-        }
-        &[data-color="purple"] {
-            --el-switch-checked: var(--color-purple-500);
-        }
-        &[data-color="yellow"] {
-            --el-switch-checked: var(--color-yellow-500);
-        }
-        &[data-color="amber"] {
-            --el-switch-checked: var(--color-amber-500);
         }
     }
 }

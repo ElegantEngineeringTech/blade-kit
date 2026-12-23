@@ -1,5 +1,0 @@
-@layer components {
-    .el-radio {
-        @apply checked:bg-radio rounded-full;
-    }
-}

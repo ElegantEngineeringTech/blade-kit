@@ -1,10 +1,11 @@
-@layer components {
+@layer components.parts {
     .el-textarea {
         @apply block;
+        padding: var(--el-padding) var(--el-padding-x);
+        min-width: var(--el-min-width);
 
         /* Raised edge only: a gradient would make a text field read as a button */
-        &:where([data-variant="elevated"], .el-variant-elevated) {
-            @apply ring-1 ring-inset;
+        @variant el-elevated {
             background-image: none;
         }
 

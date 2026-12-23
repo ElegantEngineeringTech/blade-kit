@@ -5,7 +5,7 @@ withDefaults(
         columns?: string[];
     }>(),
     {
-        /** Every value of the shared color and variant props (see resources/css/components/shared.css). */
+        /** Every value of the shared color and variant props (see resources/css/tokens/color.css). */
         colors: () => [
             "white",
             "black",

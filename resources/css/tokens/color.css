@@ -1,0 +1,257 @@
+/*
+ * el-color: turns data-color and data-variant into variables.
+ *
+ * Tailwind splits every color-mix() on a theme color into a fallback rule and an
+ * @supports rule. Asking for support once keeps each rule in one piece.
+ *
+ * Every selector starts with .el-color so browsers only try them on kit elements.
+ */
+@layer components.tokens {
+    @supports (color: color-mix(in lab, red, red)) {
+        /* Unset first, or a component would take the colors of the one it is in */
+        .el-color {
+            --el-color-400: initial;
+            --el-color-500: initial;
+            --el-color-600: initial;
+            --el-color-800: initial;
+            --el-color-accent: initial;
+            --el-color-bg: initial;
+            --el-color-fg: initial;
+            --el-color-placeholder: initial;
+            --el-color-ring: initial;
+            --el-color-border: initial;
+            --el-color-shadow: initial;
+            --el-color-hover-bg: initial;
+            --el-color-hover-fg: initial;
+            --el-color-icon: initial;
+            --el-color-shade: initial;
+            --el-glint: initial;
+            --el-lift: initial;
+            --el-select-icon: initial;
+        }
+
+        /*
+         * The shades of each color. The rules below do the rest, so a new color only needs
+         * these four. The checked color is the more specific one, so it wins while checked.
+         */
+        .el-color:where([data-color="sky"]),
+        .el-color[data-color-checked="sky"]:has(:checked) {
+            --el-color-400: var(--color-sky-400);
+            --el-color-500: var(--color-sky-500);
+            --el-color-600: var(--color-sky-600);
+            --el-color-800: var(--color-sky-800);
+        }
+
+        .el-color:where([data-color="emerald"]),
+        .el-color[data-color-checked="emerald"]:has(:checked) {
+            --el-color-400: var(--color-emerald-400);
+            --el-color-500: var(--color-emerald-500);
+            --el-color-600: var(--color-emerald-600);
+            --el-color-800: var(--color-emerald-800);
+        }
+
+        .el-color:where([data-color="rose"]),
+        .el-color[data-color-checked="rose"]:has(:checked) {
+            --el-color-400: var(--color-rose-400);
+            --el-color-500: var(--color-rose-500);
+            --el-color-600: var(--color-rose-600);
+            --el-color-800: var(--color-rose-800);
+        }
+
+        .el-color:where([data-color="purple"]),
+        .el-color[data-color-checked="purple"]:has(:checked) {
+            --el-color-400: var(--color-purple-400);
+            --el-color-500: var(--color-purple-500);
+            --el-color-600: var(--color-purple-600);
+            --el-color-800: var(--color-purple-800);
+        }
+
+        .el-color:where([data-color="yellow"]),
+        .el-color[data-color-checked="yellow"]:has(:checked) {
+            --el-color-400: var(--color-yellow-400);
+            --el-color-500: var(--color-yellow-500);
+            --el-color-600: var(--color-yellow-600);
+            --el-color-800: var(--color-yellow-800);
+        }
+
+        .el-color:where([data-color="amber"]),
+        .el-color[data-color-checked="amber"]:has(:checked) {
+            --el-color-400: var(--color-amber-400);
+            --el-color-500: var(--color-amber-500);
+            --el-color-600: var(--color-amber-600);
+            --el-color-800: var(--color-amber-800);
+        }
+
+        .el-color:where([data-color]:not([data-color=""]), [data-color-checked]:has(:checked)) {
+            --el-color-accent: var(--el-color-500);
+            --el-color-bg: var(--el-color-500);
+            --el-color-fg: var(--color-white);
+            --el-color-placeholder: color-mix(in oklab, var(--color-white) 60%, transparent);
+            --el-color-ring: var(--el-color-600);
+            --el-color-border: var(--el-color-600);
+            --el-color-shadow: color-mix(in oklab, var(--el-color-600) 30%, transparent);
+            --el-color-hover-bg: var(--el-color-600);
+            --el-color-hover-fg: var(--color-white);
+            --el-color-icon: var(--el-color-placeholder);
+            --el-select-icon: var(--background-image-select-white);
+
+            @variant el-light {
+                --el-color-bg: color-mix(in oklab, var(--el-color-400) 20%, transparent);
+                --el-color-fg: var(--el-color-800);
+                --el-color-placeholder: color-mix(in oklab, var(--el-color-800) 40%, transparent);
+                --el-color-ring: color-mix(in oklab, var(--el-color-800) 10%, transparent);
+                --el-color-border: var(--el-color-500);
+                --el-color-hover-bg: color-mix(in oklab, var(--el-color-400) 40%, transparent);
+                --el-color-hover-fg: var(--el-color-800);
+                --el-select-icon: initial;
+            }
+
+            @variant el-elevated {
+                --el-color-ring: color-mix(in oklab, var(--el-color-600), var(--el-color-800) 25%);
+                --el-color-shadow: color-mix(in oklab, var(--el-color-600) 45%, transparent);
+                /* Stops short of 600, or the face would match its own shade and go flat */
+                --el-color-hover-bg: color-mix(
+                    in oklab,
+                    var(--el-color-500),
+                    var(--el-color-600) 45%
+                );
+                --el-color-shade: color-mix(in oklab, var(--el-color-600) 85%, transparent);
+            }
+        }
+
+        /*
+         * These don't follow the rules above, so they set every variable themselves. Each is
+         * the color of the element while unchecked, or its checked color while checked.
+         */
+        .el-color:where(
+            [data-color="white"]:not([data-color-checked]:has(:checked)),
+            [data-color-checked="white"]:has(:checked)
+        ) {
+            --el-color-accent: var(--color-white);
+            --el-color-bg: var(--color-white);
+            --el-color-fg: var(--color-black);
+            --el-color-placeholder: initial;
+            --el-color-ring: var(--color-gray-200);
+            --el-color-border: var(--color-gray-200);
+            --el-color-shadow: initial;
+            --el-color-hover-bg: var(--color-gray-100);
+            --el-color-hover-fg: var(--color-black);
+            --el-color-icon: var(--color-gray-400);
+            --el-select-icon: initial;
+
+            @variant el-elevated {
+                --el-color-ring: color-mix(in oklab, var(--color-black) 11%, transparent);
+                --el-color-hover-bg: var(--color-gray-50);
+                --el-color-shade: initial;
+                --el-glint: 90%;
+            }
+        }
+
+        .el-color:where(
+            [data-color="black"]:not([data-color-checked]:has(:checked)),
+            [data-color-checked="black"]:has(:checked)
+        ) {
+            --el-color-accent: var(--color-black);
+            --el-color-bg: var(--color-black);
+            --el-color-fg: var(--color-white);
+            --el-color-placeholder: color-mix(in oklab, var(--color-white) 60%, transparent);
+            --el-color-ring: var(--color-black);
+            --el-color-border: var(--color-black);
+            --el-color-shadow: initial;
+            --el-color-hover-bg: var(--color-gray-700);
+            --el-color-hover-fg: var(--color-white);
+            --el-color-icon: var(--el-color-placeholder);
+            --el-select-icon: var(--background-image-select-white);
+
+            @variant el-elevated {
+                --el-color-bg: color-mix(in oklab, var(--color-black) 70%, var(--color-white));
+                --el-color-shadow: color-mix(in oklab, var(--color-black) 30%, transparent);
+                --el-color-hover-bg: color-mix(
+                    in oklab,
+                    var(--color-black) 64%,
+                    var(--color-white)
+                );
+                --el-color-shade: color-mix(in oklab, var(--color-black) 50%, transparent);
+                --el-glint: 16%;
+
+                /* Text fields have no gradient, so match its middle tone instead of its top */
+                &:where(.el-input, .el-textarea) {
+                    --el-color-bg: color-mix(in oklab, var(--color-black) 78%, var(--color-white));
+                }
+            }
+        }
+
+        .el-color:where(
+            [data-color="gray"]:not([data-color-checked]:has(:checked)),
+            [data-color-checked="gray"]:has(:checked)
+        ) {
+            --el-color-accent: var(--color-gray-500);
+            --el-color-bg: var(--color-gray-100);
+            --el-color-fg: var(--color-gray-600);
+            --el-color-placeholder: initial;
+            --el-color-ring: var(--color-gray-200);
+            --el-color-border: var(--color-gray-200);
+            --el-color-shadow: initial;
+            --el-color-hover-bg: var(--color-gray-200);
+            --el-color-hover-fg: var(--color-gray-900);
+            --el-color-icon: color-mix(in oklab, var(--color-gray-600) 60%, transparent);
+            --el-select-icon: initial;
+
+            @variant el-light {
+                --el-color-bg: color-mix(in oklab, var(--color-gray-400) 20%, transparent);
+                --el-color-fg: var(--color-gray-800);
+                --el-color-ring: var(--color-gray-100);
+                --el-color-border: var(--color-gray-100);
+                --el-color-hover-bg: color-mix(in oklab, var(--color-gray-400) 40%, transparent);
+                --el-color-hover-fg: var(--color-gray-800);
+                --el-color-icon: color-mix(in oklab, var(--color-gray-800) 40%, transparent);
+            }
+
+            @variant el-elevated {
+                --el-color-ring: color-mix(in oklab, var(--color-black) 11%, transparent);
+                --el-color-hover-bg: color-mix(
+                    in oklab,
+                    var(--color-gray-100),
+                    var(--color-gray-200)
+                );
+                --el-color-shade: initial;
+                --el-glint: 90%;
+            }
+        }
+
+        .el-color:where(
+            [data-color="glass"]:not([data-color-checked]:has(:checked)),
+            [data-color-checked="glass"]:has(:checked)
+        ) {
+            --el-color-bg: initial;
+            --el-color-fg: initial;
+            --el-color-placeholder: initial;
+            --el-color-ring: var(--color-white);
+            --el-color-border: var(--color-white);
+            --el-color-shadow: initial;
+            --el-color-hover-bg: initial;
+            --el-color-hover-fg: initial;
+            --el-color-icon: color-mix(in oklab, var(--color-white) 60%, transparent);
+            --el-color-shade: initial;
+            --el-select-icon: initial;
+        }
+
+        .el-color:where(
+            [data-color="transparent"]:not([data-color-checked]:has(:checked)),
+            [data-color-checked="transparent"]:has(:checked)
+        ) {
+            --el-color-bg: transparent;
+            --el-color-fg: inherit;
+            --el-color-placeholder: initial;
+            --el-color-ring: transparent;
+            --el-color-border: transparent;
+            --el-color-shadow: initial;
+            --el-color-hover-bg: initial;
+            --el-color-hover-fg: initial;
+            --el-color-icon: inherit;
+            --el-color-shade: transparent;
+            --el-glint: 0%;
+            --el-select-icon: inherit;
+        }
+    }
+}

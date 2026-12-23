@@ -15,7 +15,7 @@ withDefaults(
 
 <template>
     <div
-        class="el-input el-text el-bg el-border el-ring"
+        class="el-input el-color el-size el-text el-bg el-ring el-border el-shadow"
         :data-size="size"
         :data-color="color"
         :data-variant="variant"

@@ -1,0 +1,168 @@
+/*
+ * el-size: turns data-size into variables.
+ *
+ * Each size is a utility, so a class can change the size of a component, at a breakpoint
+ * too: md:el-size-lg. It sets every variable, or it would leave some of the size it replaces.
+ *
+ * --el-height is in spacing units (9 is 36px). It is the height a component gets from its
+ * text and padding, not a height it is given.
+ */
+@utility el-size-2xs {
+    --el-height: 6;
+    --el-min-width: --spacing(6);
+    --el-padding: --spacing(1);
+    --el-padding-x: --spacing(2);
+    --el-font-size: var(--text-xs);
+    --el-line-height: var(--text-xs--line-height);
+    --el-icon-size: --spacing(4);
+    --el-icon-padding: 1px;
+    --el-icon-font-size: var(--text-sm);
+    --el-icon-gap: --spacing(1);
+    --el-caret-size: --spacing(4);
+    --el-caret-space: --spacing(1);
+}
+
+@utility el-size-xs {
+    --el-height: 7;
+    --el-min-width: --spacing(7);
+    --el-padding: --spacing(1.5);
+    --el-padding-x: --spacing(2.5);
+    --el-font-size: var(--text-xs);
+    --el-line-height: var(--text-xs--line-height);
+    --el-icon-size: --spacing(4);
+    --el-icon-padding: 0px;
+    --el-icon-font-size: var(--text-base);
+    --el-icon-gap: --spacing(1.5);
+    --el-caret-size: --spacing(4);
+    --el-caret-space: --spacing(2);
+}
+
+@utility el-size-sm {
+    --el-height: 8;
+    --el-min-width: --spacing(8);
+    --el-padding: --spacing(1.5);
+    --el-padding-x: --spacing(2.5);
+    --el-font-size: var(--text-sm);
+    --el-line-height: var(--text-sm--line-height);
+    --el-icon-size: --spacing(5);
+    --el-icon-padding: --spacing(0.5);
+    --el-icon-font-size: var(--text-base);
+    --el-icon-gap: --spacing(1);
+    --el-caret-size: --spacing(6);
+    --el-caret-space: --spacing(2);
+}
+
+@utility el-size-md {
+    --el-height: 9;
+    --el-min-width: --spacing(9);
+    --el-padding: --spacing(2);
+    --el-padding-x: --spacing(3);
+    --el-font-size: var(--text-sm);
+    --el-line-height: var(--text-sm--line-height);
+    --el-icon-size: --spacing(5);
+    --el-icon-padding: --spacing(0.5);
+    --el-icon-font-size: var(--text-base);
+    --el-icon-gap: --spacing(1);
+    --el-caret-size: --spacing(6);
+    --el-caret-space: --spacing(2);
+}
+
+@utility el-size-lg {
+    --el-height: 10;
+    --el-min-width: --spacing(9);
+    --el-padding: --spacing(2);
+    --el-padding-x: --spacing(3);
+    --el-font-size: var(--text-base);
+    --el-line-height: var(--text-base--line-height);
+    --el-icon-size: --spacing(6);
+    --el-icon-padding: --spacing(0.5);
+    --el-icon-font-size: var(--text-xl);
+    --el-icon-gap: --spacing(1);
+    --el-caret-size: --spacing(6);
+    --el-caret-space: --spacing(2);
+}
+
+@utility el-size-xl {
+    --el-height: 11;
+    --el-min-width: --spacing(9);
+    --el-padding: --spacing(2);
+    --el-padding-x: --spacing(3);
+    --el-font-size: var(--text-lg);
+    --el-line-height: var(--text-lg--line-height);
+    --el-icon-size: --spacing(7);
+    --el-icon-padding: --spacing(0.5);
+    --el-icon-font-size: var(--text-2xl);
+    --el-icon-gap: --spacing(1);
+    --el-caret-size: --spacing(6);
+    --el-caret-space: --spacing(2);
+}
+
+/* Only a text size from here */
+@utility el-size-2xl {
+    --el-font-size: var(--text-xl);
+    --el-line-height: var(--text-xl--line-height);
+}
+
+@utility el-size-3xl {
+    --el-font-size: var(--text-2xl);
+    --el-line-height: var(--leading-normal);
+}
+
+@utility el-size-4xl {
+    --el-font-size: var(--text-3xl);
+    --el-line-height: var(--leading-normal);
+}
+
+@layer components.tokens {
+    .el-size {
+        /* Unset first, or a component would take the size of the one it is in */
+        --el-height: initial;
+        --el-min-width: initial;
+        --el-padding: initial;
+        --el-padding-x: initial;
+        --el-font-size: initial;
+        --el-line-height: initial;
+        --el-icon-size: initial;
+        --el-icon-padding: initial;
+        --el-icon-font-size: initial;
+        --el-icon-gap: initial;
+        --el-caret-size: initial;
+        --el-caret-space: initial;
+
+        &:where([data-size="2xs"]) {
+            @apply el-size-2xs;
+        }
+
+        &:where([data-size="xs"]) {
+            @apply el-size-xs;
+        }
+
+        &:where([data-size="sm"]) {
+            @apply el-size-sm;
+        }
+
+        &:where([data-size="md"]) {
+            @apply el-size-md;
+        }
+
+        &:where([data-size="lg"]) {
+            @apply el-size-lg;
+        }
+
+        &:where([data-size="xl"]) {
+            @apply el-size-xl;
+        }
+
+        &:where([data-size="2xl"]) {
+            @apply el-size-2xl;
+        }
+
+        &:where([data-size="3xl"]) {
+            @apply el-size-3xl;
+        }
+
+        &:where([data-size="4xl"]) {
+            @apply el-size-4xl;
+        }
+    }
+}

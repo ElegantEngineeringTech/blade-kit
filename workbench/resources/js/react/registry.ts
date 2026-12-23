@@ -27,6 +27,8 @@ export const components: DemoComponent[] = [
     { slug: "alert", name: "Alert", page: lazy(() => import("./pages/AlertPage")) },
     { slug: "badge", name: "Badge", page: lazy(() => import("./pages/BadgePage")) },
     { slug: "tag", name: "Tag", page: lazy(() => import("./pages/TagPage")) },
+    { slug: "sizes", name: "Sizes", page: lazy(() => import("./pages/SizesPage")) },
+    { slug: "colors", name: "Colors", page: lazy(() => import("./pages/ColorsPage")) },
 ];
 
 export function url(slug?: string): string {

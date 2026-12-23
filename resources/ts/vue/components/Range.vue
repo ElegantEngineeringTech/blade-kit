@@ -42,7 +42,7 @@ defineSlots<{
 </script>
 
 <template>
-    <div class="el-range" :data-color="color">
+    <div class="el-range el-color" :data-color="color">
         <slot :value="value" :progress="progress" />
     </div>
 </template>

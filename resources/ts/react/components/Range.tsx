@@ -53,7 +53,7 @@ export default function Range({
 
     return (
         <RangeContext value={{ value, setValue, min, max, step, setBounds, progress, ticks }}>
-            <div {...props} className={clsx("el-range", className)} data-color={color}>
+            <div {...props} className={clsx("el-range el-color", className)} data-color={color}>
                 {renderSlot(children, { value, progress })}
             </div>
         </RangeContext>

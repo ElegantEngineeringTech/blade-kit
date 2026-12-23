@@ -14,7 +14,7 @@ it('renders what is around the input in the order it is written', function () {
         ->toStartWith('<div class="el-input ')
         ->toContain('rounded-md" data-size="sm" data-color="white" data-variant="solid"')
         // No wrapper: the css needs the icons right next to the input
-        ->toMatch('/<\/span><span class="el-input-icon opacity-50"> ?L ?<\/span><input type="number" \/><span class="el-input-icon"> ?R ?<\/span><\/div>$/');
+        ->toMatch('/<\/span><span class="el-input-icon el-icon opacity-50"> ?L ?<\/span><input type="number" \/><span class="el-input-icon el-icon"> ?R ?<\/span><\/div>$/');
 });
 
 it('renders a bare input', function () {
