@@ -1,58 +1,53 @@
 @layer components.parts {
-    .el-select {
-        /* A select on its own, or the one in a group */
-        select&,
-        & > select {
-            @apply select-none bg-no-repeat appearance-none inline-block;
-            padding: var(--el-padding) var(--el-padding-x);
-            min-width: var(--el-min-width);
-            min-height: calc(var(--el-height) * var(--spacing));
-
-            /*
-             * The arrow is a background, with the same space on both of its sides. An image can't
-             * follow the color of the text, so --el-select-icon is a white one where the text is white.
-             */
-            background-image: var(--el-select-icon, var(--background-image-select));
-            --el-select-icon-size: var(--el-caret-size, 1.5rem);
-            --el-select-icon-position: right var(--el-caret-space, 0.5rem) center;
-            padding-right: calc(var(--el-caret-size) + var(--el-caret-space) * 2);
-            background-size: var(--el-select-icon-size);
-            background-position: var(--el-select-icon-position);
-
-            /* The arrow goes over the gradient of the background. In a group, the group has it. */
-            @variant el-elevated {
-                background-image:
-                    var(--el-select-icon, var(--background-image-select)), var(--el-bg-image);
-                background-size:
-                    var(--el-select-icon-size),
-                    100% 100%;
-                background-position: var(--el-select-icon-position), center;
-            }
-        }
+    /* A select on its own, or the one in a group */
+    select.el-select,
+    .el-select > select {
+        @apply select-none bg-no-repeat appearance-none inline-block;
+        padding: var(--el-padding) var(--el-padding-x);
+        min-width: var(--el-min-width);
+        min-height: calc(var(--el-height) * var(--spacing));
 
         /*
-         * The icon and the select share one cell: the select fills the group and makes room for
-         * the icon with its padding, so clicking the icon opens the select.
+         * The arrow is a background, with the same space on both of its sides. An image can't
+         * follow the color of the text, so --el-select-icon is a white one where the text is white.
          */
-        &:not(select) {
-            @apply inline-grid grid-cols-[minmax(0,1fr)];
+        background-image: var(--el-select-icon, var(--background-image-select));
+        --el-select-icon-size: var(--el-caret-size, 1.5rem);
+        --el-select-icon-position: right var(--el-caret-space, 0.5rem) center;
+        padding-right: calc(var(--el-caret-size) + var(--el-caret-space) * 2);
+        background-size: var(--el-select-icon-size);
+        background-position: var(--el-select-icon-position);
 
-            /* The inner select has no outline, so the group shows the browser focus ring for it */
-            &:has(:focus-visible) {
-                outline: auto 1px;
-                outline-color: -webkit-focus-ring-color;
-            }
+        /* The arrow goes over the gradient of the background. In a group, the group has it. */
+        @variant el-elevated {
+            background-image:
+                var(--el-select-icon, var(--background-image-select)), var(--el-bg-image);
+            background-size:
+                var(--el-select-icon-size),
+                100% 100%;
+            background-position: var(--el-select-icon-position), center;
+        }
+    }
+
+    /*
+     * The icon and the select share one cell: the select fills the group and makes room for
+     * the icon with its padding, so clicking the icon opens the select.
+     */
+    .el-select:not(select) {
+        @apply inline-grid grid-cols-1;
+
+        & > * {
+            grid-area: 1 / 1;
         }
 
+        /* The focus ring is the one of the select, so it needs the corners of the group */
         & > select {
-            @apply outline-none text-inherit w-full;
-            grid-area: 1 / 1;
-            font-size: inherit;
-            line-height: inherit;
+            @apply w-full rounded-[inherit];
         }
 
         /* The list of some browsers is white behind a transparent select, even with a white text */
-        & > select :is(option, optgroup) {
+        & option,
+        & optgroup {
             background-color: var(--el-color-bg);
         }
 
@@ -62,13 +57,12 @@
          */
         & > .el-select-icon {
             @apply order-1 pointer-events-none self-center;
-            grid-area: 1 / 1;
             justify-self: left;
             margin-inline: var(--el-padding);
             color: var(--el-color-icon);
         }
 
-        &:has(> .el-select-icon) > select {
+        & > .el-select-icon + select {
             padding-left: calc(var(--el-padding) + var(--el-icon-size) + var(--el-icon-gap));
         }
     }
