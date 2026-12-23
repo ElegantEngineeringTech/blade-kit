@@ -34,7 +34,10 @@
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan-deprecation-rules": "^2.0",
         "phpstan/phpstan-phpunit": "^2.0",
-        "livewire/blaze": "^1.0.12"
+        "livewire/blaze": "^1.0.21"
+    },
+    "conflict": {
+        "livewire/blaze": "<1.0.21"
     },
     "autoload": {
         "psr-4": {

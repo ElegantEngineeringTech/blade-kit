@@ -40,6 +40,21 @@ Put two icons in the new `x-kit::button.copy.icon` / `ButtonCopyIcon`. The secon
 - The copy button has a `data-copied` attribute while `copied`, to style anything else in it.
 - Icons in `button.icon` / `ButtonIcon` still work as before, without an animation.
 
+### Faster with Blaze
+
+When [Blaze](https://github.com/livewire/blaze) is installed, a button, a tag, a select or a field error now renders about 10 times faster. Buttons, tags, selects, form controls and their parts are almost free when their props aren't dynamic.
+
+**If you use Blaze, update it to 1.0.21 or later, and run `php artisan view:clear` after updating.** Until you clear the views, these components are missing from the pages Laravel has already compiled, or throw an error.
+
+There are a few limits with Blaze:
+
+- For an Alpine event named like a Blade directive, use `x-on:`, not `@`: `x-on:selected="..."`, not `@selected="..."`. The same goes for `error`, `checked`, `disabled`, `required`, `empty`, `once`, `session`...
+- Pass the value of an enum, not the enum itself, to an attribute that isn't a prop: `:value="$status->value"`.
+- With a Livewire component inside a button or a tag in a loop, put `wire:key` on an element around the button or the tag.
+- Your own Blade components can't read the props of a button, a tag or a select with `@aware`, unless they use Blaze too.
+
+The components that often contain Livewire components, like `x-kit::field`, `x-kit::alert` or `x-kit::popover`, still render without Blaze, so `wire:key` works on them.
+
 ## v4.0.0
 
 ### Buttons are now composed from parts

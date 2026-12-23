@@ -1,8 +1,5 @@
-{{--
-    Not compiled with Blaze on purpose, only its parts are (button.icon, button.content...).
-    Compiled, it would hide wire:key from the Livewire components nested in its slot,
-    and hide its props from the children reading them with "aware".
---}}
+@blaze(fold: true, unsafe: ['wire:target'])
+
 @props([
     'tag' => 'button',
     'type' => null,

@@ -1,4 +1,4 @@
-@blaze()
+@blaze(fold: true, safe: ['color'])
 
 @props([
     'size' => 'md',

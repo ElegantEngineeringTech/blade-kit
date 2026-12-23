@@ -1,3 +1,5 @@
+@blaze()
+
 @props(['error'])
 
 @error($error)

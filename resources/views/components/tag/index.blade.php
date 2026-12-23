@@ -1,3 +1,5 @@
+@blaze(fold: true, safe: ['color'])
+
 @props([
     'tag' => 'span',
     'size' => '2xs',
