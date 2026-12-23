@@ -2,8 +2,10 @@
 import { computed, ref } from "vue";
 import {
     Button,
+    ButtonContent,
     Checkbox,
     Field,
+    FieldContent,
     FieldError,
     FieldHelp,
     FieldInline,
@@ -14,6 +16,7 @@ import {
     Select,
     Switch,
     Textarea,
+    Tooltip,
 } from "@/vue/index";
 import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
@@ -29,11 +32,12 @@ const message = ref("");
 <template>
     <DemoPage
         title="Field"
-        description="Layout helpers for form controls: a label, the control, help text and an error message, stacked or inline."
-        :tags="['Field', 'FieldInline', 'FieldLabel', 'FieldHelp', 'FieldError']"
+        description="Lays out a form control with its label, help text and error message, stacked or inline. Compose the parts you need, in the order you want."
+        :tags="['Field', 'FieldInline', 'FieldContent', 'FieldLabel', 'FieldHelp', 'FieldError']"
     >
         <DemoSection title="Label" description="for links the label to the control.">
-            <Field label="Full name" for="field-name" class="w-full max-w-sm">
+            <Field class="w-full max-w-sm">
+                <FieldLabel for="field-name">Full name</FieldLabel>
                 <Input
                     id="field-name"
                     class="rounded-md ring-1 ring-inset"
@@ -43,18 +47,13 @@ const message = ref("");
         </DemoSection>
 
         <DemoSection title="Help text">
-            <Field
-                label="Username"
-                for="field-username"
-                help="Letters, numbers and underscores only."
-                class="w-full max-w-sm"
-            >
-                <InputGroup class="items-center rounded-md ring-1 ring-inset">
-                    <template #start>
-                        <span class="pl-3 text-gray-500">@</span>
-                    </template>
+            <Field class="w-full max-w-sm">
+                <FieldLabel for="field-username">Username</FieldLabel>
+                <InputGroup class="rounded-md ring-1 ring-inset">
+                    <span class="pl-3 text-gray-500">@</span>
                     <input id="field-username" type="text" class="pl-1" placeholder="jane_doe" />
                 </InputGroup>
+                <FieldHelp>Letters, numbers and underscores only.</FieldHelp>
             </Field>
         </DemoSection>
 
@@ -63,7 +62,8 @@ const message = ref("");
             description="error takes a message, or an array of messages and shows the first. Nothing renders without one."
         >
             <div class="grid w-full items-start gap-6 sm:grid-cols-2">
-                <Field label="Email" for="field-email" error="This email address is already taken.">
+                <Field>
+                    <FieldLabel for="field-email">Email</FieldLabel>
                     <Input
                         id="field-email"
                         type="email"
@@ -71,20 +71,21 @@ const message = ref("");
                         class="rounded-md ring-1 ring-inset ring-rose-500 outline-rose-500"
                         default-value="jane@example.com"
                     />
+                    <FieldError error="This email address is already taken." />
                 </Field>
 
-                <Field
-                    label="Password"
-                    for="field-password"
-                    help="At least 8 characters."
-                    :error="['The password must contain at least one number.', 'Too common.']"
-                >
+                <Field>
+                    <FieldLabel for="field-password">Password</FieldLabel>
                     <Input
                         id="field-password"
                         type="password"
                         aria-invalid="true"
                         class="rounded-md ring-1 ring-inset ring-rose-500 outline-rose-500"
                         default-value="password"
+                    />
+                    <FieldHelp>At least 8 characters.</FieldHelp>
+                    <FieldError
+                        :error="['The password must contain at least one number.', 'Too common.']"
                     />
                 </Field>
             </div>
@@ -94,9 +95,10 @@ const message = ref("");
             title="Live validation"
             description="Bind error to a computed: the message appears and disappears as you type."
         >
-            <Field label="Email" for="field-live-email" :error="emailError" class="w-full max-w-sm">
+            <Field class="w-full max-w-sm">
+                <FieldLabel for="field-live-email">Email</FieldLabel>
                 <InputGroup
-                    class="items-center rounded-md ring-1 ring-inset"
+                    class="rounded-md ring-1 ring-inset"
                     :class="emailError ? 'ring-rose-500' : 'ring-emerald-500'"
                 >
                     <InputIcon>
@@ -111,64 +113,69 @@ const message = ref("");
                         :aria-invalid="!!emailError"
                     />
                 </InputGroup>
+                <FieldError :error="emailError" />
             </Field>
         </DemoSection>
 
         <DemoSection
-            title="Slots"
-            description="label, help and error slots take rich content, such as links (underlined automatically)."
+            title="Rich content"
+            description="Every part takes any content, such as links (underlined automatically)."
         >
-            <Field for="field-slots" class="w-full max-w-sm">
-                <template #label>
+            <Field class="w-full max-w-sm">
+                <FieldLabel for="field-rich-content">
                     Website <span class="font-normal text-gray-500">(optional)</span>
-                </template>
+                </FieldLabel>
                 <Input
-                    id="field-slots"
+                    id="field-rich-content"
                     class="rounded-md ring-1 ring-inset ring-rose-500 outline-rose-500"
                     default-value="htp://example"
                 />
-                <template #help> Shown on your <a href="#slots">public profile</a>. </template>
-                <template #error>
-                    This URL looks wrong. <a href="#slots">See accepted formats</a>.
-                </template>
+                <FieldHelp>Shown on your <a href="#rich-content">public profile</a>.</FieldHelp>
+                <FieldError>
+                    This URL looks wrong. <a href="#rich-content">See accepted formats</a>.
+                </FieldError>
             </Field>
         </DemoSection>
 
-        <DemoSection title="Tooltip" description="tooltip adds a hover tooltip on the whole field.">
-            <Field
-                label="API key"
-                for="field-api-key"
-                tooltip="Generated in your account settings"
-                class="w-full max-w-sm"
-            >
-                <Input
-                    id="field-api-key"
-                    color="gray"
-                    readonly
-                    class="rounded-md font-mono"
-                    default-value="sk_live_••••••••4242"
-                />
-            </Field>
+        <DemoSection
+            title="Tooltip"
+            description="Wrap the field in a Tooltip to get a tooltip on the whole field."
+        >
+            <Tooltip>
+                <template #default="{ trigger }">
+                    <Field v-bind="trigger" class="w-full max-w-sm">
+                        <FieldLabel for="field-api-key">API key</FieldLabel>
+                        <Input
+                            id="field-api-key"
+                            color="gray"
+                            readonly
+                            class="rounded-md font-mono"
+                            default-value="sk_live_••••••••4242"
+                        />
+                    </Field>
+                </template>
+                <template #tooltip>Generated in your account settings</template>
+            </Tooltip>
         </DemoSection>
 
         <DemoSection
             title="Inline"
-            description="FieldInline puts label, help and error on the left and the control on the right."
+            description="FieldContent groups the label, help and error beside the control. Write the control first to put it on the left."
         >
             <div class="flex w-full max-w-lg flex-col gap-4">
-                <FieldInline
-                    label="Public profile"
-                    help="Anyone can see your name and avatar."
-                    for="field-public"
-                >
+                <FieldInline>
+                    <FieldContent>
+                        <FieldLabel for="field-public">Public profile</FieldLabel>
+                        <FieldHelp>Anyone can see your name and avatar.</FieldHelp>
+                    </FieldContent>
                     <Switch id="field-public" default-checked />
                 </FieldInline>
 
-                <FieldInline
-                    label="Language"
-                    help="Used for emails and the interface."
-                    for="field-language"
-                >
+                <FieldInline>
+                    <FieldContent>
+                        <FieldLabel for="field-language">Language</FieldLabel>
+                        <FieldHelp>Used for emails and the interface.</FieldHelp>
+                    </FieldContent>
                     <Select
                         id="field-language"
                         default-value="English"
@@ -184,7 +191,7 @@ const message = ref("");
 
         <DemoSection
             title="Building blocks"
-            description="Use FieldLabel, FieldHelp and FieldError on their own for custom layouts."
+            description="Every part also works on its own, for custom layouts."
         >
             <div class="flex flex-col gap-2">
                 <FieldLabel for="field-blocks">FieldLabel</FieldLabel>
@@ -195,7 +202,8 @@ const message = ref("");
 
         <DemoSection title="Form" description="Everything together.">
             <form class="grid w-full max-w-xl gap-5 sm:grid-cols-2" @submit.prevent>
-                <Field label="First name" for="form-first-name">
+                <Field>
+                    <FieldLabel for="form-first-name">First name</FieldLabel>
                     <Input
                         id="form-first-name"
                         class="rounded-md ring-1 ring-inset"
@@ -203,7 +211,8 @@ const message = ref("");
                     />
                 </Field>
 
-                <Field label="Last name" for="form-last-name">
+                <Field>
+                    <FieldLabel for="form-last-name">Last name</FieldLabel>
                     <Input
                         id="form-last-name"
                         class="rounded-md ring-1 ring-inset"
@@ -211,21 +220,19 @@ const message = ref("");
                     />
                 </Field>
 
-                <Field
-                    label="Email"
-                    for="form-email"
-                    error="Please enter a valid email address."
-                    class="sm:col-span-2"
-                >
-                    <InputGroup class="items-center rounded-md ring-1 ring-inset ring-rose-500">
+                <Field class="sm:col-span-2">
+                    <FieldLabel for="form-email">Email</FieldLabel>
+                    <InputGroup class="rounded-md ring-1 ring-inset ring-rose-500">
                         <InputIcon>
                             <iconify-icon icon="lucide:mail"></iconify-icon>
                         </InputIcon>
                         <input id="form-email" type="email" value="jane@" aria-invalid="true" />
                     </InputGroup>
+                    <FieldError error="Please enter a valid email address." />
                 </Field>
 
-                <Field label="Country" for="form-country">
+                <Field>
+                    <FieldLabel for="form-country">Country</FieldLabel>
                     <Select
                         id="form-country"
                         default-value="France"
@@ -237,7 +244,8 @@ const message = ref("");
                     </Select>
                 </Field>
 
-                <Field label="Postal code" for="form-postal-code">
+                <Field>
+                    <FieldLabel for="form-postal-code">Postal code</FieldLabel>
                     <Input
                         id="form-postal-code"
                         class="rounded-md ring-1 ring-inset"
@@ -245,7 +253,8 @@ const message = ref("");
                     />
                 </Field>
 
-                <Field label="Message" for="form-message" help="Optional." class="sm:col-span-2">
+                <Field class="sm:col-span-2">
+                    <FieldLabel for="form-message">Message</FieldLabel>
                     <Textarea
                         id="form-message"
                         v-model="message"
@@ -253,6 +262,7 @@ const message = ref("");
                         autosized
                         class="min-h-20 rounded-md ring-1 ring-inset"
                     />
+                    <FieldHelp>Optional.</FieldHelp>
                 </Field>
 
                 <label class="flex gap-2 text-sm sm:col-span-2">
@@ -261,8 +271,12 @@ const message = ref("");
                 </label>
 
                 <div class="flex justify-end gap-2 sm:col-span-2">
-                    <Button color="white" class="rounded-md ring-1 ring-inset">Cancel</Button>
-                    <Button type="submit" color="black" class="rounded-md">Save</Button>
+                    <Button color="white" class="rounded-md ring-1 ring-inset">
+                        <ButtonContent>Cancel</ButtonContent>
+                    </Button>
+                    <Button type="submit" color="black" class="rounded-md">
+                        <ButtonContent>Save</ButtonContent>
+                    </Button>
                 </div>
             </form>
         </DemoSection>

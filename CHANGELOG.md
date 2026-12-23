@@ -2,6 +2,292 @@
 
 All notable changes to `blade-kit` will be documented in this file.
 
+## v4.0.0
+
+### Buttons are now composed from parts
+
+Buttons no longer have slots. You put the parts you need inside, in the order you want, and the button handles the spacing in CSS.
+
+```blade
+<x-kit::button color="black" class="rounded-md">
+    <x-kit::button.icon>
+        <iconify-icon icon="lucide:download"></iconify-icon>
+    </x-kit::button.icon>
+    <x-kit::button.content>Download</x-kit::button.content>
+</x-kit::button>
+```
+
+| Blade                   | Vue and React   | What it is                                                                   |
+| ----------------------- | --------------- | ---------------------------------------------------------------------------- |
+| `x-kit::button.icon`    | `ButtonIcon`    | An icon, anywhere in the button                                              |
+| `x-kit::button.content` | `ButtonContent` | The label. Add `truncate` to cut a long one                                  |
+| `x-kit::button.badge`   | `ButtonBadge`   | A count, pinned to the icon or the button it is in. Hidden when `count` is 0 |
+| `x-kit::button.loader`  | `ButtonLoader`  | Optional text next to the spinner while loading                              |
+
+- A button with only an icon is square, at every size. It stays square with your own padding, like `p-3`.
+- `x-kit::tag` / `Tag`, or any other element, can go directly in a button. It is spaced like an icon, and a tag doesn't make the button taller.
+- With `truncate` on its content, a button or a tag shrinks to fit its parent. With a variant like `md:truncate`, add `shrink max-w-full` to the button or tag yourself.
+- Sizes and spacing are the same as before.
+- Buttons render about twice as fast in Blade, with fewer elements: the spinner is now pure CSS.
+
+### Fixed
+
+- Vue: a `ButtonCopy` with only an icon was not square.
+- Blade: `x-kit::accordion.button` ignored its `icon` slot.
+- Vue: the `type` of a `Tag` was ignored.
+- Input groups: icons overlapped the text in `2xs`, and on the right side in `xs`.
+- Alerts: the icon was too small and off-center in `xl`.
+- Input groups: icons were too small and off-center in `2xs`, `sm`, `lg` and `xl`, and further from the text in `sm` and `lg` than in the other sizes.
+
+### Migrating from v3
+
+**This is a breaking change for every button**, including the ones with only text: the label must be in `button.content`. Blade and Vue don't warn about the old slots, so search for them. In React, TypeScript reports the old props, but not a label without `ButtonContent`.
+
+```diff
+- <x-kit::button>Save</x-kit::button>
++ <x-kit::button>
++     <x-kit::button.content>Save</x-kit::button.content>
++ </x-kit::button>
+```
+
+| Before (Blade / Vue / React)                                        | After                                                                                       |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Text directly in the button, or `x-slot:content`                    | `button.content`                                                                            |
+| `x-slot:icon` / `#icon` / `icon`                                    | `button.icon`, before the content                                                           |
+| `x-slot:icon-right` / `#icon-right` / `iconRight`                   | `button.icon`, after the content                                                            |
+| `x-slot:input` / `#input` / `input`                                 | The input directly in the button, **and `tag="label"` on the button**                       |
+| `x-slot:loader` / `#loader` / `loader`                              | `button.loader`                                                                             |
+| `x-slot:before`, `x-slot:after` / `#before`, `#after`               | Directly in the button                                                                      |
+| `badge` prop                                                        | `button.badge` with `count`, in the icon or in the button                                   |
+| `offset` on buttons, `offset` / `unoffset` on tags                  | Remove it, icons always have the same spacing                                               |
+| `tooltip` on `x-kit::button`, `tooltip-checked` on `button.copy`    | `x-tooltip`, see [Tooltips](#blade-components-have-no-tooltip-prop)                         |
+| `x-kit::button.base`                                                | `x-kit::button`                                                                             |
+| `x-kit::button.icon` with the `icon` or `badge` props               | The icon and the badge directly inside it                                                   |
+| `x-slot:icon-checked` on `x-kit::button.copy`                       | Two icons in `button.icon`, with `x-show="!copied"` and `x-show="copied" x-cloak`           |
+| `#icon="{ copied }"` on `ButtonCopy` (Vue)                          | `v-slot="{ copied }"`, or `#default="{ copied }"` next to `#tooltip`                        |
+| `icon={(copied) => …}` on `ButtonCopy` (React)                      | `children`: `{({ copied }) => …}`                                                           |
+| `#icon-right="{ expanded }"` / `iconRight={…}` on `AccordionButton` | `v-slot="{ expanded }"` / `children`: `{({ expanded }) => …}`                               |
+| `.el-loader`, `.el-loader-spin` in your CSS                         | `.el-button-loader`; the spinner is the `::after` of the button, or the loader's `::before` |
+
+Three details can change how a button looks:
+
+- `button.content` is no longer a flex container. If you put several elements in it, add `flex` and a gap. If you stretch it with `grow`, add `text-start` to keep the label on the left.
+- The button has the same padding on every side, and `button.content` adds 4px (`px-1`) on its left and right. If you set your own `px-*` on a button with text, use 4px less: `px-6` becomes `px-5`.
+- The parts are already spaced. Remove margins and gaps you added between them yourself.
+
+To list the buttons left to migrate:
+
+```bash
+grep -rnE '<x-kit::(button|button\.copy|accordion\.button)([ >]|$)|<(Button|ButtonCopy|AccordionButton)([ >]|$)' resources
+```
+
+**Published views:** if you published the views, publish them again with `php artisan vendor:publish --tag="blade-kit-views" --force`, then reapply your changes, because `--force` overwrites them. Delete `button/base.blade.php` and `tag/base.blade.php`, which are no longer used.
+
+### Tags are composed from parts too
+
+```blade
+<x-kit::tag color="emerald" variant="light" class="rounded-full">
+    <x-kit::tag.icon>
+        <iconify-icon icon="lucide:circle-check"></iconify-icon>
+    </x-kit::tag.icon>
+    <x-kit::tag.content>Paid</x-kit::tag.content>
+</x-kit::tag>
+```
+
+It works like the button: `x-kit::tag.icon` / `TagIcon` and `x-kit::tag.content` / `TagContent`, in the order you want, with the label always in the content. A button directly in a tag sits flush against its edge.
+
+| Before (Blade / Vue / React)                      | After                                             |
+| ------------------------------------------------- | ------------------------------------------------- |
+| Text directly in the tag, or `x-slot:content`     | `tag.content`                                     |
+| `x-slot:icon` / `#icon` / `icon`                  | `tag.icon`, before the content                    |
+| `x-slot:icon-right` / `#icon-right` / `iconRight` | `tag.icon`, after the content                     |
+| `x-slot:button` / `#button` / `button`            | The button directly in the tag, after the content |
+| `truncate`                                        | `class="truncate"` on `tag.content`               |
+| `x-kit::tag.base`                                 | `x-kit::tag`                                      |
+| `x-kit::tag.icon` with the `icon` prop            | The icon directly inside it                       |
+| `.el-tag-button` in your CSS                      | `.el-tag > .el-button`                            |
+
+Like buttons, tags have the same padding on every side and `tag.content` adds 4px on its left and right: `px-3` on a tag with text becomes `px-2`. In Vue and React, tags no longer shrink in a tight row unless their content has `truncate`, as in Blade.
+
+### Accordions are composed from parts too
+
+```blade
+<x-kit::accordion>
+    <x-kit::accordion.button class="w-full font-semibold">
+        <x-kit::button.content>Shipping details</x-kit::button.content>
+    </x-kit::accordion.button>
+    <x-kit::accordion.content class="px-3 pb-3">
+        Orders ship within 2 business days.
+    </x-kit::accordion.content>
+</x-kit::accordion>
+```
+
+| Before (Blade / Vue / React)                            | After                                                                             |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `x-slot:button` / `#button` / `button`                  | `accordion.button`, or your own trigger, directly in the accordion                |
+| `button="Shipping details"`                             | `accordion.button` with `class="w-full font-semibold"` and a `button.content`     |
+| What is directly in the accordion                       | `accordion.content` / `AccordionContent`. **Outside of it, it is always visible** |
+| `#button="{ expanded, toggle, trigger }"` (Vue)         | `v-slot="{ expanded, toggle, trigger }"` on `Accordion`                           |
+| `button={({ expanded, toggle, trigger }) => …}` (React) | `children` of `Accordion`: `{({ expanded, toggle, trigger }) => …}`               |
+
+You can set padding directly on `accordion.content`: it goes on an inner element, so it is hidden with the rest while closed.
+
+To list the tags and accordions left to migrate:
+
+```bash
+grep -rnE '<x-kit::(tag|tag\.base|accordion)([ >]|$)|<(Tag|Accordion)([ >]|$)' resources
+```
+
+### Input groups are composed from parts too
+
+```blade
+<x-kit::input class="rounded-md">
+    <x-kit::input.icon>
+        <iconify-icon icon="lucide:search"></iconify-icon>
+    </x-kit::input.icon>
+    <input type="search" placeholder="Search" />
+    <x-kit::button size="sm" color="black" class="rounded">
+        <x-kit::button.content>Search</x-kit::button.content>
+    </x-kit::button>
+</x-kit::input>
+```
+
+Put your own `<input>` in `x-kit::input` / `InputGroup`, with icons, tags, buttons, selects or text before and after it. The group centers them, and a tag, button or select has the same space beside it as above and below it, whatever its size. Clicking an icon still focuses the input. `x-kit::input.base` / `Input` is unchanged.
+
+| Before (Blade / Vue / React)                                  | After                                                  |
+| ------------------------------------------------------------- | ------------------------------------------------------ |
+| `x-slot:start` / `#start` / `start`                           | Directly in the group, before the `<input>`            |
+| `x-slot:end` / `#end` / `end`                                 | Directly in the group, after the `<input>`             |
+| `x-slot:icon` / `#icon` / `icon`                              | `input.icon` / `InputIcon`, right before the `<input>` |
+| `x-slot:icon-right` / `#icon-right` / `iconRight`             | `input.icon` / `InputIcon`, right after the `<input>`  |
+| `v-model` or `default-value` on `InputGroup` (Vue)            | On your own `<input>`                                  |
+| `value`, `defaultValue` or `onChange` on `InputGroup` (React) | On your own `<input>`                                  |
+
+- **There is no built-in input anymore:** in Vue and React, an `InputGroup` without an `<input>` in it is an empty box.
+- Remove `items-center` from the group, and your own margins (`ml-1`, `mr-2`…) from the tags, buttons and selects in it: they would replace the automatic spacing.
+- If you relied on add-ons being as tall as the group, add `items-stretch` to it.
+
+To list the input groups to check:
+
+```bash
+grep -rnE '<(x-kit::input|InputGroup)([ >]|$)' resources
+```
+
+### Alerts are composed from parts too
+
+```blade
+<x-kit::alert color="rose" class="rounded-md">
+    <x-kit::alert.icon>
+        <iconify-icon icon="lucide:triangle-alert"></iconify-icon>
+    </x-kit::alert.icon>
+    <x-kit::alert.content>Payment failed. Please update your card.</x-kit::alert.content>
+    <x-kit::button size="xs" color="transparent" class="rounded-md" aria-label="Dismiss">
+        <x-kit::button.icon>
+            <iconify-icon icon="lucide:x"></iconify-icon>
+        </x-kit::button.icon>
+    </x-kit::button>
+</x-kit::alert>
+```
+
+It works like the button: `x-kit::alert.icon` / `AlertIcon` and `x-kit::alert.content` / `AlertContent`, which can hold anything, like a title, a text and actions. A tag, button or select directly in an alert has the same space beside it as above and below it, stays level with the first line, and doesn't make the alert taller.
+
+| Before (Blade / Vue / React)           | After                                                    |
+| -------------------------------------- | -------------------------------------------------------- |
+| `x-slot:icon` / `#icon` / `icon`       | `alert.icon` / `AlertIcon`, before the content           |
+| Text or elements directly in the alert | In `alert.content` / `AlertContent`, which already grows |
+
+- The alert has the same padding on every side, and `alert.content` adds 4px on its left and right: `px-5` on an alert becomes `px-4`.
+- There is no gap between what is directly in the alert anymore. Put several elements in one `alert.content`, with your own `flex` and `gap-*`.
+- Remove `items-center` from the alert, and your own margins (`-my-1`…) from the buttons directly in it.
+
+To list the alerts to check:
+
+```bash
+grep -rnE '<(x-kit::alert|Alert)([ >]|$)' resources
+```
+
+### Fields are composed from parts too
+
+```blade
+<x-kit::field>
+    <x-kit::field.label for="email">Email</x-kit::field.label>
+    <x-kit::input.base id="email" type="email" />
+    <x-kit::field.help>We never share it.</x-kit::field.help>
+    <x-kit::field.error error="email" />
+</x-kit::field>
+
+<x-kit::field.inline>
+    <x-kit::field.content>
+        <x-kit::field.label for="public">Public profile</x-kit::field.label>
+        <x-kit::field.help>Anyone can see your name.</x-kit::field.help>
+    </x-kit::field.content>
+    <x-kit::switch id="public" />
+</x-kit::field.inline>
+```
+
+`x-kit::field` / `Field` and `x-kit::field.inline` / `FieldInline` have no props or named slots anymore: they lay out what you put in them, in the order you write it. The label, help and error parts are unchanged. `x-kit::field.content` / `FieldContent` is new: it groups them beside the control in an inline field.
+
+| Before (Blade / Vue / React)                   | After                                                                   |
+| ---------------------------------------------- | ----------------------------------------------------------------------- |
+| `label` prop or slot                           | `field.label` / `FieldLabel`, before the control                        |
+| `for` / `for` / `htmlFor` on the field         | On `field.label` / `FieldLabel`                                         |
+| `help` prop or slot                            | `field.help` / `FieldHelp`, after the control                           |
+| `error` prop                                   | `error` on `field.error` / `FieldError`, after the help                 |
+| `#error` (Vue), `renderError` (React)          | The content of `FieldError`                                             |
+| `label`, `help` and `error` on an inline field | The same parts, in `field.content` / `FieldContent`, before the control |
+| `tooltip` (Blade)                              | `x-tooltip.raw="…"` on the field                                        |
+| `tooltip` (Vue and React)                      | The field in a `Tooltip`, with its `trigger` props on the field         |
+
+**In Blade and Vue, a leftover prop gives no error:** the label, help or error message is just not displayed. To list the fields to check:
+
+```bash
+grep -rnE '<(x-kit::field(\.inline)?|Field|FieldInline)([ >]|$)' resources
+```
+
+### Blade components have no `tooltip` prop
+
+The `tooltip` prop is gone from `x-kit::button`, `button.copy`, `tag`, `select`, `field` and `field.inline`. Put `x-tooltip` on the component instead. As before, it needs the [Alpine tooltip plugin](https://github.com/ryangjchandler/alpine-tooltip), and an `x-data` around it.
+
+```blade
+<x-kit::tag x-tooltip.raw="Since 2 days">
+    <x-kit::tag.content>Pending</x-kit::tag.content>
+</x-kit::tag>
+
+<x-kit::button.copy copy="secret" x-tooltip="{ content: copied ? 'Copied!' : 'Copy', hideOnClick: false }">
+    <x-kit::button.content>Copy</x-kit::button.content>
+</x-kit::button.copy>
+```
+
+| Before                                           | After                                                                                     |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `tooltip="…"`                                    | `x-tooltip.raw="…"`                                                                       |
+| `:tooltip="$text"`                               | `:x-tooltip.raw="$text"`, still without a tooltip when `$text` is `null`                  |
+| `tooltip` and `tooltip-checked` on `button.copy` | `x-tooltip` with `copied`, as above. `hideOnClick: false` keeps it open to show "Copied!" |
+
+`button.copy` had a tooltip by default, with the `actions.copy` and `actions.copied` translations. It has none now unless you add it: use `{{ Js::from(__('actions.copy')) }}` in `x-tooltip` to keep your translations (`@js()` doesn't work in a component's attributes).
+
+**A leftover `tooltip` gives no error,** it is just not displayed. To find them:
+
+```bash
+grep -rnE '(^|[[:space:]]):?tooltip(-checked|Checked)?=' resources/views
+```
+
+### Buttons are white by default
+
+A button without a `color` used to have no background and take the text color around it. It is now white, with a 1px ring. This includes `button.copy` / `ButtonCopy`.
+
+Add `color="transparent"` to the ones that should stay as they were, for example if you set the background yourself with a class. Accordion headers are `transparent` by default, so they look the same as before. If you put a `border` on a transparent one, give it a color too, like `border-gray-200`.
+
+### The `base` size is now `md`
+
+`md` is the default size of buttons, inputs, selects and textareas. It looks exactly like `base` did, so there is nothing to change if you never set the size.
+
+`size="base"` and the `.el-size-base` class no longer exist, in any component: use `md` and `.el-size-md`. Nothing warns about a leftover `base`, it only loses its padding and text size. To find them:
+
+```bash
+grep -rnE "el-size-base|['\"]base['\"]" resources
+```
+
 ## v3.18.0
 
 ### White components now have their own ring

@@ -1,5 +1,5 @@
 @php
-    $sizes = ['xs', 'sm', 'base', 'lg', 'xl'];
+    $sizes = ['xs', 'sm', 'md', 'lg', 'xl'];
 @endphp
 
 <x-demo.page title="Textarea"
@@ -80,15 +80,17 @@ Line three</x-kit::textarea>
                 <div class="flex gap-1">
                     @foreach (['lucide:paperclip' => 'Attach', 'lucide:smile' => 'Emoji', 'lucide:at-sign' => 'Mention'] as $icon => $label)
                         <x-kit::button size="sm" color="transparent" class="rounded-full text-gray-500 hover:bg-gray-100"
-                            :tooltip="$label" aria-label="{{ $label }}">
-                            <x-slot:icon>
+                            x-tooltip.raw="{{ $label }}" aria-label="{{ $label }}">
+                            <x-kit::button.icon>
                                 <iconify-icon icon="{{ $icon }}"></iconify-icon>
-                            </x-slot:icon>
+                            </x-kit::button.icon>
                         </x-kit::button>
                     @endforeach
                 </div>
 
-                <x-kit::button type="submit" size="sm" color="black" class="rounded-md">Comment</x-kit::button>
+                <x-kit::button type="submit" size="sm" color="black" class="rounded-md">
+                    <x-kit::button.content>Comment</x-kit::button.content>
+                </x-kit::button>
             </div>
         </form>
     </x-demo.section>

@@ -17,7 +17,7 @@
         <x-kit::popover>
             <x-kit::button color="white" class="rounded-md ring-1 ring-inset" x-ref="trigger" x-on:click="toggle"
                 x-bind:aria-expanded="open">
-                Open popover
+                <x-kit::button.content>Open popover</x-kit::button.content>
             </x-kit::button>
 
             <x-kit::popover.content class="max-w-64">
@@ -34,7 +34,7 @@
                 <x-kit::popover>
                     <x-kit::button color="white" size="sm" class="w-full justify-center rounded-md font-mono ring-1 ring-inset"
                         x-ref="trigger" x-on:click="toggle">
-                        {{ $placement }}
+                        <x-kit::button.content>{{ $placement }}</x-kit::button.content>
                     </x-kit::button>
 
                     <x-kit::popover.content :placement="$placement">
@@ -51,7 +51,7 @@
         @foreach ([0, 4, 16] as $offset)
             <x-kit::popover>
                 <x-kit::button color="white" class="rounded-md ring-1 ring-inset" x-ref="trigger" x-on:click="toggle">
-                    offset {{ $offset }}
+                    <x-kit::button.content>offset {{ $offset }}</x-kit::button.content>
                 </x-kit::button>
 
                 <x-kit::popover.content :offset="$offset">
@@ -67,13 +67,13 @@
         <x-kit::popover>
             <x-kit::button color="white" class="rounded-md ring-1 ring-inset" x-ref="trigger" x-on:click="toggle"
                 x-bind:aria-expanded="open">
-                <x-slot:icon>
+                <x-kit::button.icon>
                     <span class="flex size-full items-center justify-center rounded-full bg-sky-500 text-[0.5rem] font-bold text-white">JC</span>
-                </x-slot:icon>
-                Jane Cooper
-                <x-slot:icon-right>
+                </x-kit::button.icon>
+                <x-kit::button.content>Jane Cooper</x-kit::button.content>
+                <x-kit::button.icon>
                     <iconify-icon icon="lucide:chevron-down"></iconify-icon>
-                </x-slot:icon-right>
+                </x-kit::button.icon>
             </x-kit::button>
 
             <x-kit::popover.backdrop />
@@ -84,19 +84,19 @@
                     @foreach (['lucide:user' => 'Profile', 'lucide:settings' => 'Settings', 'lucide:credit-card' => 'Billing'] as $icon => $label)
                         <x-kit::button size="sm" color="transparent" role="menuitem"
                             class="w-full rounded-md hover:bg-gray-100" x-on:click="hide">
-                            <x-slot:icon>
+                            <x-kit::button.icon>
                                 <iconify-icon icon="{{ $icon }}"></iconify-icon>
-                            </x-slot:icon>
-                            {{ $label }}
+                            </x-kit::button.icon>
+                            <x-kit::button.content>{{ $label }}</x-kit::button.content>
                         </x-kit::button>
                     @endforeach
                     <hr class="my-1 border-gray-200" />
                     <x-kit::button size="sm" color="transparent" role="menuitem"
                         class="w-full rounded-md text-rose-600 hover:bg-rose-50" x-on:click="hide">
-                        <x-slot:icon>
+                        <x-kit::button.icon>
                             <iconify-icon icon="lucide:log-out"></iconify-icon>
-                        </x-slot:icon>
-                        Sign out
+                        </x-kit::button.icon>
+                        <x-kit::button.content>Sign out</x-kit::button.content>
                     </x-kit::button>
                 </div>
             </x-kit::popover.content>
@@ -107,10 +107,10 @@
         description="With trap, Tab cycles inside the content. Set noautofocus to false to focus the first field on open.">
         <x-kit::popover trap>
             <x-kit::button color="black" class="rounded-md" x-ref="trigger" x-on:click="toggle">
-                <x-slot:icon>
+                <x-kit::button.icon>
                     <iconify-icon icon="lucide:message-square"></iconify-icon>
-                </x-slot:icon>
-                Send feedback
+                </x-kit::button.icon>
+                <x-kit::button.content>Send feedback</x-kit::button.content>
             </x-kit::button>
 
             <x-kit::popover.backdrop />
@@ -118,14 +118,19 @@
             <x-kit::popover.content placement="bottom-start" :noautofocus="false" class="w-72">
                 <form class="flex flex-col gap-2 rounded-lg border border-gray-200 bg-white p-3 shadow-lg"
                     x-on:submit.prevent="hide">
-                    <x-kit::field label="Your feedback" for="popover-feedback">
+                    <x-kit::field>
+                        <x-kit::field.label for="popover-feedback">Your feedback</x-kit::field.label>
                         <x-kit::textarea id="popover-feedback" color="white" rows="3"
                             class="w-full rounded-md ring-1 ring-inset" placeholder="What can we improve?" />
                     </x-kit::field>
                     <div class="flex justify-end gap-2">
                         <x-kit::button size="sm" color="white" class="rounded-md ring-1 ring-inset"
-                            x-on:click="hide">Cancel</x-kit::button>
-                        <x-kit::button size="sm" type="submit" color="black" class="rounded-md">Send</x-kit::button>
+                            x-on:click="hide">
+                            <x-kit::button.content>Cancel</x-kit::button.content>
+                        </x-kit::button>
+                        <x-kit::button size="sm" type="submit" color="black" class="rounded-md">
+                            <x-kit::button.content>Send</x-kit::button.content>
+                        </x-kit::button>
                     </div>
                 </form>
             </x-kit::popover.content>
@@ -143,10 +148,10 @@
             },
         }" trap>
             <x-kit::button class="w-56 rounded-md ring-1 ring-inset" color="white" x-ref="trigger" x-on:click="toggle">
-                <span x-text="values.length ? values.join(', ') : 'Select options'" class="truncate"></span>
-                <x-slot:icon-right class="ml-auto">
+                <x-kit::button.content class="truncate" x-text="values.length ? values.join(', ') : 'Select options'"></x-kit::button.content>
+                <x-kit::button.icon class="ml-auto">
                     <iconify-icon icon="lucide:chevrons-up-down"></iconify-icon>
-                </x-slot:icon-right>
+                </x-kit::button.icon>
             </x-kit::button>
 
             <x-kit::popover.backdrop />
@@ -154,7 +159,7 @@
             <x-kit::popover.content placement="bottom-start" class="md:w-72">
                 <div class="flex w-full flex-col rounded-lg border border-gray-200 bg-white shadow-lg">
                     <div class="border-b border-gray-200 p-1">
-                        <x-kit::input color="transparent" size="sm" class="items-center">
+                        <x-kit::input color="transparent" size="sm">
                             <x-kit::input.icon>
                                 <iconify-icon icon="lucide:search"></iconify-icon>
                             </x-kit::input.icon>
@@ -164,14 +169,12 @@
 
                     <div class="flex max-h-56 flex-col gap-0.5 overflow-auto p-1">
                         <template x-for="option in filteredOptions" x-bind:key="option">
-                            <x-kit::button class="w-full rounded-md" color="transparent" color-checked="gray" variant-checked="light" size="sm">
-                                <x-slot:input>
-                                    <input type="checkbox" name="combobox[]" class="peer/input" x-bind:value="option" x-model="values" />
-                                </x-slot:input>
-                                <span x-text="option"></span>
-                                <x-slot:icon-right class="invisible ml-auto peer-checked/input:visible">
+                            <x-kit::button tag="label" class="w-full rounded-md" color="transparent" color-checked="gray" variant-checked="light" size="sm">
+                                <input type="checkbox" name="combobox[]" class="peer/input" x-bind:value="option" x-model="values" />
+                                <x-kit::button.content x-text="option"></x-kit::button.content>
+                                <x-kit::button.icon class="invisible ml-auto peer-checked/input:visible">
                                     <iconify-icon icon="lucide:check"></iconify-icon>
-                                </x-slot:icon-right>
+                                </x-kit::button.icon>
                             </x-kit::button>
                         </template>
                         <p x-show="!filteredOptions.length" class="px-3 py-2 text-sm text-gray-500">No results</p>
@@ -185,7 +188,7 @@
         @foreach (['default', 'none'] as $animation)
             <x-kit::popover>
                 <x-kit::button color="white" class="rounded-md ring-1 ring-inset" x-ref="trigger" x-on:click="toggle">
-                    animation="{{ $animation }}"
+                    <x-kit::button.content>animation="{{ $animation }}"</x-kit::button.content>
                 </x-kit::button>
 
                 <x-kit::popover.content :animation="$animation">
@@ -201,10 +204,10 @@
         description="Below the md breakpoint, content docks to the bottom of the screen and x-kit::popover.backdrop dims the page. Resize the window to try it.">
         <x-kit::popover>
             <x-kit::button color="white" class="rounded-md ring-1 ring-inset" x-ref="trigger" x-on:click="toggle">
-                Share
-                <x-slot:icon-right>
+                <x-kit::button.content>Share</x-kit::button.content>
+                <x-kit::button.icon>
                     <iconify-icon icon="lucide:share-2"></iconify-icon>
-                </x-slot:icon-right>
+                </x-kit::button.icon>
             </x-kit::button>
 
             <x-kit::popover.backdrop />
@@ -212,20 +215,17 @@
             <x-kit::popover.content placement="bottom" class="md:w-72">
                 <div class="flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-3 shadow-lg">
                     <p class="font-semibold">Share this page</p>
-                    <x-kit::input color="gray" size="sm" class="items-center rounded-md">
+                    <x-kit::input color="gray" size="sm" class="rounded-md">
                         <input type="text" value="https://example.com/p/42" readonly aria-label="Link" />
-                        <x-slot:end>
-                            <x-kit::button.copy copy="https://example.com/p/42" tooltip="Copy" tooltip-checked="Copied!"
-                                size="xs" color="white" class="mr-1 rounded ring-1 ring-inset">
-                                <x-slot:icon>
-                                    <iconify-icon icon="lucide:clipboard"></iconify-icon>
-                                </x-slot:icon>
-                                <x-slot:icon-checked>
-                                    <iconify-icon icon="lucide:check"></iconify-icon>
-                                </x-slot:icon-checked>
-                                Copy
-                            </x-kit::button.copy>
-                        </x-slot:end>
+                        <x-kit::button.copy copy="https://example.com/p/42"
+                            x-tooltip="{ content: copied ? 'Copied!' : 'Copy', hideOnClick: false }"
+                            size="xs" color="white" class="rounded ring-1 ring-inset">
+                            <x-kit::button.icon>
+                                <iconify-icon icon="lucide:clipboard" x-show="!copied"></iconify-icon>
+                                <iconify-icon icon="lucide:check" x-show="copied" x-cloak></iconify-icon>
+                            </x-kit::button.icon>
+                            <x-kit::button.content>Copy</x-kit::button.content>
+                        </x-kit::button.copy>
                     </x-kit::input>
                 </div>
             </x-kit::popover.content>

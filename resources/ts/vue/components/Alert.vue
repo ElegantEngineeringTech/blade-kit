@@ -15,15 +15,11 @@ withDefaults(
 
 <template>
     <div
-        class="el-alert el-spacing el-text el-bg el-ring el-border el-shadow"
+        class="el-alert el-text el-bg el-ring el-border el-shadow"
         :data-color="color"
         :data-variant="variant"
         :data-size="size"
     >
-        <span class="el-alert-icon -mx-1" v-if="$slots.icon">
-            <slot name="icon"></slot>
-        </span>
-
-        <slot></slot>
+        <slot />
     </div>
 </template>

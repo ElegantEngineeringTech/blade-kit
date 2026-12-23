@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import type { Placement } from "@floating-ui/vue";
-import { Button, Tag, Tooltip } from "@/vue/index";
+import { Button, ButtonContent, ButtonIcon, Tag, TagContent, TagIcon, Tooltip } from "@/vue/index";
 import DemoItem from "../demo/DemoItem.vue";
 import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
@@ -31,7 +31,7 @@ const pinned = ref(false);
             <Tooltip>
                 <template #default="{ trigger }">
                     <Button v-bind="trigger" color="white" class="rounded-md ring-1 ring-inset">
-                        Hover or focus me
+                        <ButtonContent>Hover or focus me</ButtonContent>
                     </Button>
                 </template>
                 <template #tooltip>Hello from the tooltip</template>
@@ -46,7 +46,7 @@ const pinned = ref(false);
                         color="white"
                         class="rounded-md font-mono ring-1 ring-inset"
                     >
-                        {{ placement }}
+                        <ButtonContent>{{ placement }}</ButtonContent>
                     </Button>
                 </template>
                 <template #tooltip>{{ placement }}</template>
@@ -67,9 +67,9 @@ const pinned = ref(false);
                             class="rounded-md hover:bg-gray-100"
                             :aria-label="item.label"
                         >
-                            <template #icon>
+                            <ButtonIcon>
                                 <iconify-icon :icon="item.icon"></iconify-icon>
-                            </template>
+                            </ButtonIcon>
                         </Button>
                     </template>
                     <template #tooltip>
@@ -111,10 +111,10 @@ const pinned = ref(false);
                             variant="light"
                             class="rounded-md"
                         >
-                            <template #icon>
+                            <TagIcon>
                                 <iconify-icon icon="lucide:clock"></iconify-icon>
-                            </template>
-                            Pending
+                            </TagIcon>
+                            <TagContent>Pending</TagContent>
                         </Tag>
                     </template>
                     <template #tooltip>Waiting for review since 2 days</template>
@@ -147,7 +147,7 @@ const pinned = ref(false);
             <Tooltip>
                 <template #default="{ trigger }">
                     <Button v-bind="trigger" color="white" class="rounded-md ring-1 ring-inset">
-                        What is this?
+                        <ButtonContent>What is this?</ButtonContent>
                     </Button>
                 </template>
                 <template #tooltip>
@@ -166,14 +166,14 @@ const pinned = ref(false);
             <Tooltip v-model="pinned" placement="right">
                 <template #default="{ trigger }">
                     <Button v-bind="trigger" color="white" class="rounded-md ring-1 ring-inset">
-                        Target
+                        <ButtonContent>Target</ButtonContent>
                     </Button>
                 </template>
                 <template #tooltip>I can be opened from anywhere</template>
             </Tooltip>
 
             <Button color="black" class="rounded-md" @click="pinned = !pinned">
-                {{ pinned ? "Hide" : "Show" }} tooltip
+                <ButtonContent>{{ pinned ? "Hide" : "Show" }} tooltip</ButtonContent>
             </Button>
         </DemoSection>
     </DemoPage>

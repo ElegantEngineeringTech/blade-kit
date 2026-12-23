@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Button, Textarea, Tooltip } from "@/vue/index";
+import { Button, ButtonContent, ButtonIcon, Textarea, Tooltip } from "@/vue/index";
 import DemoItem from "../demo/DemoItem.vue";
 import DemoMatrix from "../demo/DemoMatrix.vue";
 import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
 
-const sizes = ["xs", "sm", "base", "lg", "xl"];
+const sizes = ["xs", "sm", "md", "lg", "xl"];
 
 const bio = ref("I build things with Laravel and Vue.");
 const maxLength = 120;
@@ -186,9 +186,9 @@ const toolbar = [
                                         class="rounded-full text-gray-500 hover:bg-gray-100"
                                         :aria-label="item.label"
                                     >
-                                        <template #icon>
+                                        <ButtonIcon>
                                             <iconify-icon :icon="item.icon"></iconify-icon>
-                                        </template>
+                                        </ButtonIcon>
                                     </Button>
                                 </template>
                                 <template #tooltip>{{ item.label }}</template>
@@ -202,7 +202,7 @@ const toolbar = [
                             class="rounded-md"
                             :disabled="!comment.trim()"
                         >
-                            Comment
+                            <ButtonContent>Comment</ButtonContent>
                         </Button>
                     </div>
                 </form>

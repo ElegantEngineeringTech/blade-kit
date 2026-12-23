@@ -19,7 +19,6 @@
             @apply min-h-8 pl-2.5 pr-10 py-1.5 min-w-8;
         }
 
-        &[data-size="base"],
         &[data-size="md"] {
             @apply min-h-9 pl-3 pr-10 py-2 min-w-9;
         }

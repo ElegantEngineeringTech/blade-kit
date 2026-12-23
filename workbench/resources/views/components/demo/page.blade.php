@@ -30,7 +30,7 @@
                             'text-gray-600 hover:bg-gray-200/60 hover:text-gray-900' => $slug !== $current,
                         ])
                         :aria-current="$slug === $current ? 'page' : null">
-                        {{ $name }}
+                        <x-kit::button.content>{{ $name }}</x-kit::button.content>
                     </x-kit::button>
                 @endforeach
             </nav>
@@ -42,9 +42,9 @@
             <div class="flex items-center gap-2 border-b border-gray-200 p-3 md:hidden">
                 <x-kit::button tag="a" :href="route('blade.index')" color="white" size="sm"
                     class="rounded-md ring-1 ring-inset" aria-label="All components">
-                    <x-slot:icon>
+                    <x-kit::button.icon>
                         <iconify-icon icon="lucide:arrow-left"></iconify-icon>
-                    </x-slot:icon>
+                    </x-kit::button.icon>
                 </x-kit::button>
 
                 <x-kit::select size="sm" class="grow rounded-md ring-1 ring-inset" aria-label="Component"
@@ -81,10 +81,10 @@
                 @if ($previous)
                     <x-kit::button tag="a" :href="route('blade.show', $previous)" color="white"
                         class="rounded-md ring-1 ring-inset">
-                        <x-slot:icon>
+                        <x-kit::button.icon>
                             <iconify-icon icon="lucide:arrow-left"></iconify-icon>
-                        </x-slot:icon>
-                        {{ $demoComponents[$previous] }}
+                        </x-kit::button.icon>
+                        <x-kit::button.content>{{ $demoComponents[$previous] }}</x-kit::button.content>
                     </x-kit::button>
                 @else
                     <span></span>
@@ -93,10 +93,10 @@
                 @if ($next)
                     <x-kit::button tag="a" :href="route('blade.show', $next)" color="white"
                         class="rounded-md ring-1 ring-inset">
-                        {{ $demoComponents[$next] }}
-                        <x-slot:icon-right>
+                        <x-kit::button.content>{{ $demoComponents[$next] }}</x-kit::button.content>
+                        <x-kit::button.icon>
                             <iconify-icon icon="lucide:arrow-right"></iconify-icon>
-                        </x-slot:icon-right>
+                        </x-kit::button.icon>
                     </x-kit::button>
                 @endif
             </footer>

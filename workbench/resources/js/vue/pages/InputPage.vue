@@ -1,12 +1,22 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Button, Input, InputGroup, InputIcon, Select, Tag } from "@/vue/index";
+import {
+    Button,
+    ButtonContent,
+    ButtonIcon,
+    Input,
+    InputGroup,
+    InputIcon,
+    Select,
+    Tag,
+    TagContent,
+} from "@/vue/index";
 import DemoItem from "../demo/DemoItem.vue";
 import DemoMatrix from "../demo/DemoMatrix.vue";
 import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
 
-const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
+const sizes = ["2xs", "xs", "sm", "md", "lg", "xl"];
 
 const name = ref("");
 const passwordVisible = ref(false);
@@ -16,7 +26,7 @@ const search = ref("");
 <template>
     <DemoPage
         title="Input"
-        description="Input is a bare styled input. InputGroup wraps your own input with icons and start/end add-ons; InputIcon positions an icon inside it."
+        description="Input is a bare styled input. InputGroup is a group: put your own input in it, with icons, tags, buttons or text around it."
         :tags="['Input', 'InputGroup', 'InputIcon']"
     >
         <DemoSection
@@ -35,11 +45,7 @@ const search = ref("");
             description="white by default. The color also tints the placeholder and the icon. There is no light style for white, black, glass and transparent: they fall back to solid."
         >
             <DemoMatrix v-slot="{ color, column: variant }">
-                <InputGroup
-                    :color="color"
-                    :variant="variant"
-                    class="w-full min-w-40 items-center rounded-md"
-                >
+                <InputGroup :color="color" :variant="variant" class="w-full min-w-40 rounded-md">
                     <InputIcon>
                         <iconify-icon icon="lucide:search"></iconify-icon>
                     </InputIcon>
@@ -79,10 +85,10 @@ const search = ref("");
 
         <DemoSection
             title="Icons"
-            description="Place InputIcon before or after the input; padding adjusts automatically. The icon and icon-right slots do the same."
+            description="Place InputIcon before or after the input; the group handles the spacing, and clicking an icon focuses the input."
         >
             <DemoItem label="leading">
-                <InputGroup class="w-60 items-center rounded-md ring-1 ring-inset">
+                <InputGroup class="w-60 rounded-md ring-1 ring-inset">
                     <InputIcon>
                         <iconify-icon icon="lucide:mail"></iconify-icon>
                     </InputIcon>
@@ -91,7 +97,7 @@ const search = ref("");
             </DemoItem>
 
             <DemoItem label="trailing">
-                <InputGroup class="w-60 items-center rounded-md ring-1 ring-inset">
+                <InputGroup class="w-60 rounded-md ring-1 ring-inset">
                     <input type="text" placeholder="Pick a date" aria-label="Date" />
                     <InputIcon>
                         <iconify-icon icon="lucide:calendar"></iconify-icon>
@@ -99,22 +105,22 @@ const search = ref("");
                 </InputGroup>
             </DemoItem>
 
-            <DemoItem label="#icon + #icon-right">
-                <InputGroup class="w-60 items-center rounded-md ring-1 ring-inset">
-                    <template #icon>
+            <DemoItem label="both">
+                <InputGroup class="w-60 rounded-md ring-1 ring-inset">
+                    <InputIcon>
                         <iconify-icon icon="lucide:search"></iconify-icon>
-                    </template>
+                    </InputIcon>
                     <input type="search" placeholder="Search" aria-label="Search" />
-                    <template #icon-right>
+                    <InputIcon>
                         <iconify-icon icon="lucide:sliders-horizontal"></iconify-icon>
-                    </template>
+                    </InputIcon>
                 </InputGroup>
             </DemoItem>
         </DemoSection>
 
         <DemoSection title="Icon sizes" description="Icons scale with the size prop.">
-            <DemoItem v-for="size in ['xs', 'sm', 'base', 'lg', 'xl']" :key="size" :label="size">
-                <InputGroup :size="size" class="w-44 items-center rounded-md ring-1 ring-inset">
+            <DemoItem v-for="size in sizes" :key="size" :label="size">
+                <InputGroup :size="size" class="w-44 rounded-md ring-1 ring-inset">
                     <InputIcon>
                         <iconify-icon icon="lucide:search"></iconify-icon>
                     </InputIcon>
@@ -124,67 +130,61 @@ const search = ref("");
         </DemoSection>
 
         <DemoSection
-            title="Start and end add-ons"
-            description="The start and end slots sit outside the text area: tags, buttons, selects, shortcuts."
+            title="Add-ons"
+            description="Put tags, buttons, selects or shortcuts directly before or after the input."
         >
-            <DemoItem label="#start: tag">
-                <InputGroup class="w-60 items-center rounded-md ring-1 ring-inset">
-                    <template #start>
-                        <Tag size="sm" color="gray" class="ml-1 rounded">EUR</Tag>
-                    </template>
+            <DemoItem label="tag">
+                <InputGroup class="w-60 rounded-md ring-1 ring-inset">
+                    <Tag size="sm" color="gray" class="rounded">
+                        <TagContent>EUR</TagContent>
+                    </Tag>
                     <input type="number" placeholder="0.00" aria-label="Amount" />
                 </InputGroup>
             </DemoItem>
 
-            <DemoItem label="#start: text">
-                <InputGroup class="w-64 items-center rounded-md ring-1 ring-inset">
-                    <template #start>
-                        <span class="border-r border-gray-200 py-2 pl-3 pr-2 text-gray-500"
-                            >https://</span
-                        >
-                    </template>
+            <DemoItem label="text">
+                <InputGroup class="w-64 rounded-md ring-1 ring-inset">
+                    <span class="border-r border-gray-200 py-2 pl-3 pr-2 text-gray-500"
+                        >https://</span
+                    >
                     <input type="text" placeholder="example.com" aria-label="Website" />
                 </InputGroup>
             </DemoItem>
 
-            <DemoItem label="#start: select">
-                <InputGroup class="w-72 items-center rounded-md ring-1 ring-inset">
-                    <template #start>
-                        <Select
-                            default-value="🇫🇷 +33"
-                            color="transparent"
-                            size="sm"
-                            class="ml-1 rounded"
-                            aria-label="Country code"
-                        >
-                            <option>🇫🇷 +33</option>
-                            <option>🇩🇪 +49</option>
-                            <option>🇬🇧 +44</option>
-                        </Select>
-                    </template>
+            <DemoItem label="select">
+                <InputGroup class="w-72 rounded-md ring-1 ring-inset">
+                    <Select
+                        default-value="🇫🇷 +33"
+                        color="transparent"
+                        size="sm"
+                        class="rounded"
+                        aria-label="Country code"
+                    >
+                        <option>🇫🇷 +33</option>
+                        <option>🇩🇪 +49</option>
+                        <option>🇬🇧 +44</option>
+                    </Select>
                     <input type="tel" placeholder="6 12 34 56 78" aria-label="Phone number" />
                 </InputGroup>
             </DemoItem>
 
-            <DemoItem label="#end: button">
-                <InputGroup class="w-72 items-center rounded-md ring-1 ring-inset">
+            <DemoItem label="button">
+                <InputGroup class="w-72 rounded-md ring-1 ring-inset">
                     <InputIcon>
                         <iconify-icon icon="lucide:sparkle"></iconify-icon>
                     </InputIcon>
                     <input type="text" placeholder="Ask anything" aria-label="Prompt" />
-                    <template #end>
-                        <Button size="sm" color="black" class="mr-1 rounded">
-                            Ask
-                            <template #icon-right>
-                                <iconify-icon icon="lucide:arrow-right"></iconify-icon>
-                            </template>
-                        </Button>
-                    </template>
+                    <Button size="sm" color="black" class="rounded">
+                        <ButtonContent>Ask</ButtonContent>
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:arrow-right"></iconify-icon>
+                        </ButtonIcon>
+                    </Button>
                 </InputGroup>
             </DemoItem>
 
-            <DemoItem label="#end: shortcut">
-                <InputGroup color="gray" class="w-60 items-center rounded-md">
+            <DemoItem label="shortcut">
+                <InputGroup color="gray" class="w-60 rounded-md">
                     <InputIcon>
                         <iconify-icon icon="lucide:search"></iconify-icon>
                     </InputIcon>
@@ -194,15 +194,9 @@ const search = ref("");
                         placeholder="Search docs"
                         aria-label="Search docs"
                     />
-                    <template #end>
-                        <Tag
-                            v-if="!search"
-                            color="white"
-                            class="mr-2 rounded font-mono ring-1 ring-inset"
-                        >
-                            ⌘K
-                        </Tag>
-                    </template>
+                    <Tag v-if="!search" color="white" class="rounded font-mono ring-1 ring-inset">
+                        <TagContent>⌘K</TagContent>
+                    </Tag>
                 </InputGroup>
             </DemoItem>
         </DemoSection>
@@ -211,7 +205,7 @@ const search = ref("");
             title="Password"
             description="Combine an end button with a ref to toggle visibility."
         >
-            <InputGroup class="w-64 items-center rounded-md ring-1 ring-inset">
+            <InputGroup class="w-64 rounded-md ring-1 ring-inset">
                 <InputIcon>
                     <iconify-icon icon="lucide:lock"></iconify-icon>
                 </InputIcon>
@@ -220,21 +214,19 @@ const search = ref("");
                     value="hunter2"
                     aria-label="Password"
                 />
-                <template #end>
-                    <Button
-                        size="sm"
-                        color="transparent"
-                        class="mr-1 rounded text-gray-500 hover:text-gray-900"
-                        :aria-label="passwordVisible ? 'Hide password' : 'Show password'"
-                        @click="passwordVisible = !passwordVisible"
-                    >
-                        <template #icon>
-                            <iconify-icon
-                                :icon="passwordVisible ? 'lucide:eye-off' : 'lucide:eye'"
-                            ></iconify-icon>
-                        </template>
-                    </Button>
-                </template>
+                <Button
+                    size="sm"
+                    color="transparent"
+                    class="rounded text-gray-500 hover:text-gray-900"
+                    :aria-label="passwordVisible ? 'Hide password' : 'Show password'"
+                    @click="passwordVisible = !passwordVisible"
+                >
+                    <ButtonIcon>
+                        <iconify-icon
+                            :icon="passwordVisible ? 'lucide:eye-off' : 'lucide:eye'"
+                        ></iconify-icon>
+                    </ButtonIcon>
+                </Button>
             </InputGroup>
         </DemoSection>
 
@@ -283,7 +275,7 @@ const search = ref("");
                 placeholder="rounded-lg"
                 aria-label="Rounded"
             />
-            <InputGroup color="gray" class="w-56 items-center rounded-full">
+            <InputGroup color="gray" class="w-56 rounded-full">
                 <InputIcon>
                     <iconify-icon icon="lucide:search"></iconify-icon>
                 </InputIcon>

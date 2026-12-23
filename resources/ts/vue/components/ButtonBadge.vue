@@ -1,16 +1,11 @@
 <script setup lang="ts">
 import Badge from "./Badge.vue";
 
-withDefaults(
-    defineProps<{
-        count?: number;
-    }>(),
-    {
-        count: 0,
-    },
-);
+defineProps<{
+    count?: number;
+}>();
 </script>
 
 <template>
-    <Badge class="absolute -right-1 -top-1" :count="count" />
+    <Badge v-if="count" class="el-button-badge" :count="count" />
 </template>

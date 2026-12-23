@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { Checkbox, FieldInline } from "@/vue/index";
+import { Checkbox, FieldContent, FieldHelp, FieldInline, FieldLabel } from "@/vue/index";
 import DemoItem from "../demo/DemoItem.vue";
 import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
@@ -136,12 +136,11 @@ const terms = ref(false);
             title="Inline field"
             description="Pair with FieldInline for a label, help text and error in one row."
         >
-            <FieldInline
-                label="Accept the terms"
-                help="You can withdraw your consent at any time."
-                for="checkbox-terms"
-                class="w-full max-w-md"
-            >
+            <FieldInline class="w-full max-w-md">
+                <FieldContent>
+                    <FieldLabel for="checkbox-terms">Accept the terms</FieldLabel>
+                    <FieldHelp>You can withdraw your consent at any time.</FieldHelp>
+                </FieldContent>
                 <Checkbox id="checkbox-terms" v-model="terms" class="text-lg" />
             </FieldInline>
         </DemoSection>

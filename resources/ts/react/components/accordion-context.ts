@@ -2,6 +2,7 @@ import { createContext, useContext } from "react";
 
 export type AccordionContextValue = {
     expanded: boolean;
+    setExpanded: (expanded: boolean) => void;
     toggle: () => void;
     id: string;
 };

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Badge, Button } from "@/react/index";
+import { Badge, Button, ButtonBadge, ButtonContent, ButtonIcon } from "@/react/index";
 import DemoItem from "../demo/DemoItem";
 import DemoMatrix from "../demo/DemoMatrix";
 import DemoPage from "../demo/DemoPage";
@@ -93,8 +93,11 @@ export default function BadgePage() {
                             className="rounded-md ring-1 ring-inset"
                             aria-label="Decrease"
                             onClick={() => setUnread((count) => count - 1)}
-                            icon={<iconify-icon icon="lucide:minus" />}
-                        />
+                        >
+                            <ButtonIcon>
+                                <iconify-icon icon="lucide:minus" />
+                            </ButtonIcon>
+                        </Button>
                         <Badge count={unread} max={9} />
                         <Button
                             size="sm"
@@ -102,24 +105,30 @@ export default function BadgePage() {
                             className="rounded-md ring-1 ring-inset"
                             aria-label="Increase"
                             onClick={() => setUnread((count) => count + 1)}
-                            icon={<iconify-icon icon="lucide:plus" />}
-                        />
+                        >
+                            <ButtonIcon>
+                                <iconify-icon icon="lucide:plus" />
+                            </ButtonIcon>
+                        </Button>
                     </div>
                 </DemoItem>
             </DemoSection>
 
             <DemoSection
                 title="On buttons"
-                description="Buttons have a badge prop that positions it for you. See the Button page for more."
+                description="Inside a button, use ButtonBadge: it positions itself. See the Button page for more."
             >
                 <DemoItem label="icon, dot">
                     <Button
                         color="white"
                         className="rounded-full ring-1 ring-inset"
-                        badge={1}
                         aria-label="Notifications"
-                        icon={<iconify-icon icon="lucide:bell" />}
-                    />
+                    >
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:bell" />
+                            <ButtonBadge count={1} />
+                        </ButtonIcon>
+                    </Button>
                 </DemoItem>
 
                 <DemoItem label="icon, count">
@@ -127,15 +136,19 @@ export default function BadgePage() {
                         color="white"
                         size="xl"
                         className="rounded-full ring-1 ring-inset"
-                        badge={8}
                         aria-label="Messages"
-                        icon={<iconify-icon icon="lucide:messages-square" />}
-                    />
+                    >
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:messages-square" />
+                            <ButtonBadge count={8} />
+                        </ButtonIcon>
+                    </Button>
                 </DemoItem>
 
                 <DemoItem label="label, count">
-                    <Button color="white" className="rounded-md ring-1 ring-inset" badge={24}>
-                        <span className="pr-4">Inbox</span>
+                    <Button color="white" className="rounded-md ring-1 ring-inset">
+                        <ButtonContent>Inbox</ButtonContent>
+                        <ButtonBadge count={24} />
                     </Button>
                 </DemoItem>
             </DemoSection>

@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import type { ReactNode } from "react";
-import { Button, Select } from "@/react/index";
+import { Button, ButtonContent, ButtonIcon, Select } from "@/react/index";
 import { components, currentSlug, url } from "../registry";
 
 type DemoPageProps = {
@@ -40,7 +40,7 @@ export default function DemoPage({ title, description, tags = [], children }: De
                             )}
                             aria-current={component.slug === current ? "page" : undefined}
                         >
-                            {component.name}
+                            <ButtonContent>{component.name}</ButtonContent>
                         </Button>
                     ))}
                 </nav>
@@ -56,8 +56,11 @@ export default function DemoPage({ title, description, tags = [], children }: De
                         size="sm"
                         className="rounded-md ring-1 ring-inset"
                         aria-label="All components"
-                        icon={<iconify-icon icon="lucide:arrow-left" />}
-                    />
+                    >
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:arrow-left" />
+                        </ButtonIcon>
+                    </Button>
 
                     <Select
                         size="sm"
@@ -108,9 +111,11 @@ export default function DemoPage({ title, description, tags = [], children }: De
                             href={url(previous.slug)}
                             color="white"
                             className="rounded-md ring-1 ring-inset"
-                            icon={<iconify-icon icon="lucide:arrow-left" />}
                         >
-                            {previous.name}
+                            <ButtonIcon>
+                                <iconify-icon icon="lucide:arrow-left" />
+                            </ButtonIcon>
+                            <ButtonContent>{previous.name}</ButtonContent>
                         </Button>
                     ) : (
                         <span />
@@ -122,9 +127,11 @@ export default function DemoPage({ title, description, tags = [], children }: De
                             href={url(next.slug)}
                             color="white"
                             className="rounded-md ring-1 ring-inset"
-                            iconRight={<iconify-icon icon="lucide:arrow-right" />}
                         >
-                            {next.name}
+                            <ButtonContent>{next.name}</ButtonContent>
+                            <ButtonIcon>
+                                <iconify-icon icon="lucide:arrow-right" />
+                            </ButtonIcon>
                         </Button>
                     )}
                 </footer>

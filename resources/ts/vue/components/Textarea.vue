@@ -13,7 +13,7 @@ const props = withDefaults(
     }>(),
     {
         rows: 1,
-        size: "base",
+        size: "md",
         variant: "solid",
         autocomplete: "off",
         spellcheck: true,

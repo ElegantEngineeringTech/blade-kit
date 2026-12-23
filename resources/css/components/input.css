@@ -1,6 +1,6 @@
 @layer components {
     .el-input {
-        @apply flex;
+        @apply flex items-center;
 
         /* The inner input has no outline, so the wrapper shows the browser focus ring for it */
         &:has(:focus-visible) {
@@ -15,7 +15,7 @@
         }
 
         & input {
-            @apply outline-none text-inherit w-full;
+            @apply outline-none text-inherit w-full flex-1;
             font-size: inherit;
             line-height: inherit;
         }
@@ -34,13 +34,21 @@
             }
         }
 
+        /*
+         * The input slides under the icons next to it (negative margin) and makes room for
+         * them with its padding, so clicking an icon focuses the input.
+         */
         & .el-input-icon {
-            @apply absolute leading-none pointer-events-none;
+            @apply relative shrink-0 leading-none pointer-events-none;
             color: var(--el-icon);
         }
 
-        & input + .el-input-icon {
-            @apply right-0;
+        & > :is(.el-button, .el-tag, .el-select) {
+            margin-inline: var(--el-addon-space) 0;
+
+            &:is(input ~ *, :last-child) {
+                margin-inline: 0 var(--el-addon-space);
+            }
         }
 
         &[data-size="2xs"],
@@ -51,7 +59,15 @@
             }
 
             & .el-input-icon {
-                @apply size-4 p-px my-2 mx-2;
+                @apply size-4 p-px mx-1 text-sm;
+            }
+
+            & .el-input-icon + input {
+                @apply -ms-6 ps-6;
+            }
+
+            & input:has(+ .el-input-icon) {
+                @apply -me-6 pe-6;
             }
         }
 
@@ -63,11 +79,15 @@
             }
 
             & .el-input-icon {
-                @apply size-4 my-1.5 mx-1.5 text-base;
+                @apply size-4 mx-1.5 text-base;
             }
 
             & .el-input-icon + input {
-                @apply ps-7;
+                @apply -ms-7 ps-7;
+            }
+
+            & input:has(+ .el-input-icon) {
+                @apply -me-7 pe-7;
             }
         }
 
@@ -79,20 +99,18 @@
             }
 
             & .el-input-icon {
-                @apply size-5 p-0.5 my-1.5 mx-1.5;
+                @apply size-5 p-0.5 mx-1.5 text-base;
             }
 
             & .el-input-icon + input {
-                @apply ps-8;
+                @apply -ms-8 ps-7.5;
             }
 
             & input:has(+ .el-input-icon) {
-                @apply pe-8;
+                @apply -me-8 pe-7.5;
             }
         }
 
-        &[data-size="base"],
-        &.el-size-base,
         &[data-size="md"],
         &.el-size-md {
             & input,
@@ -101,15 +119,15 @@
             }
 
             & .el-input-icon {
-                @apply size-5 p-0.5 my-2 mx-2 text-base;
+                @apply size-5 p-0.5 mx-2 text-base;
             }
 
             & .el-input-icon + input {
-                @apply ps-8;
+                @apply -ms-9 ps-8;
             }
 
             & input:has(+ .el-input-icon) {
-                @apply pe-8;
+                @apply -me-9 pe-8;
             }
         }
 
@@ -121,15 +139,15 @@
             }
 
             & .el-input-icon {
-                @apply size-6 p-0.5 my-2 mx-2 text-lg;
+                @apply size-6 p-0.5 mx-2 text-xl;
             }
 
             & .el-input-icon + input {
-                @apply ps-10;
+                @apply -ms-10 ps-9;
             }
 
             & input:has(+ .el-input-icon) {
-                @apply pe-10;
+                @apply -me-10 pe-9;
             }
         }
 
@@ -141,15 +159,15 @@
             }
 
             & .el-input-icon {
-                @apply size-7 p-0.5 my-2 mx-2;
+                @apply size-7 p-0.5 mx-2 text-2xl;
             }
 
             & .el-input-icon + input {
-                @apply ps-10;
+                @apply -ms-11 ps-10;
             }
 
             & input:has(+ .el-input-icon) {
-                @apply pe-10;
+                @apply -me-11 pe-10;
             }
         }
     }

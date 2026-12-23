@@ -1,6 +1,15 @@
 import { useState } from "react";
 import type { Placement } from "@floating-ui/react";
-import { Button, ButtonCopy, InputGroup, InputIcon, Popover, Textarea } from "@/react/index";
+import {
+    Button,
+    ButtonContent,
+    ButtonCopy,
+    ButtonIcon,
+    InputGroup,
+    InputIcon,
+    Popover,
+    Textarea,
+} from "@/react/index";
 import DemoPage from "../demo/DemoPage";
 import DemoSection from "../demo/DemoSection";
 
@@ -70,7 +79,7 @@ export default function PopoverPage() {
                             className="rounded-md ring-1 ring-inset"
                             onClick={toggle}
                         >
-                            Open popover
+                            <ButtonContent>Open popover</ButtonContent>
                         </Button>
                     )}
                 </Popover>
@@ -101,7 +110,7 @@ export default function PopoverPage() {
                                     className="w-full justify-center rounded-md font-mono ring-1 ring-inset"
                                     onClick={toggle}
                                 >
-                                    {placement}
+                                    <ButtonContent>{placement}</ButtonContent>
                                 </Button>
                             )}
                         </Popover>
@@ -132,7 +141,7 @@ export default function PopoverPage() {
                                 className="rounded-md ring-1 ring-inset"
                                 onClick={toggle}
                             >
-                                offset {offset}
+                                <ButtonContent>offset {offset}</ButtonContent>
                             </Button>
                         )}
                     </Popover>
@@ -158,9 +167,11 @@ export default function PopoverPage() {
                                     role="menuitem"
                                     className="w-full rounded-md hover:bg-gray-100"
                                     onClick={hide}
-                                    icon={<iconify-icon icon={item.icon} />}
                                 >
-                                    {item.label}
+                                    <ButtonIcon>
+                                        <iconify-icon icon={item.icon} />
+                                    </ButtonIcon>
+                                    <ButtonContent>{item.label}</ButtonContent>
                                 </Button>
                             ))}
                             <hr className="my-1 border-gray-200" />
@@ -170,9 +181,11 @@ export default function PopoverPage() {
                                 role="menuitem"
                                 className="w-full rounded-md text-rose-600 hover:bg-rose-50"
                                 onClick={hide}
-                                icon={<iconify-icon icon="lucide:log-out" />}
                             >
-                                Sign out
+                                <ButtonIcon>
+                                    <iconify-icon icon="lucide:log-out" />
+                                </ButtonIcon>
+                                <ButtonContent>Sign out</ButtonContent>
                             </Button>
                         </div>
                     )}
@@ -183,14 +196,16 @@ export default function PopoverPage() {
                             color="white"
                             className="rounded-md ring-1 ring-inset"
                             onClick={toggle}
-                            icon={
+                        >
+                            <ButtonIcon>
                                 <span className="flex size-full items-center justify-center rounded-full bg-sky-500 text-[0.5rem] font-bold text-white">
                                     JC
                                 </span>
-                            }
-                            iconRight={<iconify-icon icon="lucide:chevron-down" />}
-                        >
-                            Jane Cooper
+                            </ButtonIcon>
+                            <ButtonContent>Jane Cooper</ButtonContent>
+                            <ButtonIcon>
+                                <iconify-icon icon="lucide:chevron-down" />
+                            </ButtonIcon>
                         </Button>
                     )}
                 </Popover>
@@ -230,7 +245,7 @@ export default function PopoverPage() {
                                     className="rounded-md ring-1 ring-inset"
                                     onClick={hide}
                                 >
-                                    Cancel
+                                    <ButtonContent>Cancel</ButtonContent>
                                 </Button>
                                 <Button
                                     size="sm"
@@ -238,21 +253,18 @@ export default function PopoverPage() {
                                     color="black"
                                     className="rounded-md"
                                 >
-                                    Send
+                                    <ButtonContent>Send</ButtonContent>
                                 </Button>
                             </div>
                         </form>
                     )}
                 >
                     {({ trigger, toggle }) => (
-                        <Button
-                            {...trigger}
-                            color="black"
-                            className="rounded-md"
-                            onClick={toggle}
-                            icon={<iconify-icon icon="lucide:message-square" />}
-                        >
-                            Send feedback
+                        <Button {...trigger} color="black" className="rounded-md" onClick={toggle}>
+                            <ButtonIcon>
+                                <iconify-icon icon="lucide:message-square" />
+                            </ButtonIcon>
+                            <ButtonContent>Send feedback</ButtonContent>
                         </Button>
                     )}
                 </Popover>
@@ -288,7 +300,7 @@ export default function PopoverPage() {
                     className="rounded-md ring-1 ring-inset"
                     onClick={() => setControlled(true)}
                 >
-                    Open it from here
+                    <ButtonContent>Open it from here</ButtonContent>
                 </Button>
                 <span className="font-mono text-xs text-gray-500">open: {String(controlled)}</span>
             </DemoSection>
@@ -303,7 +315,7 @@ export default function PopoverPage() {
                     popover={() => (
                         <div className="flex w-full flex-col rounded-lg border border-gray-200 bg-white shadow-lg">
                             <div className="border-b border-gray-200 p-1">
-                                <InputGroup color="transparent" size="sm" className="items-center">
+                                <InputGroup color="transparent" size="sm">
                                     <InputIcon>
                                         <iconify-icon icon="lucide:search" />
                                     </InputIcon>
@@ -321,29 +333,30 @@ export default function PopoverPage() {
                                 {filteredOptions.map((option) => (
                                     <Button
                                         key={option}
+                                        tag="label"
                                         className="w-full rounded-md"
                                         color="transparent"
                                         colorChecked="gray"
                                         variantChecked="light"
                                         size="sm"
-                                        input={
-                                            <input
-                                                type="checkbox"
-                                                value={option}
-                                                checked={values.includes(option)}
-                                                onChange={(event) => {
-                                                    const checked = event.target.checked;
-                                                    setValues((previous) =>
-                                                        checked
-                                                            ? [...previous, option]
-                                                            : previous.filter(
-                                                                  (value) => value !== option,
-                                                              ),
-                                                    );
-                                                }}
-                                            />
-                                        }
-                                        iconRight={
+                                    >
+                                        <input
+                                            type="checkbox"
+                                            value={option}
+                                            checked={values.includes(option)}
+                                            onChange={(event) => {
+                                                const checked = event.target.checked;
+                                                setValues((previous) =>
+                                                    checked
+                                                        ? [...previous, option]
+                                                        : previous.filter(
+                                                              (value) => value !== option,
+                                                          ),
+                                                );
+                                            }}
+                                        />
+                                        <ButtonContent>{option}</ButtonContent>
+                                        <ButtonIcon>
                                             <iconify-icon
                                                 icon="lucide:check"
                                                 className={
@@ -352,9 +365,7 @@ export default function PopoverPage() {
                                                         : "invisible"
                                                 }
                                             />
-                                        }
-                                    >
-                                        {option}
+                                        </ButtonIcon>
                                     </Button>
                                 ))}
                                 {!filteredOptions.length && (
@@ -370,11 +381,13 @@ export default function PopoverPage() {
                             className="w-56 justify-between rounded-md ring-1 ring-inset"
                             color="white"
                             onClick={toggle}
-                            iconRight={<iconify-icon icon="lucide:chevrons-up-down" />}
                         >
-                            <span className="block truncate">
+                            <ButtonContent className="truncate">
                                 {values.length ? values.join(", ") : "Select options"}
-                            </span>
+                            </ButtonContent>
+                            <ButtonIcon>
+                                <iconify-icon icon="lucide:chevrons-up-down" />
+                            </ButtonIcon>
                         </Button>
                     )}
                 </Popover>
@@ -403,9 +416,11 @@ export default function PopoverPage() {
                                 className="rounded-md ring-1 ring-inset"
                                 onClick={toggle}
                             >
-                                {animation === false
-                                    ? "animation={false}"
-                                    : `animation="${animation}"`}
+                                <ButtonContent>
+                                    {animation === false
+                                        ? "animation={false}"
+                                        : `animation="${animation}"`}
+                                </ButtonContent>
                             </Button>
                         )}
                     </Popover>
@@ -422,33 +437,33 @@ export default function PopoverPage() {
                     popover={() => (
                         <div className="flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-3 shadow-lg">
                             <p className="font-semibold">Share this page</p>
-                            <InputGroup
-                                color="gray"
-                                size="sm"
-                                className="items-center rounded-md"
-                                end={
-                                    <ButtonCopy
-                                        copy="https://example.com/p/42"
-                                        size="xs"
-                                        color="white"
-                                        className="mr-1 rounded ring-1 ring-inset"
-                                        icon={(copied) => (
-                                            <iconify-icon
-                                                icon={copied ? "lucide:check" : "lucide:clipboard"}
-                                            />
-                                        )}
-                                        tooltip={(copied) => (copied ? "Copied!" : "Copy")}
-                                    >
-                                        Copy
-                                    </ButtonCopy>
-                                }
-                            >
+                            <InputGroup color="gray" size="sm" className="rounded-md">
                                 <input
                                     type="text"
                                     value="https://example.com/p/42"
                                     readOnly
                                     aria-label="Link"
                                 />
+                                <ButtonCopy
+                                    copy="https://example.com/p/42"
+                                    size="xs"
+                                    color="white"
+                                    className="rounded ring-1 ring-inset"
+                                    tooltip={(copied) => (copied ? "Copied!" : "Copy")}
+                                >
+                                    {({ copied }) => (
+                                        <>
+                                            <ButtonIcon>
+                                                <iconify-icon
+                                                    icon={
+                                                        copied ? "lucide:check" : "lucide:clipboard"
+                                                    }
+                                                />
+                                            </ButtonIcon>
+                                            <ButtonContent>Copy</ButtonContent>
+                                        </>
+                                    )}
+                                </ButtonCopy>
                             </InputGroup>
                         </div>
                     )}
@@ -459,9 +474,11 @@ export default function PopoverPage() {
                             color="white"
                             className="rounded-md ring-1 ring-inset"
                             onClick={toggle}
-                            iconRight={<iconify-icon icon="lucide:share-2" />}
                         >
-                            Share
+                            <ButtonContent>Share</ButtonContent>
+                            <ButtonIcon>
+                                <iconify-icon icon="lucide:share-2" />
+                            </ButtonIcon>
                         </Button>
                     )}
                 </Popover>

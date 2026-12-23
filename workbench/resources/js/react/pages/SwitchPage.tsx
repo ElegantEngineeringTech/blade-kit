@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FieldInline, Switch } from "@/react/index";
+import { FieldContent, FieldHelp, FieldInline, FieldLabel, Switch } from "@/react/index";
 import DemoItem from "../demo/DemoItem";
 import DemoMatrix from "../demo/DemoMatrix";
 import DemoPage from "../demo/DemoPage";
@@ -116,13 +116,13 @@ export default function SwitchPage() {
             >
                 <div className="flex w-full max-w-lg flex-col divide-y divide-gray-200">
                     {settings.map((setting, i) => (
-                        <FieldInline
-                            key={setting.label}
-                            label={setting.label}
-                            help={setting.help}
-                            htmlFor={`switch-setting-${i}`}
-                            className="py-3 first:pt-0 last:pb-0"
-                        >
+                        <FieldInline key={setting.label} className="py-3 first:pt-0 last:pb-0">
+                            <FieldContent>
+                                <FieldLabel htmlFor={`switch-setting-${i}`}>
+                                    {setting.label}
+                                </FieldLabel>
+                                <FieldHelp>{setting.help}</FieldHelp>
+                            </FieldContent>
                             <Switch
                                 id={`switch-setting-${i}`}
                                 checked={setting.checked}

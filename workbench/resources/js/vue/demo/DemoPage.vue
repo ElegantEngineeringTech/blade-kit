@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Select } from "@/vue/index";
+import { Button, ButtonContent, ButtonIcon, Select } from "@/vue/index";
 import { components, currentSlug, url } from "../registry";
 
 withDefaults(
@@ -49,7 +49,7 @@ function navigate(event: Event) {
                     "
                     :aria-current="component.slug === current ? 'page' : undefined"
                 >
-                    {{ component.name }}
+                    <ButtonContent>{{ component.name }}</ButtonContent>
                 </Button>
             </nav>
         </aside>
@@ -65,9 +65,9 @@ function navigate(event: Event) {
                     class="rounded-md ring-1 ring-inset"
                     aria-label="All components"
                 >
-                    <template #icon>
+                    <ButtonIcon>
                         <iconify-icon icon="lucide:arrow-left"></iconify-icon>
-                    </template>
+                    </ButtonIcon>
                 </Button>
 
                 <Select
@@ -120,10 +120,10 @@ function navigate(event: Event) {
                     color="white"
                     class="rounded-md ring-1 ring-inset"
                 >
-                    <template #icon>
+                    <ButtonIcon>
                         <iconify-icon icon="lucide:arrow-left"></iconify-icon>
-                    </template>
-                    {{ previous.name }}
+                    </ButtonIcon>
+                    <ButtonContent>{{ previous.name }}</ButtonContent>
                 </Button>
                 <span v-else></span>
 
@@ -134,10 +134,10 @@ function navigate(event: Event) {
                     color="white"
                     class="rounded-md ring-1 ring-inset"
                 >
-                    {{ next.name }}
-                    <template #icon-right>
+                    <ButtonContent>{{ next.name }}</ButtonContent>
+                    <ButtonIcon>
                         <iconify-icon icon="lucide:arrow-right"></iconify-icon>
-                    </template>
+                    </ButtonIcon>
                 </Button>
             </footer>
         </main>

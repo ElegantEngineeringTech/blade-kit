@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { Button, Textarea, Tooltip } from "@/react/index";
+import { Button, ButtonContent, ButtonIcon, Textarea, Tooltip } from "@/react/index";
 import DemoItem from "../demo/DemoItem";
 import DemoMatrix from "../demo/DemoMatrix";
 import DemoPage from "../demo/DemoPage";
 import DemoSection from "../demo/DemoSection";
 
-const sizes = ["xs", "sm", "base", "lg", "xl"];
+const sizes = ["xs", "sm", "md", "lg", "xl"];
 const maxLength = 120;
 
 const toolbar = [
@@ -202,8 +202,11 @@ export default function TextareaPage() {
                                                 color="transparent"
                                                 className="rounded-full text-gray-500 hover:bg-gray-100"
                                                 aria-label={item.label}
-                                                icon={<iconify-icon icon={item.icon} />}
-                                            />
+                                            >
+                                                <ButtonIcon>
+                                                    <iconify-icon icon={item.icon} />
+                                                </ButtonIcon>
+                                            </Button>
                                         )}
                                     </Tooltip>
                                 ))}
@@ -216,7 +219,7 @@ export default function TextareaPage() {
                                 className="rounded-md"
                                 disabled={!comment.trim()}
                             >
-                                Comment
+                                <ButtonContent>Comment</ButtonContent>
                             </Button>
                         </div>
                     </form>

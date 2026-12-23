@@ -28,6 +28,9 @@ class TestCase extends Orchestra
     {
         config()->set('database.default', 'testing');
 
+        // The demo server compiles the views with Blaze, the tests don't: sharing them breaks the tests
+        config()->set('view.compiled', __DIR__.'/../build/views');
+
         /*
         $migration = include __DIR__.'/../database/migrations/create_blade-kit_table.php.stub';
         $migration->up();

@@ -2,7 +2,7 @@
 
 @props([
     'rows' => 1,
-    'size' => 'base',
+    'size' => 'md',
     'color' => null,
     'variant' => 'solid',
     'autocomplete' => 'off',

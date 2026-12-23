@@ -7,45 +7,43 @@
 @endphp
 
 <x-demo.page title="Accordion"
-    description="A disclosure that shows and hides its content with x-collapse. Pass your own trigger in the button slot; it exposes expanded to its children."
-    :tags="['x-kit::accordion', 'x-kit::accordion.button']">
+    description="A disclosure that shows and hides its content with x-collapse. Compose it from accordion.button and accordion.content; expanded is available to everything inside."
+    :tags="['x-kit::accordion', 'x-kit::accordion.button', 'x-kit::accordion.content']">
 
     <x-demo.section title="Basic" description="Collapsed by default. x-kit::accordion.button wires the click handler and aria attributes.">
         <x-kit::accordion class="w-full max-w-md rounded-lg ring-1 ring-gray-200">
-            <x-slot:button>
-                <x-kit::accordion.button color="transparent" class="w-full font-semibold">
-                    Shipping details
-                    <x-slot:icon-right class="ml-auto transition-transform" x-bind:class="expanded && 'rotate-180'">
-                        <iconify-icon icon="lucide:chevron-down"></iconify-icon>
-                    </x-slot:icon-right>
-                </x-kit::accordion.button>
-            </x-slot:button>
+            <x-kit::accordion.button color="transparent" class="w-full font-semibold">
+                <x-kit::button.content>Shipping details</x-kit::button.content>
+                <x-kit::button.icon class="ml-auto transition-transform" x-bind:class="expanded && 'rotate-180'">
+                    <iconify-icon icon="lucide:chevron-down"></iconify-icon>
+                </x-kit::button.icon>
+            </x-kit::accordion.button>
 
-            <p class="px-3 pb-3 text-sm text-gray-600">
+            <x-kit::accordion.content class="px-3 pb-3 text-sm text-gray-600">
                 Orders ship within 2 business days. You will receive a tracking link by email.
-            </p>
+            </x-kit::accordion.content>
         </x-kit::accordion>
     </x-demo.section>
 
     <x-demo.section title="Expanded" description="Open on first render with the expanded prop.">
         <x-kit::accordion expanded class="w-full max-w-md rounded-lg ring-1 ring-gray-200">
-            <x-slot:button>
-                <x-kit::accordion.button color="transparent" class="w-full font-semibold">
-                    Order summary
-                    <x-slot:icon-right class="ml-auto transition-transform" x-bind:class="expanded && 'rotate-180'">
-                        <iconify-icon icon="lucide:chevron-down"></iconify-icon>
-                    </x-slot:icon-right>
-                </x-kit::accordion.button>
-            </x-slot:button>
+            <x-kit::accordion.button color="transparent" class="w-full font-semibold">
+                <x-kit::button.content>Order summary</x-kit::button.content>
+                <x-kit::button.icon class="ml-auto transition-transform" x-bind:class="expanded && 'rotate-180'">
+                    <iconify-icon icon="lucide:chevron-down"></iconify-icon>
+                </x-kit::button.icon>
+            </x-kit::accordion.button>
 
-            <dl class="grid grid-cols-2 gap-1 px-3 pb-3 text-sm">
-                <dt class="text-gray-500">Subtotal</dt>
-                <dd class="text-right">€48.00</dd>
-                <dt class="text-gray-500">Shipping</dt>
-                <dd class="text-right">€4.90</dd>
-                <dt class="font-semibold">Total</dt>
-                <dd class="text-right font-semibold">€52.90</dd>
-            </dl>
+            <x-kit::accordion.content>
+                <dl class="grid grid-cols-2 gap-1 px-3 pb-3 text-sm">
+                    <dt class="text-gray-500">Subtotal</dt>
+                    <dd class="text-right">€48.00</dd>
+                    <dt class="text-gray-500">Shipping</dt>
+                    <dd class="text-right">€4.90</dd>
+                    <dt class="font-semibold">Total</dt>
+                    <dd class="text-right font-semibold">€52.90</dd>
+                </dl>
+            </x-kit::accordion.content>
         </x-kit::accordion>
     </x-demo.section>
 
@@ -53,17 +51,15 @@
         <div class="w-full max-w-xl divide-y divide-gray-200 rounded-lg ring-1 ring-gray-200">
             @foreach ($faq as $question => $answer)
                 <x-kit::accordion>
-                    <x-slot:button>
-                        <x-kit::accordion.button color="transparent" size="lg" class="w-full text-left font-semibold">
-                            {{ $question }}
-                            <x-slot:icon-right class="ml-auto">
-                                <iconify-icon icon="lucide:plus" x-show="!expanded"></iconify-icon>
-                                <iconify-icon icon="lucide:minus" x-show="expanded" x-cloak></iconify-icon>
-                            </x-slot:icon-right>
-                        </x-kit::accordion.button>
-                    </x-slot:button>
+                    <x-kit::accordion.button color="transparent" size="lg" class="w-full text-left font-semibold">
+                        <x-kit::button.content>{{ $question }}</x-kit::button.content>
+                        <x-kit::button.icon class="ml-auto">
+                            <iconify-icon icon="lucide:plus" x-show="!expanded"></iconify-icon>
+                            <iconify-icon icon="lucide:minus" x-show="expanded" x-cloak></iconify-icon>
+                        </x-kit::button.icon>
+                    </x-kit::accordion.button>
 
-                    <p class="px-3 pb-3 text-gray-600">{{ $answer }}</p>
+                    <x-kit::accordion.content class="px-3 pb-3 text-gray-600">{{ $answer }}</x-kit::accordion.content>
                 </x-kit::accordion>
             @endforeach
         </div>
@@ -73,46 +69,43 @@
         <div class="flex w-full max-w-xl flex-col gap-2">
             @foreach (['lucide:user' => 'Account', 'lucide:bell' => 'Notifications', 'lucide:lock' => 'Privacy'] as $icon => $title)
                 <x-kit::accordion class="rounded-lg bg-white shadow-sm ring-1 ring-gray-200" :expanded="$loop->first">
-                    <x-slot:button>
-                        <x-kit::accordion.button color="transparent" class="w-full rounded-lg font-semibold">
-                            <x-slot:icon>
-                                <iconify-icon icon="{{ $icon }}"></iconify-icon>
-                            </x-slot:icon>
-                            {{ $title }}
-                            <x-slot:icon-right class="ml-auto text-gray-400 transition-transform"
-                                x-bind:class="expanded && 'rotate-90'">
-                                <iconify-icon icon="lucide:chevron-right"></iconify-icon>
-                            </x-slot:icon-right>
-                        </x-kit::accordion.button>
-                    </x-slot:button>
+                    <x-kit::accordion.button color="transparent" class="w-full rounded-lg font-semibold">
+                        <x-kit::button.icon>
+                            <iconify-icon icon="{{ $icon }}"></iconify-icon>
+                        </x-kit::button.icon>
+                        <x-kit::button.content>{{ $title }}</x-kit::button.content>
+                        <x-kit::button.icon class="ml-auto text-gray-400 transition-transform"
+                            x-bind:class="expanded && 'rotate-90'">
+                            <iconify-icon icon="lucide:chevron-right"></iconify-icon>
+                        </x-kit::button.icon>
+                    </x-kit::accordion.button>
 
-                    <div class="flex flex-col gap-2 border-t border-gray-200 p-3 text-sm">
+                    <x-kit::accordion.content class="flex flex-col gap-2 border-t border-gray-200 p-3 text-sm">
                         <label class="flex items-center justify-between gap-3">
                             Enable {{ strtolower($title) }} settings
                             <x-kit::switch :checked="$loop->first" />
                         </label>
-                    </div>
+                    </x-kit::accordion.content>
                 </x-kit::accordion>
             @endforeach
         </div>
     </x-demo.section>
 
-    <x-demo.section title="Custom trigger" description="Any element in the button slot can toggle expanded, not only x-kit::accordion.button.">
+    <x-demo.section title="Custom trigger" description="Any element in the accordion can toggle expanded, not only x-kit::accordion.button.">
         <x-kit::accordion class="w-full max-w-md">
-            <x-slot:button>
-                <button type="button" class="text-sm font-semibold text-sky-600 hover:underline"
-                    x-on:click="expanded = !expanded" x-bind:aria-expanded="expanded"
-                    x-bind:aria-controls="$id('accordion')"
-                    x-text="expanded ? 'Hide advanced options' : 'Show advanced options'">
-                </button>
-            </x-slot:button>
+            <button type="button" class="text-sm font-semibold text-sky-600 hover:underline"
+                x-on:click="expanded = !expanded" x-bind:aria-expanded="expanded"
+                x-bind:aria-controls="$id('accordion')"
+                x-text="expanded ? 'Hide advanced options' : 'Show advanced options'">
+            </button>
 
-            <div class="mt-3 flex flex-col gap-3">
-                <x-kit::field label="Webhook URL" for="accordion-webhook">
+            <x-kit::accordion.content class="mt-3 flex flex-col gap-3">
+                <x-kit::field>
+                    <x-kit::field.label for="accordion-webhook">Webhook URL</x-kit::field.label>
                     <x-kit::input.base id="accordion-webhook" color="white" class="rounded-md ring-1 ring-inset"
                         placeholder="https://" />
                 </x-kit::field>
-            </div>
+            </x-kit::accordion.content>
         </x-kit::accordion>
     </x-demo.section>
 

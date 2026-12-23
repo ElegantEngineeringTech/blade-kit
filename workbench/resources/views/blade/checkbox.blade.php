@@ -89,8 +89,12 @@
     </x-demo.section>
 
     <x-demo.section title="Inline field" description="Pair with x-kit::field.inline for a label, help text and error in one row.">
-        <x-kit::field.inline label="Accept the terms" help="You can withdraw your consent at any time." for="checkbox-terms"
+        <x-kit::field.inline
             class="w-full max-w-md">
+            <x-kit::field.content>
+                <x-kit::field.label for="checkbox-terms">Accept the terms</x-kit::field.label>
+                <x-kit::field.help>You can withdraw your consent at any time.</x-kit::field.help>
+            </x-kit::field.content>
             <x-kit::checkbox id="checkbox-terms" class="text-lg" />
         </x-kit::field.inline>
     </x-demo.section>

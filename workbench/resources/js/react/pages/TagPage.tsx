@@ -1,11 +1,19 @@
 import { useState } from "react";
-import { Button, Tag, Tooltip } from "@/react/index";
+import {
+    Button,
+    ButtonContent,
+    ButtonIcon,
+    Tag,
+    TagContent,
+    TagIcon,
+    Tooltip,
+} from "@/react/index";
 import DemoItem from "../demo/DemoItem";
 import DemoMatrix from "../demo/DemoMatrix";
 import DemoPage from "../demo/DemoPage";
 import DemoSection from "../demo/DemoSection";
 
-const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
+const sizes = ["2xs", "xs", "sm", "md", "lg", "xl"];
 
 const initialTags = ["design", "laravel", "vue", "tailwind"];
 
@@ -29,8 +37,8 @@ export default function TagPage() {
     return (
         <DemoPage
             title="Tag"
-            description="A compact label for statuses, categories and filters, with optional icons and a trailing button. Size 2xs by default."
-            tags={["Tag", "TagIcon"]}
+            description="A compact label for statuses, categories and filters, composed like a button. Size 2xs by default."
+            tags={["Tag", "TagIcon", "TagContent"]}
         >
             <DemoSection
                 title="Colors"
@@ -38,13 +46,11 @@ export default function TagPage() {
             >
                 <DemoMatrix>
                     {(color, variant) => (
-                        <Tag
-                            color={color}
-                            variant={variant}
-                            className="rounded-md"
-                            icon={<iconify-icon icon="lucide:tag" />}
-                        >
-                            Tag
+                        <Tag color={color} variant={variant} className="rounded-md">
+                            <TagIcon>
+                                <iconify-icon icon="lucide:tag" />
+                            </TagIcon>
+                            <TagContent>Tag</TagContent>
                         </Tag>
                     )}
                 </DemoMatrix>
@@ -53,90 +59,71 @@ export default function TagPage() {
             <DemoSection title="Sizes">
                 {sizes.map((size) => (
                     <DemoItem key={size} label={size}>
-                        <Tag
-                            size={size}
-                            color="sky"
-                            variant="light"
-                            className="rounded-md"
-                            icon={<iconify-icon icon="lucide:tag" />}
-                        >
-                            Tag
+                        <Tag size={size} color="sky" variant="light" className="rounded-md">
+                            <TagIcon>
+                                <iconify-icon icon="lucide:tag" />
+                            </TagIcon>
+                            <TagContent>Tag</TagContent>
                         </Tag>
                     </DemoItem>
                 ))}
             </DemoSection>
 
             <DemoSection title="Shapes">
-                <Tag color="gray">rounded-none</Tag>
+                <Tag color="gray">
+                    <TagContent>rounded-none</TagContent>
+                </Tag>
                 <Tag color="gray" className="rounded">
-                    rounded
+                    <TagContent>rounded</TagContent>
                 </Tag>
                 <Tag color="gray" className="rounded-md">
-                    rounded-md
+                    <TagContent>rounded-md</TagContent>
                 </Tag>
                 <Tag color="gray" className="rounded-full">
-                    rounded-full
+                    <TagContent>rounded-full</TagContent>
                 </Tag>
                 <Tag color="white" className="rounded-full ring-1 ring-inset">
-                    ring-1
+                    <TagContent>ring-1</TagContent>
                 </Tag>
             </DemoSection>
 
             <DemoSection
-                title="Icons"
-                description="icon and iconRight props. offset={false} removes the negative margin around icons."
+                title="Composition"
+                description="Compose TagIcon and TagContent in any order: the tag handles the spacing."
             >
-                <DemoItem label="icon">
-                    <Tag
-                        color="emerald"
-                        variant="light"
-                        className="rounded-full"
-                        icon={<iconify-icon icon="lucide:circle-check" />}
-                    >
-                        Paid
+                <DemoItem label="icon + content">
+                    <Tag color="emerald" variant="light" className="rounded-full">
+                        <TagIcon>
+                            <iconify-icon icon="lucide:circle-check" />
+                        </TagIcon>
+                        <TagContent>Paid</TagContent>
                     </Tag>
                 </DemoItem>
 
-                <DemoItem label="iconRight">
-                    <Tag
-                        color="white"
-                        className="rounded-full ring-1 ring-inset"
-                        iconRight={<iconify-icon icon="lucide:arrow-up-down" />}
-                    >
-                        Sort
+                <DemoItem label="content + icon">
+                    <Tag color="white" className="rounded-full ring-1 ring-inset">
+                        <TagContent>Sort</TagContent>
+                        <TagIcon>
+                            <iconify-icon icon="lucide:arrow-up-down" />
+                        </TagIcon>
                     </Tag>
                 </DemoItem>
 
                 <DemoItem label="status dot">
-                    <Tag
-                        color="white"
-                        className="rounded-full ring-1 ring-inset"
-                        icon={
+                    <Tag color="white" className="rounded-full ring-1 ring-inset">
+                        <TagIcon>
                             <span className="flex size-full items-center justify-center">
                                 <span className="size-2 rounded-full bg-emerald-500" />
                             </span>
-                        }
-                    >
-                        Online
-                    </Tag>
-                </DemoItem>
-
-                <DemoItem label="offset={false}">
-                    <Tag
-                        color="emerald"
-                        variant="light"
-                        offset={false}
-                        className="rounded-full"
-                        icon={<iconify-icon icon="lucide:circle-check" />}
-                    >
-                        Paid
+                        </TagIcon>
+                        <TagContent>Online</TagContent>
                     </Tag>
                 </DemoItem>
             </DemoSection>
 
             <DemoSection
                 title="Removable"
-                description="The button prop sits flush against the edge, ideal for a remove action."
+                description="A Button directly in the tag sits flush against the edge, ideal for a remove action."
             >
                 <div className="flex flex-wrap gap-2">
                     {tags.map((tag) => (
@@ -145,18 +132,19 @@ export default function TagPage() {
                             color="white"
                             size="xs"
                             className="rounded-full ring-1 ring-inset"
-                            button={
-                                <Button
-                                    color="transparent"
-                                    size="xs"
-                                    className="rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-900"
-                                    aria-label={`Remove ${tag}`}
-                                    onClick={() => remove(tag)}
-                                    icon={<iconify-icon icon="lucide:x" />}
-                                />
-                            }
                         >
-                            {tag}
+                            <TagContent>{tag}</TagContent>
+                            <Button
+                                color="transparent"
+                                size="xs"
+                                className="rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-900"
+                                aria-label={`Remove ${tag}`}
+                                onClick={() => remove(tag)}
+                            >
+                                <ButtonIcon>
+                                    <iconify-icon icon="lucide:x" />
+                                </ButtonIcon>
+                            </Button>
                         </Tag>
                     ))}
                     {!tags.length && (
@@ -166,7 +154,7 @@ export default function TagPage() {
                             className="rounded-full ring-1 ring-inset"
                             onClick={() => setTags([...initialTags])}
                         >
-                            Reset
+                            <ButtonContent>Reset</ButtonContent>
                         </Button>
                     )}
                 </div>
@@ -174,17 +162,14 @@ export default function TagPage() {
 
             <DemoSection
                 title="Truncate"
-                description="truncate lets a long label shrink with an ellipsis inside a constrained width."
+                description="Add truncate to the content to cut a long label with an ellipsis. The tag shrinks to fit its parent."
             >
                 <div className="flex w-48 gap-2 rounded-md border border-dashed border-gray-300 p-2">
-                    <Tag
-                        color="purple"
-                        variant="light"
-                        truncate
-                        className="min-w-0 rounded-md"
-                        icon={<iconify-icon icon="lucide:file" />}
-                    >
-                        quarterly-report-final-v3.pdf
+                    <Tag color="purple" variant="light" className="rounded-md">
+                        <TagIcon>
+                            <iconify-icon icon="lucide:file" />
+                        </TagIcon>
+                        <TagContent className="truncate">quarterly-report-final-v3.pdf</TagContent>
                     </Tag>
                 </div>
             </DemoSection>
@@ -200,7 +185,7 @@ export default function TagPage() {
                     variant="light"
                     className="rounded-md hover:underline"
                 >
-                    #laravel
+                    <TagContent>#laravel</TagContent>
                 </Tag>
                 <Tooltip tooltip="Waiting for review since 2 days">
                     {({ trigger }) => (
@@ -210,9 +195,11 @@ export default function TagPage() {
                             color="amber"
                             variant="light"
                             className="rounded-md"
-                            icon={<iconify-icon icon="lucide:clock" />}
                         >
-                            Pending
+                            <TagIcon>
+                                <iconify-icon icon="lucide:clock" />
+                            </TagIcon>
+                            <TagContent>Pending</TagContent>
                         </Tag>
                     )}
                 </Tooltip>
@@ -238,7 +225,7 @@ export default function TagPage() {
                             checked={activeFilters.includes(filter)}
                             onChange={(event) => toggleFilter(filter, event.target.checked)}
                         />
-                        {filter}
+                        <TagContent>{filter}</TagContent>
                     </Tag>
                 ))}
                 <p className="w-full font-mono text-xs text-gray-500">

@@ -8,7 +8,7 @@ type InputProps = Omit<ComponentProps<"input">, "size"> & {
 };
 
 export default function Input({
-    size = "base",
+    size = "md",
     color = "white",
     variant = "solid",
     className,

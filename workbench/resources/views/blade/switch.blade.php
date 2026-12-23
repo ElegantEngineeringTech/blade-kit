@@ -71,8 +71,12 @@
                 ['Login alerts', 'Email me when there is a sign-in from a new device.', true],
                 ['Marketing emails', 'News, offers and product announcements.', false],
             ] as [$label, $help, $checked])
-                <x-kit::field.inline :label="$label" :help="$help" :for="'switch-setting-' . $loop->index"
+                <x-kit::field.inline
                     class="py-3 first:pt-0 last:pb-0">
+                    <x-kit::field.content>
+                        <x-kit::field.label :for="'switch-setting-' . $loop->index">{{ $label }}</x-kit::field.label>
+                        <x-kit::field.help>{{ $help }}</x-kit::field.help>
+                    </x-kit::field.content>
                     <x-kit::switch :id="'switch-setting-' . $loop->index" :checked="$checked" />
                 </x-kit::field.inline>
             @endforeach

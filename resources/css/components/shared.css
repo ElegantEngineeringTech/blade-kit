@@ -21,8 +21,6 @@
                 @apply px-2.5 py-1.5 min-w-8;
             }
 
-            &[data-size="base"],
-            &.el-size-base,
             &[data-size="md"],
             &.el-size-md,
             &[data-size="lg"],
@@ -43,8 +41,6 @@
 
             &[data-size="sm"],
             &.el-size-sm,
-            &[data-size="base"],
-            &.el-size-base,
             &[data-size="md"],
             &.el-size-md {
                 @apply text-sm;
@@ -72,6 +68,56 @@
             &.el-size-4xl {
                 @apply text-3xl leading-normal;
             }
+        }
+
+        /*
+         * A tag, button or select directly in an input or an alert has the same space beside
+         * it as above and below it: half of what it is smaller by. Heights are in spacing
+         * units (9 is 36px).
+         */
+        .el-input,
+        .el-alert,
+        :is(.el-input, .el-alert) > :is(.el-button, .el-tag, .el-select) {
+            &[data-size="2xs"],
+            &.el-size-2xs {
+                --el-height: 6;
+            }
+
+            &[data-size="xs"],
+            &.el-size-xs {
+                --el-height: 7;
+            }
+
+            &[data-size="sm"],
+            &.el-size-sm {
+                --el-height: 8;
+            }
+
+            &[data-size="md"],
+            &.el-size-md {
+                --el-height: 9;
+            }
+
+            &[data-size="lg"],
+            &.el-size-lg {
+                --el-height: 10;
+            }
+
+            &[data-size="xl"],
+            &.el-size-xl {
+                --el-height: 11;
+            }
+        }
+
+        .el-input,
+        .el-alert {
+            --el-group-height: var(--el-height);
+        }
+
+        :is(.el-input, .el-alert) > :is(.el-button, .el-tag, .el-select) {
+            --el-addon-space: calc(
+                max(0, var(--el-group-height) - var(--el-height)) / 2 * var(--spacing)
+            );
         }
 
         :where(.el-bg, .el-ring, .el-border, .el-shadow, .el-button, .el-input) {

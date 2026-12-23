@@ -1,16 +1,16 @@
 import { useState } from "react";
-import { Alert, Button } from "@/react/index";
+import { Alert, AlertContent, AlertIcon, Button, ButtonContent, ButtonIcon } from "@/react/index";
 import DemoMatrix from "../demo/DemoMatrix";
 import DemoPage from "../demo/DemoPage";
 import DemoSection from "../demo/DemoSection";
 
-const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
+const sizes = ["2xs", "xs", "sm", "md", "lg", "xl"];
 const styles = [
     { color: "emerald", variant: "light", className: "rounded-none", label: "rounded-none" },
     {
         color: "emerald",
         variant: "light",
-        className: "rounded-full px-5",
+        className: "rounded-full px-4",
         label: "rounded-full",
     },
     {
@@ -40,8 +40,8 @@ export default function AlertPage() {
     return (
         <DemoPage
             title="Alert"
-            description="A message banner with an optional icon. sky (light variant) and size lg by default."
-            tags={["Alert"]}
+            description="A message banner, composed from AlertIcon and AlertContent. sky (light variant) and size lg by default."
+            tags={["Alert", "AlertIcon", "AlertContent"]}
         >
             <DemoSection
                 title="Colors"
@@ -52,11 +52,13 @@ export default function AlertPage() {
                         <Alert
                             color={color}
                             variant={variant}
-                            size="base"
+                            size="md"
                             className="w-full min-w-52 rounded-md"
-                            icon={<iconify-icon icon="lucide:info" />}
                         >
-                            Your trial ends soon.
+                            <AlertIcon>
+                                <iconify-icon icon="lucide:info" />
+                            </AlertIcon>
+                            <AlertContent>Your trial ends soon.</AlertContent>
                         </Alert>
                     )}
                 </DemoMatrix>
@@ -65,13 +67,11 @@ export default function AlertPage() {
             <DemoSection title="Sizes" description="Scales padding, text and icon.">
                 <div className="flex w-full flex-col items-start gap-2">
                     {sizes.map((size) => (
-                        <Alert
-                            key={size}
-                            size={size}
-                            className="rounded-md"
-                            icon={<iconify-icon icon="lucide:info" />}
-                        >
-                            Size {size}
+                        <Alert key={size} size={size} className="rounded-md">
+                            <AlertIcon>
+                                <iconify-icon icon="lucide:info" />
+                            </AlertIcon>
+                            <AlertContent>Size {size}</AlertContent>
                         </Alert>
                     ))}
                 </div>
@@ -79,20 +79,21 @@ export default function AlertPage() {
 
             <DemoSection title="Without icon">
                 <Alert color="gray" className="w-full rounded-md">
-                    Scheduled maintenance on Sunday from 2:00 to 4:00 UTC.
+                    <AlertContent>
+                        Scheduled maintenance on Sunday from 2:00 to 4:00 UTC.
+                    </AlertContent>
                 </Alert>
             </DemoSection>
 
             <DemoSection
                 title="Title, description and actions"
-                description="The content is children: compose freely. Links are underlined automatically."
+                description="Put anything in AlertContent. Links are underlined automatically."
             >
-                <Alert
-                    color="amber"
-                    className="w-full rounded-lg"
-                    icon={<iconify-icon icon="lucide:triangle-alert" />}
-                >
-                    <div className="flex grow flex-col gap-1">
+                <Alert color="amber" className="w-full rounded-lg">
+                    <AlertIcon>
+                        <iconify-icon icon="lucide:triangle-alert" />
+                    </AlertIcon>
+                    <AlertContent className="flex flex-col gap-1">
                         <p className="font-semibold">Your subscription is about to expire</p>
                         <p className="text-sm">
                             Renew before June 30 to keep access to your projects.{" "}
@@ -100,40 +101,42 @@ export default function AlertPage() {
                         </p>
                         <div className="mt-2 flex gap-2">
                             <Button size="sm" color="amber" className="rounded-md">
-                                Renew now
+                                <ButtonContent>Renew now</ButtonContent>
                             </Button>
                             <Button
                                 size="sm"
                                 color="transparent"
                                 className="rounded-md hover:bg-amber-400/20"
                             >
-                                Remind me later
+                                <ButtonContent>Remind me later</ButtonContent>
                             </Button>
                         </div>
-                    </div>
+                    </AlertContent>
                 </Alert>
             </DemoSection>
 
             <DemoSection
                 title="Dismissible"
-                description="Add a close button and render the alert conditionally."
+                description="Add a button directly in the alert, and render it conditionally. The button has the same space on every side."
             >
                 <div className="w-full">
                     {open ? (
-                        <Alert
-                            color="sky"
-                            className="items-center rounded-md"
-                            icon={<iconify-icon icon="lucide:info" />}
-                        >
-                            <span className="grow">You can dismiss this message.</span>
+                        <Alert color="sky" className="rounded-md">
+                            <AlertIcon>
+                                <iconify-icon icon="lucide:info" />
+                            </AlertIcon>
+                            <AlertContent>You can dismiss this message.</AlertContent>
                             <Button
                                 size="xs"
                                 color="transparent"
-                                className="-my-1 rounded-md hover:bg-sky-400/20"
+                                className="rounded-md hover:bg-sky-400/20"
                                 aria-label="Dismiss"
                                 onClick={() => setOpen(false)}
-                                icon={<iconify-icon icon="lucide:x" />}
-                            />
+                            >
+                                <ButtonIcon>
+                                    <iconify-icon icon="lucide:x" />
+                                </ButtonIcon>
+                            </Button>
                         </Alert>
                     ) : (
                         <Button
@@ -142,7 +145,7 @@ export default function AlertPage() {
                             className="rounded-md ring-1 ring-inset"
                             onClick={() => setOpen(true)}
                         >
-                            Show again
+                            <ButtonContent>Show again</ButtonContent>
                         </Button>
                     )}
                 </div>
@@ -157,7 +160,7 @@ export default function AlertPage() {
                             variant={style.variant}
                             className={style.className}
                         >
-                            {style.label}
+                            <AlertContent>{style.label}</AlertContent>
                         </Alert>
                     ))}
                 </div>

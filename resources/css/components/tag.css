@@ -1,28 +1,37 @@
 @layer components {
     .el-tag {
-        @apply font-semibold relative align-middle inline-flex items-center whitespace-nowrap;
+        @apply shrink-0 font-semibold relative align-middle inline-flex items-center whitespace-nowrap;
 
         &:where([data-variant="elevated"], .el-variant-elevated) {
             @apply ring-1 ring-inset;
         }
 
+        /* Text needs a bit more room on its sides than the even padding of the tag */
         & .el-tag-content {
-            @apply inline-block grow text-center;
+            @apply min-w-0 grow px-1 text-center;
         }
 
-        & .el-tag-content + .el-tag-button {
-            @apply ml-1;
+        /* A label can only be cut in a tag that is allowed to get smaller than it */
+        &:has(> .el-tag-content.truncate) {
+            @apply shrink max-w-full;
         }
 
         & .el-tag-icon {
-            @apply shrink-0 inline-block leading-none;
+            @apply shrink-0 leading-none;
         }
 
+        /*
+         * Like the button: the padding is the same on every side, and the parts that need
+         * more room add their own. A button cancels it, to sit flush against the edge.
+         */
         &[data-size="2xs"],
         &.el-size-2xs {
-            & .el-tag-button {
-                @apply -my-1 -mr-2;
+            @apply p-1 min-w-6;
+
+            & > .el-button {
+                @apply -my-1 first:-ml-1 last:-mr-1;
             }
+
             & .el-tag-icon {
                 @apply size-4 p-px text-sm;
             }
@@ -30,8 +39,10 @@
 
         &[data-size="xs"],
         &.el-size-xs {
-            & .el-tag-button {
-                @apply -my-1.5 -mr-2.5;
+            @apply p-1.5 min-w-7;
+
+            & > .el-button {
+                @apply -my-1.5 first:-ml-1.5 last:-mr-1.5;
             }
 
             & .el-tag-icon {
@@ -41,8 +52,10 @@
 
         &[data-size="sm"],
         &.el-size-sm {
-            & .el-tag-button {
-                @apply -my-1.5 -mr-2.5;
+            @apply p-1.5 min-w-8;
+
+            & > .el-button {
+                @apply -my-1.5 first:-ml-1.5 last:-mr-1.5;
             }
 
             & .el-tag-icon {
@@ -51,12 +64,13 @@
         }
 
         &[data-size="md"],
-        &.el-size-md,
-        &[data-size="base"],
-        &.el-size-base {
-            & .el-tag-button {
-                @apply -my-2 -mr-3;
+        &.el-size-md {
+            @apply p-2 min-w-9;
+
+            & > .el-button {
+                @apply -my-2 first:-ml-2 last:-mr-2;
             }
+
             & .el-tag-icon {
                 @apply size-5 p-0.5 text-base;
             }
@@ -64,8 +78,10 @@
 
         &[data-size="lg"],
         &.el-size-lg {
-            & .el-tag-button {
-                @apply -my-2 -mr-3;
+            @apply p-2 min-w-9;
+
+            & > .el-button {
+                @apply -my-2 first:-ml-2 last:-mr-2;
             }
 
             & .el-tag-icon {
@@ -75,8 +91,10 @@
 
         &[data-size="xl"],
         &.el-size-xl {
-            & .el-tag-button {
-                @apply -my-2 -mr-3;
+            @apply p-2 min-w-9;
+
+            & > .el-button {
+                @apply -my-2 first:-ml-2 last:-mr-2;
             }
 
             & .el-tag-icon {

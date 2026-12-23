@@ -2,12 +2,20 @@ import clsx from "clsx";
 import {
     Accordion,
     AccordionButton,
+    AccordionContent,
     Alert,
+    AlertContent,
+    AlertIcon,
     Badge,
     Button,
+    ButtonBadge,
+    ButtonContent,
     ButtonCopy,
+    ButtonIcon,
     Checkbox,
     Field,
+    FieldHelp,
+    FieldLabel,
     Input,
     InputCard,
     InputGroup,
@@ -23,6 +31,8 @@ import {
     Select,
     Switch,
     Tag,
+    TagContent,
+    TagIcon,
     Textarea,
     Tooltip,
 } from "@/react/index";
@@ -77,7 +87,7 @@ export default function IndexPage() {
                         color="transparent"
                         className="text-gray-600 hover:text-gray-900"
                     >
-                        Blade
+                        <ButtonContent>Blade</ButtonContent>
                     </Button>
                     <Button
                         tag="a"
@@ -86,7 +96,7 @@ export default function IndexPage() {
                         color="transparent"
                         className="text-gray-600 hover:text-gray-900"
                     >
-                        Vue
+                        <ButtonContent>Vue</ButtonContent>
                     </Button>
                     <Button
                         tag="a"
@@ -95,7 +105,7 @@ export default function IndexPage() {
                         color="white"
                         className="shadow-sm ring-1 ring-inset"
                     >
-                        React
+                        <ButtonContent>React</ButtonContent>
                     </Button>
                 </div>
             </header>
@@ -104,27 +114,23 @@ export default function IndexPage() {
                 <div className="-mr-px grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
                     <DemoCell title="Button" href={url("button")}>
                         <div className="flex flex-wrap items-center justify-center gap-2">
-                            <Button
-                                color="black"
-                                className="rounded-md"
-                                icon={<iconify-icon icon="lucide:plus" />}
-                            >
-                                New project
+                            <Button color="black" className="rounded-md">
+                                <ButtonIcon>
+                                    <iconify-icon icon="lucide:plus" />
+                                </ButtonIcon>
+                                <ButtonContent>New project</ButtonContent>
                             </Button>
                             <Button color="white" className="rounded-md ring-1 ring-inset">
-                                Cancel
+                                <ButtonContent>Cancel</ButtonContent>
                             </Button>
                         </div>
 
                         <div className="flex flex-wrap items-center justify-center gap-2">
-                            <Button
-                                color="rose"
-                                variant="light"
-                                size="sm"
-                                className="rounded-md"
-                                icon={<iconify-icon icon="lucide:trash-2" />}
-                            >
-                                Delete
+                            <Button color="rose" variant="light" size="sm" className="rounded-md">
+                                <ButtonIcon>
+                                    <iconify-icon icon="lucide:trash-2" />
+                                </ButtonIcon>
+                                <ButtonContent>Delete</ButtonContent>
                             </Button>
                             <Button
                                 color="white"
@@ -132,7 +138,7 @@ export default function IndexPage() {
                                 className="rounded-md ring-1 ring-inset"
                                 loading
                             >
-                                Saving
+                                <ButtonContent>Saving</ButtonContent>
                             </Button>
                             <ButtonCopy
                                 copy="npm install"
@@ -140,13 +146,16 @@ export default function IndexPage() {
                                 size="sm"
                                 className="rounded-full ring-1 ring-inset"
                                 aria-label="Copy"
-                                icon={(copied) => (
-                                    <iconify-icon
-                                        icon={copied ? "lucide:check" : "lucide:clipboard"}
-                                    />
-                                )}
                                 tooltip={(copied) => (copied ? "Copied!" : "Copy")}
-                            />
+                            >
+                                {({ copied }) => (
+                                    <ButtonIcon>
+                                        <iconify-icon
+                                            icon={copied ? "lucide:check" : "lucide:clipboard"}
+                                        />
+                                    </ButtonIcon>
+                                )}
+                            </ButtonCopy>
                         </div>
                     </DemoCell>
 
@@ -165,9 +174,11 @@ export default function IndexPage() {
                                             role="menuitem"
                                             className="w-full rounded-md hover:bg-gray-100"
                                             onClick={hide}
-                                            icon={<iconify-icon icon={item.icon} />}
                                         >
-                                            {item.label}
+                                            <ButtonIcon>
+                                                <iconify-icon icon={item.icon} />
+                                            </ButtonIcon>
+                                            <ButtonContent>{item.label}</ButtonContent>
                                         </Button>
                                     ))}
                                     <Button
@@ -176,9 +187,11 @@ export default function IndexPage() {
                                         role="menuitem"
                                         className="w-full rounded-md text-rose-600 hover:bg-rose-50"
                                         onClick={hide}
-                                        icon={<iconify-icon icon="lucide:trash-2" />}
                                     >
-                                        Delete
+                                        <ButtonIcon>
+                                            <iconify-icon icon="lucide:trash-2" />
+                                        </ButtonIcon>
+                                        <ButtonContent>Delete</ButtonContent>
                                     </Button>
                                 </div>
                             )}
@@ -189,9 +202,11 @@ export default function IndexPage() {
                                     color="white"
                                     className="rounded-md ring-1 ring-inset"
                                     onClick={toggle}
-                                    iconRight={<iconify-icon icon="lucide:chevron-down" />}
                                 >
-                                    Options
+                                    <ButtonContent>Options</ButtonContent>
+                                    <ButtonIcon>
+                                        <iconify-icon icon="lucide:chevron-down" />
+                                    </ButtonIcon>
                                 </Button>
                             )}
                         </Popover>
@@ -208,8 +223,11 @@ export default function IndexPage() {
                                             size="sm"
                                             className="rounded-md hover:bg-gray-100"
                                             aria-label={item.label}
-                                            icon={<iconify-icon icon={item.icon} />}
-                                        />
+                                        >
+                                            <ButtonIcon>
+                                                <iconify-icon icon={item.icon} />
+                                            </ButtonIcon>
+                                        </Button>
                                     )}
                                 </Tooltip>
                             ))}
@@ -219,46 +237,44 @@ export default function IndexPage() {
                     <DemoCell title="Accordion" href={url("accordion")}>
                         <div className="w-full max-w-64 divide-y divide-gray-200 rounded-lg bg-white ring-1 ring-gray-200">
                             {faq.map((item, i) => (
-                                <Accordion
-                                    key={item.question}
-                                    defaultExpanded={i === 0}
-                                    button={
-                                        <AccordionButton
-                                            color="transparent"
-                                            className="w-full font-semibold"
-                                            iconRight={({ expanded }) => (
-                                                <iconify-icon
-                                                    icon="lucide:chevron-down"
-                                                    className={clsx(
-                                                        "transition-transform",
-                                                        expanded && "rotate-180",
-                                                    )}
-                                                />
-                                            )}
-                                        >
-                                            {item.question}
-                                        </AccordionButton>
-                                    }
-                                >
-                                    <p className="px-3 pb-3 text-sm text-gray-600">{item.answer}</p>
+                                <Accordion key={item.question} defaultExpanded={i === 0}>
+                                    <AccordionButton
+                                        color="transparent"
+                                        className="w-full font-semibold"
+                                    >
+                                        {({ expanded }) => (
+                                            <>
+                                                <ButtonContent>{item.question}</ButtonContent>
+                                                <ButtonIcon>
+                                                    <iconify-icon
+                                                        icon="lucide:chevron-down"
+                                                        className={clsx(
+                                                            "transition-transform",
+                                                            expanded && "rotate-180",
+                                                        )}
+                                                    />
+                                                </ButtonIcon>
+                                            </>
+                                        )}
+                                    </AccordionButton>
+
+                                    <AccordionContent className="px-3 pb-3 text-sm text-gray-600">
+                                        {item.answer}
+                                    </AccordionContent>
                                 </Accordion>
                             ))}
                         </div>
                     </DemoCell>
 
                     <DemoCell title="Input" href={url("input")}>
-                        <InputGroup
-                            className="w-full max-w-64 items-center rounded-md ring-1 ring-inset"
-                            end={
-                                <Tag color="gray" className="mr-2 rounded font-mono">
-                                    ⌘K
-                                </Tag>
-                            }
-                        >
+                        <InputGroup className="w-full max-w-64 rounded-md ring-1 ring-inset">
                             <InputIcon>
                                 <iconify-icon icon="lucide:search" />
                             </InputIcon>
                             <input type="search" placeholder="Search" aria-label="Search" />
+                            <Tag color="gray" className="rounded font-mono">
+                                <TagContent>⌘K</TagContent>
+                            </Tag>
                         </InputGroup>
 
                         <Input
@@ -376,37 +392,30 @@ export default function IndexPage() {
                     </DemoCell>
 
                     <DemoCell title="Field" href={url("field")}>
-                        <Field
-                            label="Username"
-                            htmlFor="index-username"
-                            help="Visible on your public profile."
-                            className="w-full max-w-64"
-                        >
+                        <Field className="w-full max-w-64">
+                            <FieldLabel htmlFor="index-username">Username</FieldLabel>
                             <Input
                                 id="index-username"
                                 className="rounded-md ring-1 ring-inset"
                                 placeholder="jane_doe"
                             />
+                            <FieldHelp>Visible on your public profile.</FieldHelp>
                         </Field>
                     </DemoCell>
 
                     <DemoCell title="Alert" href={url("alert")}>
-                        <Alert
-                            color="emerald"
-                            size="base"
-                            className="w-full rounded-md"
-                            icon={<iconify-icon icon="lucide:circle-check" />}
-                        >
-                            Your changes have been saved.
+                        <Alert color="emerald" size="md" className="w-full rounded-md">
+                            <AlertIcon>
+                                <iconify-icon icon="lucide:circle-check" />
+                            </AlertIcon>
+                            <AlertContent>Your changes have been saved.</AlertContent>
                         </Alert>
 
-                        <Alert
-                            color="rose"
-                            size="base"
-                            className="w-full rounded-md"
-                            icon={<iconify-icon icon="lucide:triangle-alert" />}
-                        >
-                            Payment failed. Please update your card.
+                        <Alert color="rose" size="md" className="w-full rounded-md">
+                            <AlertIcon>
+                                <iconify-icon icon="lucide:triangle-alert" />
+                            </AlertIcon>
+                            <AlertContent>Payment failed. Please update your card.</AlertContent>
                         </Alert>
                     </DemoCell>
 
@@ -415,10 +424,13 @@ export default function IndexPage() {
                             <Button
                                 color="white"
                                 className="rounded-full ring-1 ring-inset"
-                                badge={1}
                                 aria-label="Notifications (unread)"
-                                icon={<iconify-icon icon="lucide:bell" />}
-                            />
+                            >
+                                <ButtonIcon>
+                                    <iconify-icon icon="lucide:bell" />
+                                    <ButtonBadge count={1} />
+                                </ButtonIcon>
+                            </Button>
 
                             <Badge count={3} label="3 unread messages" />
                             <Badge count={42} color="sky" label="42 new" />
@@ -429,29 +441,29 @@ export default function IndexPage() {
                     <DemoCell title="Tag" href={url("tag")}>
                         <div className="flex max-w-64 flex-wrap justify-center gap-2">
                             <Tag color="emerald" variant="light" className="rounded-full">
-                                Active
+                                <TagContent>Active</TagContent>
                             </Tag>
                             <Tag color="amber" variant="light" className="rounded-full">
-                                Pending
+                                <TagContent>Pending</TagContent>
                             </Tag>
                             <Tag color="rose" variant="light" className="rounded-full">
-                                Failed
+                                <TagContent>Failed</TagContent>
                             </Tag>
-                            <Tag
-                                color="white"
-                                className="rounded-full ring-1 ring-inset"
-                                icon={<iconify-icon icon="lucide:hash" />}
-                                button={
-                                    <Button
-                                        color="transparent"
-                                        size="2xs"
-                                        className="rounded-full hover:bg-gray-100"
-                                        aria-label="Remove design"
-                                        icon={<iconify-icon icon="lucide:x" />}
-                                    />
-                                }
-                            >
-                                design
+                            <Tag color="white" className="rounded-full ring-1 ring-inset">
+                                <TagIcon>
+                                    <iconify-icon icon="lucide:hash" />
+                                </TagIcon>
+                                <TagContent>design</TagContent>
+                                <Button
+                                    color="transparent"
+                                    size="2xs"
+                                    className="rounded-full hover:bg-gray-100"
+                                    aria-label="Remove design"
+                                >
+                                    <ButtonIcon>
+                                        <iconify-icon icon="lucide:x" />
+                                    </ButtonIcon>
+                                </Button>
                             </Tag>
                         </div>
                     </DemoCell>

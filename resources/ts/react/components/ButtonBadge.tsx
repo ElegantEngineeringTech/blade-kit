@@ -1,9 +1,9 @@
+import clsx from "clsx";
+import type { ComponentProps } from "react";
 import Badge from "./Badge";
 
-type ButtonBadgeProps = {
-    count?: number;
-};
+export default function ButtonBadge({ count, className, ...props }: ComponentProps<typeof Badge>) {
+    if (!count) return null;
 
-export default function ButtonBadge({ count = 0 }: ButtonBadgeProps) {
-    return <Badge className="absolute -top-1 -right-1" count={count} />;
+    return <Badge {...props} className={clsx("el-button-badge", className)} count={count} />;
 }

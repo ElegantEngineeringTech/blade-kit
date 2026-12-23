@@ -5,7 +5,7 @@ import DemoMatrix from "../demo/DemoMatrix";
 import DemoPage from "../demo/DemoPage";
 import DemoSection from "../demo/DemoSection";
 
-const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
+const sizes = ["2xs", "xs", "sm", "md", "lg", "xl"];
 
 const countries = ["France", "Germany", "Italy", "Spain"];
 

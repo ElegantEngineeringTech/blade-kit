@@ -1,7 +1,7 @@
 @blaze()
 
 @props([
-    'size' => 'base',
+    'size' => 'md',
     'color' => null,
     'variant' => 'solid',
     'disabled' => false,

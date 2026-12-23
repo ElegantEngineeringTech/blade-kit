@@ -2,11 +2,9 @@ import type { ComponentProps } from "react";
 import clsx from "clsx";
 import { renderSlot, type Slot } from "./utils";
 
-export type FieldErrorSlot = Slot<{ message: string | null }>;
-
 type FieldErrorProps = Omit<ComponentProps<"p">, "children"> & {
     error?: string | string[] | null;
-    children?: FieldErrorSlot;
+    children?: Slot<{ message: string | null }>;
 };
 
 export default function FieldError({ error, children, className, ...props }: FieldErrorProps) {

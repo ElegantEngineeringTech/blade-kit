@@ -1,45 +1,13 @@
 @props([
+    'tag' => 'span',
     'size' => '2xs',
-    'icon' => null,
-    'iconRight' => null,
-    'button' => null,
-    'content' => null,
-    'truncate' => false,
-    'unoffset' => false,
+    'color' => null,
+    'variant' => 'solid',
 ])
 
-<x-kit::tag.base :attributes="$attributes->class([
-    'shrink-0' => !$truncate,
-])" :size="$size">
-    @if ($icon)
-        @php
-            $iconAttributes = is_object($icon) ? $icon->attributes : new \Illuminate\View\ComponentAttributeBag();
-        @endphp
-        <x-kit::tag.icon :icon="$icon" :unoffset="$unoffset" :size="$size" :attributes="$iconAttributes" />
-    @endif
-
-    @if ($slot->hasActualContent() || $content)
-        <span @class([
-            'el-tag-content',
-            'truncate' => $truncate,
-            'ml-2' => $icon,
-            'mr-2' => $iconRight,
-            $content?->attributes->get('class'),
-        ])>
-            {{ $content ?? $slot }}
-        </span>
-    @endif
-
-    @if ($iconRight)
-        @php
-            $iconAttributes = is_object($iconRight) ? $iconRight->attributes : new \Illuminate\View\ComponentAttributeBag();
-        @endphp
-        <x-kit::tag.icon :icon="$iconRight" :unoffset="$unoffset" :size="$size" :attributes="$iconAttributes" />
-    @endif
-
-    @if ($button)
-        <span class="el-tag-button">
-            {{ $button }}
-        </span>
-    @endif
-</x-kit::tag.base>
+{{-- blade-formatter-disable --}}
+<{{ $tag }} {{ $attributes->class(['el-tag el-text el-bg el-ring el-border el-shadow']) }}
+    data-size="{{ $size }}" data-color="{{ $color }}" data-variant="{{ $variant }}">
+    {{ $slot }}
+</{{ $tag }}>
+{{-- blade-formatter-enable --}}

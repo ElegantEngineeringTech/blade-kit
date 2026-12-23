@@ -1,7 +1,16 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import type { Placement } from "@floating-ui/vue";
-import { Button, ButtonCopy, InputGroup, InputIcon, Popover, Textarea } from "@/vue/index";
+import {
+    Button,
+    ButtonContent,
+    ButtonCopy,
+    ButtonIcon,
+    InputGroup,
+    InputIcon,
+    Popover,
+    Textarea,
+} from "@/vue/index";
 import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
 
@@ -59,7 +68,7 @@ const menu = [
                         class="rounded-md ring-1 ring-inset"
                         @click="toggle"
                     >
-                        Open popover
+                        <ButtonContent>Open popover</ButtonContent>
                     </Button>
                 </template>
                 <template #popover>
@@ -90,7 +99,7 @@ const menu = [
                             class="w-full justify-center rounded-md font-mono ring-1 ring-inset"
                             @click="toggle"
                         >
-                            {{ placement }}
+                            <ButtonContent>{{ placement }}</ButtonContent>
                         </Button>
                     </template>
                     <template #popover>
@@ -122,7 +131,7 @@ const menu = [
                         class="rounded-md ring-1 ring-inset"
                         @click="toggle"
                     >
-                        offset {{ offset }}
+                        <ButtonContent>offset {{ offset }}</ButtonContent>
                     </Button>
                 </template>
                 <template #popover>
@@ -147,16 +156,16 @@ const menu = [
                         class="rounded-md ring-1 ring-inset"
                         @click="toggle"
                     >
-                        <template #icon>
+                        <ButtonIcon>
                             <span
                                 class="flex size-full items-center justify-center rounded-full bg-sky-500 text-[0.5rem] font-bold text-white"
                                 >JC</span
                             >
-                        </template>
-                        Jane Cooper
-                        <template #icon-right>
+                        </ButtonIcon>
+                        <ButtonContent>Jane Cooper</ButtonContent>
+                        <ButtonIcon>
                             <iconify-icon icon="lucide:chevron-down"></iconify-icon>
-                        </template>
+                        </ButtonIcon>
                     </Button>
                 </template>
 
@@ -174,10 +183,10 @@ const menu = [
                             class="w-full rounded-md hover:bg-gray-100"
                             @click="hide"
                         >
-                            <template #icon>
+                            <ButtonIcon>
                                 <iconify-icon :icon="item.icon"></iconify-icon>
-                            </template>
-                            {{ item.label }}
+                            </ButtonIcon>
+                            <ButtonContent>{{ item.label }}</ButtonContent>
                         </Button>
                         <hr class="my-1 border-gray-200" />
                         <Button
@@ -187,10 +196,10 @@ const menu = [
                             class="w-full rounded-md text-rose-600 hover:bg-rose-50"
                             @click="hide"
                         >
-                            <template #icon>
+                            <ButtonIcon>
                                 <iconify-icon icon="lucide:log-out"></iconify-icon>
-                            </template>
-                            Sign out
+                            </ButtonIcon>
+                            <ButtonContent>Sign out</ButtonContent>
                         </Button>
                     </div>
                 </template>
@@ -204,10 +213,10 @@ const menu = [
             <Popover placement="bottom-start" class="w-72">
                 <template #default="{ trigger, toggle }">
                     <Button v-bind="trigger" color="black" class="rounded-md" @click="toggle">
-                        <template #icon>
+                        <ButtonIcon>
                             <iconify-icon icon="lucide:message-square"></iconify-icon>
-                        </template>
-                        Send feedback
+                        </ButtonIcon>
+                        <ButtonContent>Send feedback</ButtonContent>
                     </Button>
                 </template>
 
@@ -232,10 +241,10 @@ const menu = [
                                 class="rounded-md ring-1 ring-inset"
                                 @click="hide"
                             >
-                                Cancel
+                                <ButtonContent>Cancel</ButtonContent>
                             </Button>
                             <Button size="sm" type="submit" color="black" class="rounded-md">
-                                Send
+                                <ButtonContent>Send</ButtonContent>
                             </Button>
                         </div>
                     </form>
@@ -264,7 +273,7 @@ const menu = [
             </Popover>
 
             <Button color="white" class="rounded-md ring-1 ring-inset" @click="controlled = true">
-                Open it from here
+                <ButtonContent>Open it from here</ButtonContent>
             </Button>
             <span class="font-mono text-xs text-gray-500">open: {{ controlled }}</span>
         </DemoSection>
@@ -281,12 +290,12 @@ const menu = [
                         color="white"
                         @click="toggle"
                     >
-                        <span class="block truncate">
+                        <ButtonContent class="truncate">
                             {{ values.length ? values.join(", ") : "Select options" }}
-                        </span>
-                        <template #icon-right>
+                        </ButtonContent>
+                        <ButtonIcon>
                             <iconify-icon icon="lucide:chevrons-up-down"></iconify-icon>
-                        </template>
+                        </ButtonIcon>
                     </Button>
                 </template>
 
@@ -295,7 +304,7 @@ const menu = [
                         class="flex w-full flex-col rounded-lg border border-gray-200 bg-white shadow-lg"
                     >
                         <div class="border-b border-gray-200 p-1">
-                            <InputGroup color="transparent" size="sm" class="items-center">
+                            <InputGroup color="transparent" size="sm">
                                 <InputIcon>
                                     <iconify-icon icon="lucide:search"></iconify-icon>
                                 </InputIcon>
@@ -310,6 +319,7 @@ const menu = [
 
                         <div class="flex max-h-56 flex-col gap-0.5 overflow-auto p-1">
                             <Button
+                                tag="label"
                                 v-for="option in filteredOptions"
                                 :key="option"
                                 class="w-full rounded-md"
@@ -318,16 +328,14 @@ const menu = [
                                 variant-checked="light"
                                 size="sm"
                             >
-                                <template #input>
-                                    <input v-model="values" type="checkbox" :value="option" />
-                                </template>
-                                {{ option }}
-                                <template #icon-right>
+                                <input v-model="values" type="checkbox" :value="option" />
+                                <ButtonContent>{{ option }}</ButtonContent>
+                                <ButtonIcon>
                                     <iconify-icon
                                         icon="lucide:check"
                                         :class="values.includes(option) ? 'visible' : 'invisible'"
                                     ></iconify-icon>
-                                </template>
+                                </ButtonIcon>
                             </Button>
                             <p
                                 v-if="!filteredOptions.length"
@@ -359,7 +367,11 @@ const menu = [
                         class="rounded-md ring-1 ring-inset"
                         @click="toggle"
                     >
-                        :animation="{{ animation === false ? "false" : `'${animation}'` }}"
+                        <ButtonContent
+                            >:animation="{{
+                                animation === false ? "false" : `'${animation}'`
+                            }}"</ButtonContent
+                        >
                     </Button>
                 </template>
                 <template #popover>
@@ -384,10 +396,10 @@ const menu = [
                         class="rounded-md ring-1 ring-inset"
                         @click="toggle"
                     >
-                        Share
-                        <template #icon-right>
+                        <ButtonContent>Share</ButtonContent>
+                        <ButtonIcon>
                             <iconify-icon icon="lucide:share-2"></iconify-icon>
-                        </template>
+                        </ButtonIcon>
                     </Button>
                 </template>
                 <template #popover>
@@ -395,31 +407,31 @@ const menu = [
                         class="flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-3 shadow-lg"
                     >
                         <p class="font-semibold">Share this page</p>
-                        <InputGroup color="gray" size="sm" class="items-center rounded-md">
+                        <InputGroup color="gray" size="sm" class="rounded-md">
                             <input
                                 type="text"
                                 value="https://example.com/p/42"
                                 readonly
                                 aria-label="Link"
                             />
-                            <template #end>
-                                <ButtonCopy
-                                    copy="https://example.com/p/42"
-                                    size="xs"
-                                    color="white"
-                                    class="mr-1 rounded ring-1 ring-inset"
-                                >
-                                    <template #icon="{ copied }">
+                            <ButtonCopy
+                                copy="https://example.com/p/42"
+                                size="xs"
+                                color="white"
+                                class="rounded ring-1 ring-inset"
+                            >
+                                <template #default="{ copied }">
+                                    <ButtonIcon>
                                         <iconify-icon
                                             :icon="copied ? 'lucide:check' : 'lucide:clipboard'"
                                         ></iconify-icon>
-                                    </template>
-                                    Copy
-                                    <template #tooltip="{ copied }">
-                                        {{ copied ? "Copied!" : "Copy" }}
-                                    </template>
-                                </ButtonCopy>
-                            </template>
+                                    </ButtonIcon>
+                                    <ButtonContent>Copy</ButtonContent>
+                                </template>
+                                <template #tooltip="{ copied }">
+                                    {{ copied ? "Copied!" : "Copy" }}
+                                </template>
+                            </ButtonCopy>
                         </InputGroup>
                     </div>
                 </template>

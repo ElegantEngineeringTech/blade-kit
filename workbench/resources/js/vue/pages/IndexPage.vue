@@ -2,12 +2,20 @@
 import {
     Accordion,
     AccordionButton,
+    AccordionContent,
     Alert,
+    AlertContent,
+    AlertIcon,
     Badge,
     Button,
+    ButtonBadge,
+    ButtonContent,
     ButtonCopy,
+    ButtonIcon,
     Checkbox,
     Field,
+    FieldHelp,
+    FieldLabel,
     Input,
     InputCard,
     InputGroup,
@@ -23,6 +31,8 @@ import {
     Select,
     Switch,
     Tag,
+    TagContent,
+    TagIcon,
     Textarea,
     Tooltip,
 } from "@/vue/index";
@@ -61,7 +71,7 @@ const plans = [
                 color="transparent"
                 class="text-gray-600 hover:text-gray-900"
             >
-                Blade
+                <ButtonContent>Blade</ButtonContent>
             </Button>
             <Button
                 tag="a"
@@ -69,8 +79,9 @@ const plans = [
                 size="sm"
                 color="white"
                 class="shadow-sm ring-1 ring-inset"
-                >Vue</Button
             >
+                <ButtonContent>Vue</ButtonContent>
+            </Button>
             <Button
                 tag="a"
                 href="/react"
@@ -78,7 +89,7 @@ const plans = [
                 color="transparent"
                 class="text-gray-600 hover:text-gray-900"
             >
-                React
+                <ButtonContent>React</ButtonContent>
             </Button>
         </div>
     </header>
@@ -88,23 +99,25 @@ const plans = [
             <DemoCell title="Button" :href="url('button')">
                 <div class="flex flex-wrap items-center justify-center gap-2">
                     <Button color="black" class="rounded-md">
-                        <template #icon>
+                        <ButtonIcon>
                             <iconify-icon icon="lucide:plus"></iconify-icon>
-                        </template>
-                        New project
+                        </ButtonIcon>
+                        <ButtonContent>New project</ButtonContent>
                     </Button>
-                    <Button color="white" class="rounded-md ring-1 ring-inset">Cancel</Button>
+                    <Button color="white" class="rounded-md ring-1 ring-inset">
+                        <ButtonContent>Cancel</ButtonContent>
+                    </Button>
                 </div>
 
                 <div class="flex flex-wrap items-center justify-center gap-2">
                     <Button color="rose" variant="light" size="sm" class="rounded-md">
-                        <template #icon>
+                        <ButtonIcon>
                             <iconify-icon icon="lucide:trash-2"></iconify-icon>
-                        </template>
-                        Delete
+                        </ButtonIcon>
+                        <ButtonContent>Delete</ButtonContent>
                     </Button>
                     <Button color="white" size="sm" class="rounded-md ring-1 ring-inset" loading>
-                        Saving
+                        <ButtonContent>Saving</ButtonContent>
                     </Button>
                     <ButtonCopy
                         copy="npm install"
@@ -113,10 +126,12 @@ const plans = [
                         class="rounded-full ring-1 ring-inset"
                         aria-label="Copy"
                     >
-                        <template #icon="{ copied }">
-                            <iconify-icon
-                                :icon="copied ? 'lucide:check' : 'lucide:clipboard'"
-                            ></iconify-icon>
+                        <template #default="{ copied }">
+                            <ButtonIcon>
+                                <iconify-icon
+                                    :icon="copied ? 'lucide:check' : 'lucide:clipboard'"
+                                ></iconify-icon>
+                            </ButtonIcon>
                         </template>
                         <template #tooltip="{ copied }">{{ copied ? "Copied!" : "Copy" }}</template>
                     </ButtonCopy>
@@ -132,10 +147,10 @@ const plans = [
                             class="rounded-md ring-1 ring-inset"
                             @click="toggle"
                         >
-                            Options
-                            <template #icon-right>
+                            <ButtonContent>Options</ButtonContent>
+                            <ButtonIcon>
                                 <iconify-icon icon="lucide:chevron-down"></iconify-icon>
-                            </template>
+                            </ButtonIcon>
                         </Button>
                     </template>
 
@@ -155,10 +170,10 @@ const plans = [
                                 class="w-full rounded-md hover:bg-gray-100"
                                 @click="hide"
                             >
-                                <template #icon>
+                                <ButtonIcon>
                                     <iconify-icon :icon="item.icon"></iconify-icon>
-                                </template>
-                                {{ item.label }}
+                                </ButtonIcon>
+                                <ButtonContent>{{ item.label }}</ButtonContent>
                             </Button>
                             <Button
                                 size="sm"
@@ -167,10 +182,10 @@ const plans = [
                                 class="w-full rounded-md text-rose-600 hover:bg-rose-50"
                                 @click="hide"
                             >
-                                <template #icon>
+                                <ButtonIcon>
                                     <iconify-icon icon="lucide:trash-2"></iconify-icon>
-                                </template>
-                                Delete
+                                </ButtonIcon>
+                                <ButtonContent>Delete</ButtonContent>
                             </Button>
                         </div>
                     </template>
@@ -195,9 +210,9 @@ const plans = [
                                 class="rounded-md hover:bg-gray-100"
                                 :aria-label="item.label"
                             >
-                                <template #icon>
+                                <ButtonIcon>
                                     <iconify-icon :icon="item.icon"></iconify-icon>
-                                </template>
+                                </ButtonIcon>
                             </Button>
                         </template>
                         <template #tooltip>{{ item.label }}</template>
@@ -210,33 +225,37 @@ const plans = [
                     class="w-full max-w-64 divide-y divide-gray-200 rounded-lg bg-white ring-1 ring-gray-200"
                 >
                     <Accordion v-for="(item, i) in faq" :key="item.question" :expanded="i === 0">
-                        <template #button>
-                            <AccordionButton color="transparent" class="w-full font-semibold">
-                                {{ item.question }}
-                                <template #icon-right="{ expanded }">
-                                    <iconify-icon
-                                        icon="lucide:chevron-down"
-                                        class="transition-transform"
-                                        :class="{ 'rotate-180': expanded }"
-                                    ></iconify-icon>
-                                </template>
-                            </AccordionButton>
-                        </template>
+                        <AccordionButton
+                            color="transparent"
+                            class="w-full font-semibold"
+                            v-slot="{ expanded }"
+                        >
+                            <ButtonContent>{{ item.question }}</ButtonContent>
+                            <ButtonIcon>
+                                <iconify-icon
+                                    icon="lucide:chevron-down"
+                                    class="transition-transform"
+                                    :class="{ 'rotate-180': expanded }"
+                                ></iconify-icon>
+                            </ButtonIcon>
+                        </AccordionButton>
 
-                        <p class="px-3 pb-3 text-sm text-gray-600">{{ item.answer }}</p>
+                        <AccordionContent class="px-3 pb-3 text-sm text-gray-600">{{
+                            item.answer
+                        }}</AccordionContent>
                     </Accordion>
                 </div>
             </DemoCell>
 
             <DemoCell title="Input" :href="url('input')">
-                <InputGroup class="w-full max-w-64 items-center rounded-md ring-1 ring-inset">
+                <InputGroup class="w-full max-w-64 rounded-md ring-1 ring-inset">
                     <InputIcon>
                         <iconify-icon icon="lucide:search"></iconify-icon>
                     </InputIcon>
                     <input type="search" placeholder="Search" aria-label="Search" />
-                    <template #end>
-                        <Tag color="gray" class="mr-2 rounded font-mono">⌘K</Tag>
-                    </template>
+                    <Tag color="gray" class="rounded font-mono">
+                        <TagContent>⌘K</TagContent>
+                    </Tag>
                 </InputGroup>
 
                 <Input
@@ -349,33 +368,30 @@ const plans = [
             </DemoCell>
 
             <DemoCell title="Field" :href="url('field')">
-                <Field
-                    label="Username"
-                    for="index-username"
-                    help="Visible on your public profile."
-                    class="w-full max-w-64"
-                >
+                <Field class="w-full max-w-64">
+                    <FieldLabel for="index-username">Username</FieldLabel>
                     <Input
                         id="index-username"
                         class="rounded-md ring-1 ring-inset"
                         placeholder="jane_doe"
                     />
+                    <FieldHelp>Visible on your public profile.</FieldHelp>
                 </Field>
             </DemoCell>
 
             <DemoCell title="Alert" :href="url('alert')">
-                <Alert color="emerald" size="base" class="w-full rounded-md">
-                    <template #icon>
+                <Alert color="emerald" size="md" class="w-full rounded-md">
+                    <AlertIcon>
                         <iconify-icon icon="lucide:circle-check"></iconify-icon>
-                    </template>
-                    Your changes have been saved.
+                    </AlertIcon>
+                    <AlertContent>Your changes have been saved.</AlertContent>
                 </Alert>
 
-                <Alert color="rose" size="base" class="w-full rounded-md">
-                    <template #icon>
+                <Alert color="rose" size="md" class="w-full rounded-md">
+                    <AlertIcon>
                         <iconify-icon icon="lucide:triangle-alert"></iconify-icon>
-                    </template>
-                    Payment failed. Please update your card.
+                    </AlertIcon>
+                    <AlertContent>Payment failed. Please update your card.</AlertContent>
                 </Alert>
             </DemoCell>
 
@@ -384,12 +400,12 @@ const plans = [
                     <Button
                         color="white"
                         class="rounded-full ring-1 ring-inset"
-                        :badge="1"
                         aria-label="Notifications (unread)"
                     >
-                        <template #icon>
+                        <ButtonIcon>
                             <iconify-icon icon="lucide:bell"></iconify-icon>
-                        </template>
+                            <ButtonBadge :count="1" />
+                        </ButtonIcon>
                     </Button>
 
                     <Badge :count="3" label="3 unread messages" />
@@ -400,26 +416,30 @@ const plans = [
 
             <DemoCell title="Tag" :href="url('tag')">
                 <div class="flex max-w-64 flex-wrap justify-center gap-2">
-                    <Tag color="emerald" variant="light" class="rounded-full">Active</Tag>
-                    <Tag color="amber" variant="light" class="rounded-full">Pending</Tag>
-                    <Tag color="rose" variant="light" class="rounded-full">Failed</Tag>
+                    <Tag color="emerald" variant="light" class="rounded-full">
+                        <TagContent>Active</TagContent>
+                    </Tag>
+                    <Tag color="amber" variant="light" class="rounded-full">
+                        <TagContent>Pending</TagContent>
+                    </Tag>
+                    <Tag color="rose" variant="light" class="rounded-full">
+                        <TagContent>Failed</TagContent>
+                    </Tag>
                     <Tag color="white" class="rounded-full ring-1 ring-inset">
-                        <template #icon>
+                        <TagIcon>
                             <iconify-icon icon="lucide:hash"></iconify-icon>
-                        </template>
-                        design
-                        <template #button>
-                            <Button
-                                color="transparent"
-                                size="2xs"
-                                class="rounded-full hover:bg-gray-100"
-                                aria-label="Remove design"
-                            >
-                                <template #icon>
-                                    <iconify-icon icon="lucide:x"></iconify-icon>
-                                </template>
-                            </Button>
-                        </template>
+                        </TagIcon>
+                        <TagContent>design</TagContent>
+                        <Button
+                            color="transparent"
+                            size="2xs"
+                            class="rounded-full hover:bg-gray-100"
+                            aria-label="Remove design"
+                        >
+                            <ButtonIcon>
+                                <iconify-icon icon="lucide:x"></iconify-icon>
+                            </ButtonIcon>
+                        </Button>
                     </Tag>
                 </div>
             </DemoCell>

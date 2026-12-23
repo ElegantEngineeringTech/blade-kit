@@ -1,6 +1,17 @@
 import clsx from "clsx";
 import { useState } from "react";
-import { Accordion, AccordionButton, Button, Field, Input, Switch } from "@/react/index";
+import {
+    Accordion,
+    AccordionButton,
+    AccordionContent,
+    Button,
+    ButtonContent,
+    ButtonIcon,
+    Field,
+    FieldLabel,
+    Input,
+    Switch,
+} from "@/react/index";
 import DemoItem from "../demo/DemoItem";
 import DemoPage from "../demo/DemoPage";
 import DemoSection from "../demo/DemoSection";
@@ -46,43 +57,29 @@ export default function AccordionPage() {
     return (
         <DemoPage
             title="Accordion"
-            description="A disclosure that shows and hides its content with a height animation. Ctrl+F finds text inside collapsed panels and opens them. Pass your trigger as the button prop; render functions receive expanded."
-            tags={["Accordion", "AccordionButton"]}
+            description="A disclosure that shows and hides its content with a height animation. Ctrl+F finds text inside collapsed panels and opens them. Compose it from AccordionButton and AccordionContent; render functions receive expanded."
+            tags={["Accordion", "AccordionButton", "AccordionContent"]}
         >
             <DemoSection
                 title="Basic"
                 description="Collapsed by default. AccordionButton wires the click handler and aria attributes."
             >
-                <Accordion
-                    className="w-full max-w-md rounded-lg ring-1 ring-gray-200"
-                    button={
-                        <AccordionButton
-                            color="transparent"
-                            className="w-full font-semibold"
-                            iconRight={({ expanded }) => <Chevron expanded={expanded} />}
-                        >
-                            Shipping details
-                        </AccordionButton>
-                    }
-                >
-                    <p className="px-3 pb-3 text-sm text-gray-600">
+                <Accordion className="w-full max-w-md rounded-lg ring-1 ring-gray-200">
+                    <AccordionButton color="transparent" className="w-full font-semibold">
+                        {({ expanded }) => (
+                            <>
+                                <ButtonContent>Shipping details</ButtonContent>
+                                <ButtonIcon>
+                                    <Chevron expanded={expanded} />
+                                </ButtonIcon>
+                            </>
+                        )}
+                    </AccordionButton>
+
+                    <AccordionContent className="px-3 pb-3 text-sm text-gray-600">
                         Orders ship within 2 business days. You will receive a tracking link by
                         email.
-                    </p>
-                </Accordion>
-            </DemoSection>
-
-            <DemoSection
-                title="Button prop"
-                description="Pass a string as button for a default trigger. It has no icon; pass an AccordionButton for one."
-            >
-                <Accordion
-                    button="What is included?"
-                    className="w-full max-w-md rounded-lg ring-1 ring-gray-200"
-                >
-                    <p className="px-3 pb-3 text-sm text-gray-600">
-                        Every component in Blade, Vue and React flavors, with their CSS.
-                    </p>
+                    </AccordionContent>
                 </Accordion>
             </DemoSection>
 
@@ -93,24 +90,28 @@ export default function AccordionPage() {
                 <Accordion
                     defaultExpanded
                     className="w-full max-w-md rounded-lg ring-1 ring-gray-200"
-                    button={
-                        <AccordionButton
-                            color="transparent"
-                            className="w-full font-semibold"
-                            iconRight={({ expanded }) => <Chevron expanded={expanded} />}
-                        >
-                            Order summary
-                        </AccordionButton>
-                    }
                 >
-                    <dl className="grid grid-cols-2 gap-1 px-3 pb-3 text-sm">
-                        <dt className="text-gray-500">Subtotal</dt>
-                        <dd className="text-right">€48.00</dd>
-                        <dt className="text-gray-500">Shipping</dt>
-                        <dd className="text-right">€4.90</dd>
-                        <dt className="font-semibold">Total</dt>
-                        <dd className="text-right font-semibold">€52.90</dd>
-                    </dl>
+                    <AccordionButton color="transparent" className="w-full font-semibold">
+                        {({ expanded }) => (
+                            <>
+                                <ButtonContent>Order summary</ButtonContent>
+                                <ButtonIcon>
+                                    <Chevron expanded={expanded} />
+                                </ButtonIcon>
+                            </>
+                        )}
+                    </AccordionButton>
+
+                    <AccordionContent>
+                        <dl className="grid grid-cols-2 gap-1 px-3 pb-3 text-sm">
+                            <dt className="text-gray-500">Subtotal</dt>
+                            <dd className="text-right">€48.00</dd>
+                            <dt className="text-gray-500">Shipping</dt>
+                            <dd className="text-right">€4.90</dd>
+                            <dt className="font-semibold">Total</dt>
+                            <dd className="text-right font-semibold">€52.90</dd>
+                        </dl>
+                    </AccordionContent>
                 </Accordion>
             </DemoSection>
 
@@ -125,19 +126,24 @@ export default function AccordionPage() {
                             className="self-start rounded-md ring-1 ring-inset"
                             onClick={() => setDetails(!details)}
                         >
-                            {details ? "Collapse" : "Expand"} from outside
+                            <ButtonContent>
+                                {details ? "Collapse" : "Expand"} from outside
+                            </ButtonContent>
                         </Button>
 
                         <Accordion
                             expanded={details}
                             onExpandedChange={setDetails}
-                            button="Technical details"
                             className="rounded-lg ring-1 ring-gray-200"
                         >
-                            <p className="px-3 pb-3 text-sm text-gray-600">
+                            <AccordionButton className="w-full font-semibold">
+                                <ButtonContent>Technical details</ButtonContent>
+                            </AccordionButton>
+
+                            <AccordionContent className="px-3 pb-3 text-sm text-gray-600">
                                 Built with Tailwind CSS v4 and React 19. No runtime dependencies
                                 beyond Floating UI for popovers.
-                            </p>
+                            </AccordionContent>
                         </Accordion>
                     </div>
                 </DemoItem>
@@ -149,24 +155,27 @@ export default function AccordionPage() {
             >
                 <div className="w-full max-w-xl divide-y divide-gray-200 rounded-lg ring-1 ring-gray-200">
                     {faq.map((item) => (
-                        <Accordion
-                            key={item.question}
-                            button={
-                                <AccordionButton
-                                    color="transparent"
-                                    size="lg"
-                                    className="w-full text-left font-semibold"
-                                    iconRight={({ expanded }) => (
-                                        <iconify-icon
-                                            icon={expanded ? "lucide:minus" : "lucide:plus"}
-                                        />
-                                    )}
-                                >
-                                    {item.question}
-                                </AccordionButton>
-                            }
-                        >
-                            <p className="px-3 pb-3 text-gray-600">{item.answer}</p>
+                        <Accordion key={item.question}>
+                            <AccordionButton
+                                color="transparent"
+                                size="lg"
+                                className="w-full text-left font-semibold"
+                            >
+                                {({ expanded }) => (
+                                    <>
+                                        <ButtonContent>{item.question}</ButtonContent>
+                                        <ButtonIcon>
+                                            <iconify-icon
+                                                icon={expanded ? "lucide:minus" : "lucide:plus"}
+                                            />
+                                        </ButtonIcon>
+                                    </>
+                                )}
+                            </AccordionButton>
+
+                            <AccordionContent className="px-3 pb-3 text-gray-600">
+                                {item.answer}
+                            </AccordionContent>
                         </Accordion>
                     ))}
                 </div>
@@ -182,23 +191,19 @@ export default function AccordionPage() {
                             key={step}
                             expanded={openStep === step}
                             onExpandedChange={(expanded) => setOpenStep(expanded ? step : null)}
-                            button={
-                                <AccordionButton
-                                    color="transparent"
-                                    className="w-full font-semibold"
-                                    icon={
-                                        <span className="flex size-full items-center justify-center rounded-full bg-gray-100 text-xs">
-                                            {i + 1}
-                                        </span>
-                                    }
-                                >
-                                    {step}
-                                </AccordionButton>
-                            }
                         >
-                            <p className="px-3 pb-3 text-sm text-gray-600">
+                            <AccordionButton color="transparent" className="w-full font-semibold">
+                                <ButtonIcon>
+                                    <span className="flex size-full items-center justify-center rounded-full bg-gray-100 text-xs">
+                                        {i + 1}
+                                    </span>
+                                </ButtonIcon>
+                                <ButtonContent>{step}</ButtonContent>
+                            </AccordionButton>
+
+                            <AccordionContent className="px-3 pb-3 text-sm text-gray-600">
                                 Step {i + 1}: {step}.
-                            </p>
+                            </AccordionContent>
                         </Accordion>
                     ))}
                 </div>
@@ -214,31 +219,36 @@ export default function AccordionPage() {
                             key={section.title}
                             defaultExpanded={i === 0}
                             className="rounded-lg bg-white shadow-sm ring-1 ring-gray-200"
-                            button={
-                                <AccordionButton
-                                    color="transparent"
-                                    className="w-full rounded-lg font-semibold"
-                                    icon={<iconify-icon icon={section.icon} />}
-                                    iconRight={({ expanded }) => (
-                                        <iconify-icon
-                                            icon="lucide:chevron-right"
-                                            className={clsx(
-                                                "text-gray-400 transition-transform",
-                                                expanded && "rotate-90",
-                                            )}
-                                        />
-                                    )}
-                                >
-                                    {section.title}
-                                </AccordionButton>
-                            }
                         >
-                            <div className="flex flex-col gap-2 border-t border-gray-200 p-3 text-sm">
+                            <AccordionButton
+                                color="transparent"
+                                className="w-full rounded-lg font-semibold"
+                            >
+                                {({ expanded }) => (
+                                    <>
+                                        <ButtonIcon>
+                                            <iconify-icon icon={section.icon} />
+                                        </ButtonIcon>
+                                        <ButtonContent>{section.title}</ButtonContent>
+                                        <ButtonIcon>
+                                            <iconify-icon
+                                                icon="lucide:chevron-right"
+                                                className={clsx(
+                                                    "text-gray-400 transition-transform",
+                                                    expanded && "rotate-90",
+                                                )}
+                                            />
+                                        </ButtonIcon>
+                                    </>
+                                )}
+                            </AccordionButton>
+
+                            <AccordionContent className="flex flex-col gap-2 border-t border-gray-200 p-3 text-sm">
                                 <label className="flex items-center justify-between gap-3">
                                     Enable {section.title.toLowerCase()} settings
                                     <Switch defaultChecked={i === 0} />
                                 </label>
-                            </div>
+                            </AccordionContent>
                         </Accordion>
                     ))}
                 </div>
@@ -246,29 +256,31 @@ export default function AccordionPage() {
 
             <DemoSection
                 title="Custom trigger"
-                description="Any element can toggle the accordion: spread the trigger props a button render function receives."
+                description="Any element can toggle the accordion: spread the trigger props a render function receives."
             >
-                <Accordion
-                    className="w-full max-w-md"
-                    button={({ expanded, trigger }) => (
-                        <button
-                            {...trigger}
-                            type="button"
-                            className="text-sm font-semibold text-sky-600 hover:underline"
-                        >
-                            {expanded ? "Hide advanced options" : "Show advanced options"}
-                        </button>
+                <Accordion className="w-full max-w-md">
+                    {({ expanded, trigger }) => (
+                        <>
+                            <button
+                                {...trigger}
+                                type="button"
+                                className="text-sm font-semibold text-sky-600 hover:underline"
+                            >
+                                {expanded ? "Hide advanced options" : "Show advanced options"}
+                            </button>
+
+                            <AccordionContent className="mt-3 flex flex-col gap-3">
+                                <Field>
+                                    <FieldLabel htmlFor="accordion-webhook">Webhook URL</FieldLabel>
+                                    <Input
+                                        id="accordion-webhook"
+                                        className="rounded-md ring-1 ring-inset"
+                                        placeholder="https://"
+                                    />
+                                </Field>
+                            </AccordionContent>
+                        </>
                     )}
-                >
-                    <div className="mt-3 flex flex-col gap-3">
-                        <Field label="Webhook URL" htmlFor="accordion-webhook">
-                            <Input
-                                id="accordion-webhook"
-                                className="rounded-md ring-1 ring-inset"
-                                placeholder="https://"
-                            />
-                        </Field>
-                    </div>
                 </Accordion>
             </DemoSection>
         </DemoPage>

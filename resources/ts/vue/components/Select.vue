@@ -9,7 +9,7 @@ const props = withDefaults(
         defaultValue?: unknown;
     }>(),
     {
-        size: "base",
+        size: "md",
         color: "white",
         variant: "solid",
     },

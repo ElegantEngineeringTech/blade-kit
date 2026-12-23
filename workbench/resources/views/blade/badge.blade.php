@@ -65,26 +65,29 @@
         </x-demo.item>
     </x-demo.section>
 
-    <x-demo.section title="On buttons" description="Buttons have a badge prop that positions it for you. See the Button page for more.">
+    <x-demo.section title="On buttons" description="Inside a button, use x-kit::button.badge: it positions itself. See the Button page for more.">
         <x-demo.item label="icon, dot">
-            <x-kit::button color="white" class="rounded-full ring-1 ring-inset" :badge="1" aria-label="Notifications">
-                <x-slot:icon>
+            <x-kit::button color="white" class="rounded-full ring-1 ring-inset" aria-label="Notifications">
+                <x-kit::button.icon>
                     <iconify-icon icon="lucide:bell"></iconify-icon>
-                </x-slot:icon>
+                    <x-kit::button.badge :count="1" />
+                </x-kit::button.icon>
             </x-kit::button>
         </x-demo.item>
 
         <x-demo.item label="icon, count">
-            <x-kit::button color="white" size="xl" class="rounded-full ring-1 ring-inset" :badge="8" aria-label="Messages">
-                <x-slot:icon>
+            <x-kit::button color="white" size="xl" class="rounded-full ring-1 ring-inset" aria-label="Messages">
+                <x-kit::button.icon>
                     <iconify-icon icon="lucide:messages-square"></iconify-icon>
-                </x-slot:icon>
+                    <x-kit::button.badge :count="8" />
+                </x-kit::button.icon>
             </x-kit::button>
         </x-demo.item>
 
         <x-demo.item label="label, count">
-            <x-kit::button color="white" class="rounded-md ring-1 ring-inset" :badge="24">
-                <x-slot:content class="pr-2">Inbox</x-slot:content>
+            <x-kit::button color="white" class="rounded-md ring-1 ring-inset">
+                <x-kit::button.content>Inbox</x-kit::button.content>
+                <x-kit::button.badge :count="24" />
             </x-kit::button>
         </x-demo.item>
     </x-demo.section>

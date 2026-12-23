@@ -1,6 +1,14 @@
 import { useState } from "react";
 import type { Placement } from "@floating-ui/react";
-import { Button, Tag, Tooltip } from "@/react/index";
+import {
+    Button,
+    ButtonContent,
+    ButtonIcon,
+    Tag,
+    TagContent,
+    TagIcon,
+    Tooltip,
+} from "@/react/index";
 import DemoItem from "../demo/DemoItem";
 import DemoPage from "../demo/DemoPage";
 import DemoSection from "../demo/DemoSection";
@@ -30,7 +38,7 @@ export default function TooltipPage() {
                 <Tooltip tooltip="Hello from the tooltip">
                     {({ trigger }) => (
                         <Button {...trigger} color="white" className="rounded-md ring-1 ring-inset">
-                            Hover or focus me
+                            <ButtonContent>Hover or focus me</ButtonContent>
                         </Button>
                     )}
                 </Tooltip>
@@ -48,7 +56,7 @@ export default function TooltipPage() {
                                 color="white"
                                 className="rounded-md font-mono ring-1 ring-inset"
                             >
-                                {placement}
+                                <ButtonContent>{placement}</ButtonContent>
                             </Button>
                         )}
                     </Tooltip>
@@ -79,8 +87,11 @@ export default function TooltipPage() {
                                     size="sm"
                                     className="rounded-md hover:bg-gray-100"
                                     aria-label={item.label}
-                                    icon={<iconify-icon icon={item.icon} />}
-                                />
+                                >
+                                    <ButtonIcon>
+                                        <iconify-icon icon={item.icon} />
+                                    </ButtonIcon>
+                                </Button>
                             )}
                         </Tooltip>
                     ))}
@@ -114,9 +125,11 @@ export default function TooltipPage() {
                                 color="amber"
                                 variant="light"
                                 className="rounded-md"
-                                icon={<iconify-icon icon="lucide:clock" />}
                             >
-                                Pending
+                                <TagIcon>
+                                    <iconify-icon icon="lucide:clock" />
+                                </TagIcon>
+                                <TagContent>Pending</TagContent>
                             </Tag>
                         )}
                     </Tooltip>
@@ -155,7 +168,7 @@ export default function TooltipPage() {
                 >
                     {({ trigger }) => (
                         <Button {...trigger} color="white" className="rounded-md ring-1 ring-inset">
-                            What is this?
+                            <ButtonContent>What is this?</ButtonContent>
                         </Button>
                     )}
                 </Tooltip>
@@ -173,13 +186,13 @@ export default function TooltipPage() {
                 >
                     {({ trigger }) => (
                         <Button {...trigger} color="white" className="rounded-md ring-1 ring-inset">
-                            Target
+                            <ButtonContent>Target</ButtonContent>
                         </Button>
                     )}
                 </Tooltip>
 
                 <Button color="black" className="rounded-md" onClick={() => setPinned(!pinned)}>
-                    {pinned ? "Hide" : "Show"} tooltip
+                    <ButtonContent>{pinned ? "Hide" : "Show"} tooltip</ButtonContent>
                 </Button>
             </DemoSection>
         </DemoPage>

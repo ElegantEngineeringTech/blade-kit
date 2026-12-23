@@ -14,7 +14,7 @@ type TextareaProps = Omit<ComponentProps<"textarea">, "size"> & {
 export default function Textarea({
     ref,
     rows = 1,
-    size = "base",
+    size = "md",
     color,
     variant = "solid",
     autocomplete = "off",

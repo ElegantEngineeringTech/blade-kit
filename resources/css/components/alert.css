@@ -1,6 +1,7 @@
 @layer components {
     .el-alert {
-        @apply flex items-start gap-2;
+        @apply flex items-start;
+        padding: var(--el-alert-padding);
 
         &:where([data-variant="elevated"], .el-variant-elevated) {
             @apply ring-1 ring-inset;
@@ -10,12 +11,34 @@
             @apply underline;
         }
 
+        /* Text needs a bit more room on its sides than the even padding of the alert */
+        & .el-alert-content {
+            @apply min-w-0 grow px-1;
+        }
+
         & .el-alert-icon {
-            @apply shrink-0 inline-block leading-none;
+            @apply shrink-0 leading-none;
+        }
+
+        /* Level with the first line, without making the alert taller */
+        & > :is(.el-button, .el-tag, .el-select) {
+            --el-addon-margin: calc(var(--el-addon-space) - var(--el-alert-padding));
+            margin-block: var(--el-addon-margin);
+            margin-inline: var(--el-addon-space) 0;
+
+            &:first-child {
+                margin-inline-start: var(--el-addon-margin);
+            }
+
+            &:last-child {
+                margin-inline-end: var(--el-addon-margin);
+            }
         }
 
         &[data-size="2xs"],
         &.el-size-2xs {
+            --el-alert-padding: --spacing(1);
+
             & .el-alert-icon {
                 @apply size-4 p-px text-sm;
             }
@@ -23,6 +46,8 @@
 
         &[data-size="xs"],
         &.el-size-xs {
+            --el-alert-padding: --spacing(1.5);
+
             & .el-alert-icon {
                 @apply size-4 text-base;
             }
@@ -30,15 +55,17 @@
 
         &[data-size="sm"],
         &.el-size-sm {
+            --el-alert-padding: --spacing(1.5);
+
             & .el-alert-icon {
                 @apply size-5 p-0.5 text-base;
             }
         }
 
         &[data-size="md"],
-        &.el-size-md,
-        &[data-size="base"],
-        &.el-size-base {
+        &.el-size-md {
+            --el-alert-padding: --spacing(2);
+
             & .el-alert-icon {
                 @apply size-5 p-0.5 text-base;
             }
@@ -46,6 +73,8 @@
 
         &[data-size="lg"],
         &.el-size-lg {
+            --el-alert-padding: --spacing(2);
+
             & .el-alert-icon {
                 @apply size-6 p-0.5 text-xl;
             }
@@ -53,44 +82,11 @@
 
         &[data-size="xl"],
         &.el-size-xl {
+            --el-alert-padding: --spacing(2);
+
             & .el-alert-icon {
-                @apply size-7 p-0.5;
+                @apply size-7 p-0.5 text-2xl;
             }
         }
-
-        /* &[data-size="sm"],
-        &.el-size-sm {
-            @apply gap-1 text-sm;
-        }
-
-        &[data-size="lg"],
-        &.el-size-lg {
-            @apply gap-2 text-lg;
-        }
-
-        &[data-color="sky"]:where([data-variant="light"]),
-        &.el-color-sky:where(.el-variant-light) {
-            @apply bg-sky-50 text-sky-700 shadow-sky-600/30 border-sky-500;
-        }
-
-        &[data-color="emerald"]:where([data-variant="light"]),
-        &.el-color-emerald:where(.el-variant-light) {
-            @apply bg-emerald-50 text-emerald-700 shadow-emerald-600/30 border-emerald-500;
-        }
-
-        &[data-color="amber"]:where([data-variant="light"]),
-        &.el-color-amber:where(.el-variant-light) {
-            @apply bg-amber-50 text-amber-700 shadow-amber-600/30 border-amber-500;
-        }
-
-        &[data-color="rose"]:where([data-variant="light"]),
-        &.el-color-rose:where(.el-variant-light) {
-            @apply bg-rose-50 text-rose-700 shadow-rose-600/30 border-rose-500;
-        }
-
-        &[data-color="purple"]:where([data-variant="light"]),
-        &.el-color-purple:where(.el-variant-light) {
-            @apply bg-purple-50 text-purple-700 shadow-purple-600/30 border-purple-500;
-        } */
     }
 }

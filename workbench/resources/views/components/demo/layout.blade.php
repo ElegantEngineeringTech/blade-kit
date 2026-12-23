@@ -33,7 +33,7 @@
     {{ Vite::useHotFile('vendor/blade-kit/blade-kit.hot')->useBuildDirectory('vendor/blade-kit')->withEntryPoints('workbench/resources/css/demo.css') }}
 </head>
 
-<body {{ $attributes->class(['bg-gray-100 text-gray-900 antialiased']) }}>
+<body x-data {{ $attributes->class(['bg-gray-100 text-gray-900 antialiased']) }}>
     {{ $slot }}
 </body>
 

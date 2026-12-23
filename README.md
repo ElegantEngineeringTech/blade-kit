@@ -46,7 +46,9 @@ php artisan vendor:publish --tag="blade-kit-views"
 ## Usage
 
 ```html
-<x-kit::button color="white" class="rounded-md font-semibold"> Button </x-kit::button>
+<x-kit::button color="white" class="rounded-md font-semibold">
+    <x-kit::button.content>Button</x-kit::button.content>
+</x-kit::button>
 ```
 
 ## Testing

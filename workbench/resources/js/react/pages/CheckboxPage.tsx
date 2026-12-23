@@ -1,6 +1,6 @@
 import { useState } from "react";
 import clsx from "clsx";
-import { Checkbox, FieldInline } from "@/react/index";
+import { Checkbox, FieldContent, FieldHelp, FieldInline, FieldLabel } from "@/react/index";
 import DemoItem from "../demo/DemoItem";
 import DemoPage from "../demo/DemoPage";
 import DemoSection from "../demo/DemoSection";
@@ -174,12 +174,11 @@ export default function CheckboxPage() {
                 title="Inline field"
                 description="Pair with FieldInline for a label, help text and error in one row."
             >
-                <FieldInline
-                    label="Accept the terms"
-                    help="You can withdraw your consent at any time."
-                    htmlFor="checkbox-terms"
-                    className="w-full max-w-md"
-                >
+                <FieldInline className="w-full max-w-md">
+                    <FieldContent>
+                        <FieldLabel htmlFor="checkbox-terms">Accept the terms</FieldLabel>
+                        <FieldHelp>You can withdraw your consent at any time.</FieldHelp>
+                    </FieldContent>
                     <Checkbox
                         id="checkbox-terms"
                         checked={terms}

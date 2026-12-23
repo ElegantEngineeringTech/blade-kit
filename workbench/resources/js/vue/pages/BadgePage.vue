@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Badge, Button } from "@/vue/index";
+import { Badge, Button, ButtonBadge, ButtonContent, ButtonIcon } from "@/vue/index";
 import DemoItem from "../demo/DemoItem.vue";
 import DemoMatrix from "../demo/DemoMatrix.vue";
 import DemoPage from "../demo/DemoPage.vue";
@@ -91,9 +91,9 @@ const unread = ref(3);
                         aria-label="Decrease"
                         @click="unread--"
                     >
-                        <template #icon>
+                        <ButtonIcon>
                             <iconify-icon icon="lucide:minus"></iconify-icon>
-                        </template>
+                        </ButtonIcon>
                     </Button>
                     <Badge :count="unread" :max="9" />
                     <Button
@@ -103,9 +103,9 @@ const unread = ref(3);
                         aria-label="Increase"
                         @click="unread++"
                     >
-                        <template #icon>
+                        <ButtonIcon>
                             <iconify-icon icon="lucide:plus"></iconify-icon>
-                        </template>
+                        </ButtonIcon>
                     </Button>
                 </div>
             </DemoItem>
@@ -113,18 +113,18 @@ const unread = ref(3);
 
         <DemoSection
             title="On buttons"
-            description="Buttons have a badge prop that positions it for you. See the Button page for more."
+            description="Inside a button, use ButtonBadge: it positions itself. See the Button page for more."
         >
             <DemoItem label="icon, dot">
                 <Button
                     color="white"
                     class="rounded-full ring-1 ring-inset"
-                    :badge="1"
                     aria-label="Notifications"
                 >
-                    <template #icon>
+                    <ButtonIcon>
                         <iconify-icon icon="lucide:bell"></iconify-icon>
-                    </template>
+                        <ButtonBadge :count="1" />
+                    </ButtonIcon>
                 </Button>
             </DemoItem>
 
@@ -133,18 +133,19 @@ const unread = ref(3);
                     color="white"
                     size="xl"
                     class="rounded-full ring-1 ring-inset"
-                    :badge="8"
                     aria-label="Messages"
                 >
-                    <template #icon>
+                    <ButtonIcon>
                         <iconify-icon icon="lucide:messages-square"></iconify-icon>
-                    </template>
+                        <ButtonBadge :count="8" />
+                    </ButtonIcon>
                 </Button>
             </DemoItem>
 
             <DemoItem label="label, count">
-                <Button color="white" class="rounded-md ring-1 ring-inset" :badge="24">
-                    <span class="pr-4">Inbox</span>
+                <Button color="white" class="rounded-md ring-1 ring-inset">
+                    <ButtonContent>Inbox</ButtonContent>
+                    <ButtonBadge :count="24" />
                 </Button>
             </DemoItem>
         </DemoSection>

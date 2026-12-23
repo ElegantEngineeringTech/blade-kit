@@ -12,13 +12,9 @@
                 outline-color: -webkit-focus-ring-color;
             }
 
-            & .el-loader {
-                @apply hidden absolute left-px top-px bottom-px right-px gap-2 items-center justify-center;
+            & .el-button-loader {
+                @apply hidden absolute inset-px gap-2 items-center justify-center;
                 padding: inherit;
-            }
-
-            & .el-loader-spin {
-                @apply animate-spin-loader motion-reduce:animate-spin-loader-reduced flex-none size-4 rounded-full border-2 border-current border-r-transparent border-t-transparent;
             }
 
             &[data-loading],
@@ -29,50 +25,106 @@
                     @apply opacity-0;
                 }
 
-                & .el-loader {
+                & > .el-button-loader {
                     @apply flex opacity-100;
+                }
+
+                /* The spinner, drawn by the button itself unless it has a loader */
+                & > .el-button-loader::before,
+                &:not(:has(> .el-button-loader))::after {
+                    @apply animate-spin-loader motion-reduce:animate-spin-loader-reduced flex-none size-4 rounded-full border-2 border-current border-r-transparent border-t-transparent;
+                    content: "";
+                }
+
+                &:not(:has(> .el-button-loader))::after {
+                    @apply absolute inset-0 m-auto;
                 }
             }
 
+            /* Text needs a bit more room on its sides than the even padding of the button */
             & .el-button-content {
-                @apply relative inline-flex min-w-0;
+                @apply relative min-w-0 px-1;
+            }
+
+            /* A label can only be cut in a button that is allowed to get smaller than it */
+            &:has(> .el-button-content.truncate) {
+                @apply shrink max-w-full;
+            }
+
+            /* Pinned to the icon, the content or the button, whichever it is placed in */
+            & .el-button-badge {
+                @apply absolute -top-1 -right-1;
+            }
+
+            /* Keeps a tag from making the button taller than its text would */
+            & > .el-tag {
+                @apply -my-1;
             }
 
             & input {
                 @apply pointer-events-none absolute left-0 top-0 size-full appearance-none opacity-0;
             }
 
-            .el-button-icon {
+            & .el-button-icon {
                 @apply relative shrink-0 leading-none;
             }
 
-            &[data-size="2xs"] .el-button-icon,
-            &.el-size-2xs .el-button-icon {
-                @apply size-4 p-px text-sm;
+            /*
+             * The padding is the same on every side, so a button with only an icon is square.
+             * A part that needs more room adds its own, like the content does.
+             */
+            &[data-size="2xs"],
+            &.el-size-2xs {
+                @apply p-1 min-w-6;
+
+                & .el-button-icon {
+                    @apply size-4 p-px text-sm;
+                }
             }
 
-            &[data-size="xs"] .el-button-icon,
-            &.el-size-xs .el-button-icon {
-                @apply size-4 text-base;
+            &[data-size="xs"],
+            &.el-size-xs {
+                @apply p-1.5 min-w-7;
+
+                & .el-button-icon {
+                    @apply size-4 text-base;
+                }
             }
 
-            &[data-size="sm"] .el-button-icon,
-            &.el-size-sm .el-button-icon,
-            &[data-size="base"] .el-button-icon,
-            &.el-size-base .el-button-icon,
-            &[data-size="md"] .el-button-icon,
-            &.el-size-md .el-button-icon {
-                @apply size-5 p-0.5 text-base;
+            &[data-size="sm"],
+            &.el-size-sm {
+                @apply p-1.5 min-w-8;
+
+                & .el-button-icon {
+                    @apply size-5 p-0.5 text-base;
+                }
             }
 
-            &[data-size="lg"] .el-button-icon,
-            &.el-size-lg .el-button-icon {
-                @apply size-6 p-0.5 text-xl;
+            &[data-size="md"],
+            &.el-size-md {
+                @apply p-2 min-w-9;
+
+                & .el-button-icon {
+                    @apply size-5 p-0.5 text-base;
+                }
             }
 
-            &[data-size="xl"] .el-button-icon,
-            &.el-size-xl .el-button-icon {
-                @apply size-7 p-0.5;
+            &[data-size="lg"],
+            &.el-size-lg {
+                @apply p-2 min-w-9;
+
+                & .el-button-icon {
+                    @apply size-6 p-0.5 text-xl;
+                }
+            }
+
+            &[data-size="xl"],
+            &.el-size-xl {
+                @apply p-2 min-w-9;
+
+                & .el-button-icon {
+                    @apply size-7 p-0.5;
+                }
             }
 
             @media (hover: hover) {

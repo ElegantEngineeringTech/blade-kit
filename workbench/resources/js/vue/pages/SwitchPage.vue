@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { FieldInline, Switch } from "@/vue/index";
+import { FieldContent, FieldHelp, FieldInline, FieldLabel, Switch } from "@/vue/index";
 import DemoItem from "../demo/DemoItem.vue";
 import DemoMatrix from "../demo/DemoMatrix.vue";
 import DemoPage from "../demo/DemoPage.vue";
@@ -105,11 +105,12 @@ const billing = ref("Monthly billing");
                 <FieldInline
                     v-for="(setting, i) in settings"
                     :key="setting.label"
-                    :label="setting.label"
-                    :help="setting.help"
-                    :for="`switch-setting-${i}`"
                     class="py-3 first:pt-0 last:pb-0"
                 >
+                    <FieldContent>
+                        <FieldLabel :for="`switch-setting-${i}`">{{ setting.label }}</FieldLabel>
+                        <FieldHelp>{{ setting.help }}</FieldHelp>
+                    </FieldContent>
                     <Switch :id="`switch-setting-${i}`" v-model="setting.checked" />
                 </FieldInline>
             </div>

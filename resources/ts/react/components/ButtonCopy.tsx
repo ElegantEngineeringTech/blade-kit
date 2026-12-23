@@ -1,17 +1,15 @@
 import { useState, type ComponentProps, type MouseEvent, type ReactNode } from "react";
 import Button from "./Button";
 import Tooltip from "./Tooltip";
+import { renderSlot, type Slot } from "./utils";
 
-type ButtonCopyProps = Omit<ComponentProps<typeof Button>, "icon" | "iconRight"> & {
+type ButtonCopyProps = Omit<ComponentProps<typeof Button>, "children"> & {
     copy?: string | (() => string);
-    icon?: (copied: boolean) => ReactNode;
-    iconRight?: (copied: boolean) => ReactNode;
     tooltip?: (copied: boolean) => ReactNode;
+    children?: Slot<{ copied: boolean }>;
 };
 export default function ButtonCopy({
     copy,
-    icon,
-    iconRight,
     tooltip,
     children,
     onClick,
@@ -32,14 +30,8 @@ export default function ButtonCopy({
     return (
         <Tooltip tooltip={tooltip?.(copied)}>
             {({ trigger }) => (
-                <Button
-                    {...props}
-                    {...trigger}
-                    onClick={onCopy}
-                    icon={icon?.(copied)}
-                    iconRight={iconRight?.(copied)}
-                >
-                    {children}
+                <Button {...props} {...trigger} onClick={onCopy}>
+                    {renderSlot(children, { copied })}
                 </Button>
             )}
         </Tooltip>

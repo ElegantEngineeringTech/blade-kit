@@ -1,5 +1,5 @@
 @php
-    $sizes = ['2xs', 'xs', 'sm', 'base', 'lg', 'xl'];
+    $sizes = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl'];
 @endphp
 
 <x-demo.page title="Select" description="A native select with a custom chevron. Keyboard, mobile pickers and forms work out of the box."
@@ -66,8 +66,8 @@
             </x-kit::select>
         </x-demo.item>
 
-        <x-demo.item label="tooltip">
-            <x-kit::select color="white" tooltip="Sort order of the list" class="rounded-md ring-1 ring-inset"
+        <x-demo.item label="x-tooltip.raw">
+            <x-kit::select color="white" x-tooltip.raw="Sort order of the list" class="rounded-md ring-1 ring-inset"
                 aria-label="Sort">
                 <option>Newest first</option>
                 <option>Oldest first</option>
@@ -91,15 +91,13 @@
     </x-demo.section>
 
     <x-demo.section title="In context" description="Inline with an input, sharing the same size and color.">
-        <x-kit::input color="white" class="w-80 items-center rounded-md ring-1 ring-inset">
+        <x-kit::input color="white" class="w-80 rounded-md ring-1 ring-inset">
+            <x-kit::select color="transparent" size="sm" class="rounded" aria-label="Country code">
+                <option>🇫🇷 +33</option>
+                <option>🇩🇪 +49</option>
+                <option>🇬🇧 +44</option>
+            </x-kit::select>
             <input type="tel" placeholder="6 12 34 56 78" aria-label="Phone number" />
-            <x-slot:start>
-                <x-kit::select color="transparent" size="sm" class="ml-1 rounded" aria-label="Country code">
-                    <option>🇫🇷 +33</option>
-                    <option>🇩🇪 +49</option>
-                    <option>🇬🇧 +44</option>
-                </x-kit::select>
-            </x-slot:start>
         </x-kit::input>
     </x-demo.section>
 

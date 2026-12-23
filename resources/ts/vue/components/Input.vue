@@ -7,7 +7,7 @@ const props = withDefaults(
         defaultValue?: string | number;
     }>(),
     {
-        size: "base",
+        size: "md",
         color: "white",
         variant: "solid",
     },

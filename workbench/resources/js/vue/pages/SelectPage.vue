@@ -6,7 +6,7 @@ import DemoMatrix from "../demo/DemoMatrix.vue";
 import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
 
-const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
+const sizes = ["2xs", "xs", "sm", "md", "lg", "xl"];
 
 const country = ref("France");
 const countries = ["France", "Germany", "Italy", "Spain"];

@@ -1,6 +1,16 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Button, ButtonCopy, Tooltip } from "@/vue/index";
+import {
+    Button,
+    ButtonBadge,
+    ButtonContent,
+    ButtonCopy,
+    ButtonIcon,
+    ButtonLoader,
+    Tag,
+    TagContent,
+    Tooltip,
+} from "@/vue/index";
 import DemoItem from "../demo/DemoItem.vue";
 import DemoMatrix from "../demo/DemoMatrix.vue";
 import DemoPage from "../demo/DemoPage.vue";
@@ -17,7 +27,7 @@ const checkedColors = [
     "yellow",
     "amber",
 ];
-const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
+const sizes = ["2xs", "xs", "sm", "md", "lg", "xl"];
 
 const sending = ref(false);
 function send() {
@@ -40,24 +50,33 @@ function onFiles(event: Event) {
     <DemoPage
         title="Button"
         description="Buttons, links, toggles and file pickers sharing one API. Radius and ring are left to you through utility classes, except on white and elevated, which have their own ring."
-        :tags="['Button', 'ButtonCopy']"
+        :tags="[
+            'Button',
+            'ButtonIcon',
+            'ButtonContent',
+            'ButtonBadge',
+            'ButtonLoader',
+            'ButtonCopy',
+        ]"
     >
         <DemoSection
             title="Colors"
             description="Every color in every variant. There is no light style for white, black, glass and transparent: they fall back to solid."
         >
             <DemoMatrix v-slot="{ color, column: variant }">
-                <Button :color="color" :variant="variant" class="rounded-md">Button</Button>
+                <Button :color="color" :variant="variant" class="rounded-md">
+                    <ButtonContent>Button</ButtonContent>
+                </Button>
             </DemoMatrix>
         </DemoSection>
 
         <DemoSection title="Sizes" description="Controls padding, font size and icon size.">
             <DemoItem v-for="s in sizes" :key="s" :label="s">
                 <Button :size="s" color="white" class="rounded-md ring-1 ring-inset">
-                    <template #icon>
+                    <ButtonIcon>
                         <iconify-icon icon="lucide:sparkles"></iconify-icon>
-                    </template>
-                    Button
+                    </ButtonIcon>
+                    <ButtonContent>Button</ButtonContent>
                 </Button>
             </DemoItem>
         </DemoSection>
@@ -66,89 +85,118 @@ function onFiles(event: Event) {
             title="Shapes"
             description="Shape is pure utility classes: radius, ring and shadow."
         >
-            <Button color="black">rounded-none</Button>
-            <Button color="black" class="rounded">rounded</Button>
-            <Button color="black" class="rounded-lg">rounded-lg</Button>
-            <Button color="black" class="rounded-full">rounded-full</Button>
-            <Button color="white" class="rounded-md ring-1 ring-inset">ring-1</Button>
-            <Button color="white" class="rounded-md shadow-sm ring-1 ring-inset">shadow-sm</Button>
-            <Button color="sky" class="rounded-md shadow-lg">colored shadow</Button>
+            <Button color="black">
+                <ButtonContent>rounded-none</ButtonContent>
+            </Button>
+            <Button color="black" class="rounded">
+                <ButtonContent>rounded</ButtonContent>
+            </Button>
+            <Button color="black" class="rounded-lg">
+                <ButtonContent>rounded-lg</ButtonContent>
+            </Button>
+            <Button color="black" class="rounded-full">
+                <ButtonContent>rounded-full</ButtonContent>
+            </Button>
+            <Button color="white" class="rounded-md ring-1 ring-inset">
+                <ButtonContent>ring-1</ButtonContent>
+            </Button>
+            <Button color="white" class="rounded-md shadow-sm ring-1 ring-inset">
+                <ButtonContent>shadow-sm</ButtonContent>
+            </Button>
+            <Button color="sky" class="rounded-md shadow-lg">
+                <ButtonContent>colored shadow</ButtonContent>
+            </Button>
         </DemoSection>
 
         <DemoSection
-            title="Icons"
-            description="Use the icon and icon-right slots. Icons are offset by default so the button keeps optical balance."
+            title="Composition"
+            description="Compose ButtonIcon, ButtonContent and tags in any order: the button handles the spacing. With only an icon, it is square."
         >
-            <DemoItem label="#icon">
+            <DemoItem label="icon + content">
                 <Button color="white" class="rounded-md ring-1 ring-inset">
-                    <template #icon>
+                    <ButtonIcon>
                         <iconify-icon icon="lucide:download"></iconify-icon>
-                    </template>
-                    Download
+                    </ButtonIcon>
+                    <ButtonContent>Download</ButtonContent>
                 </Button>
             </DemoItem>
 
-            <DemoItem label="#icon-right">
+            <DemoItem label="content + icon">
                 <Button color="white" class="rounded-md ring-1 ring-inset">
-                    Continue
-                    <template #icon-right>
+                    <ButtonContent>Continue</ButtonContent>
+                    <ButtonIcon>
                         <iconify-icon icon="lucide:arrow-right"></iconify-icon>
-                    </template>
+                    </ButtonIcon>
                 </Button>
             </DemoItem>
 
-            <DemoItem label="both">
+            <DemoItem label="icon + content + icon">
                 <Button color="white" class="rounded-md ring-1 ring-inset">
-                    <template #icon>
+                    <ButtonIcon>
                         <iconify-icon icon="lucide:globe"></iconify-icon>
-                    </template>
-                    English
-                    <template #icon-right>
+                    </ButtonIcon>
+                    <ButtonContent>English</ButtonContent>
+                    <ButtonIcon>
                         <iconify-icon icon="lucide:chevrons-up-down"></iconify-icon>
-                    </template>
+                    </ButtonIcon>
                 </Button>
             </DemoItem>
 
             <DemoItem label="icon only">
                 <Button color="white" class="rounded-md ring-1 ring-inset" aria-label="Edit">
-                    <template #icon>
+                    <ButtonIcon>
                         <iconify-icon icon="lucide:pencil"></iconify-icon>
-                    </template>
+                    </ButtonIcon>
                 </Button>
             </DemoItem>
 
             <DemoItem label="icon only, round">
                 <Button color="black" class="rounded-full" aria-label="Add">
-                    <template #icon>
+                    <ButtonIcon>
                         <iconify-icon icon="lucide:plus"></iconify-icon>
-                    </template>
+                    </ButtonIcon>
                 </Button>
             </DemoItem>
 
-            <DemoItem label=':offset="false"'>
-                <Button color="white" :offset="false" class="gap-1 rounded-md ring-1 ring-inset">
-                    <template #icon>
-                        <iconify-icon icon="lucide:download"></iconify-icon>
-                    </template>
-                    Download
+            <DemoItem label="icon + content + tag">
+                <Button color="white" class="rounded-md ring-1 ring-inset">
+                    <ButtonIcon>
+                        <iconify-icon icon="lucide:inbox"></iconify-icon>
+                    </ButtonIcon>
+                    <ButtonContent>Inbox</ButtonContent>
+                    <Tag color="sky" variant="light" class="rounded-full">
+                        <TagContent>12</TagContent>
+                    </Tag>
+                </Button>
+            </DemoItem>
+
+            <DemoItem label='content class="truncate"'>
+                <Button color="white" class="w-44 rounded-md ring-1 ring-inset">
+                    <ButtonIcon>
+                        <iconify-icon icon="lucide:file"></iconify-icon>
+                    </ButtonIcon>
+                    <ButtonContent class="truncate">quarterly-report-2026.pdf</ButtonContent>
+                    <ButtonIcon>
+                        <iconify-icon icon="lucide:x"></iconify-icon>
+                    </ButtonIcon>
                 </Button>
             </DemoItem>
         </DemoSection>
 
         <DemoSection
             title="Badge"
-            description="The badge prop renders a Badge on the icon, or on the label when there is no icon."
+            description="Put ButtonBadge in the icon to pin it there, or in the button to pin it to the corner. It is hidden when the count is 0."
         >
             <DemoItem label="dot">
                 <Button
                     color="white"
                     class="rounded-full ring-1 ring-inset"
-                    :badge="1"
                     aria-label="Notifications"
                 >
-                    <template #icon>
+                    <ButtonIcon>
                         <iconify-icon icon="lucide:bell"></iconify-icon>
-                    </template>
+                        <ButtonBadge :count="1" />
+                    </ButtonIcon>
                 </Button>
             </DemoItem>
 
@@ -157,18 +205,19 @@ function onFiles(event: Event) {
                     color="white"
                     size="lg"
                     class="rounded-full ring-1 ring-inset"
-                    :badge="4"
                     aria-label="Cart"
                 >
-                    <template #icon>
+                    <ButtonIcon>
                         <iconify-icon icon="lucide:shopping-bag"></iconify-icon>
-                    </template>
+                        <ButtonBadge :count="4" />
+                    </ButtonIcon>
                 </Button>
             </DemoItem>
 
-            <DemoItem label="count on label">
-                <Button color="white" class="rounded-md ring-1 ring-inset" :badge="12">
-                    <span class="pr-4">Messages</span>
+            <DemoItem label="count on the corner">
+                <Button color="white" class="rounded-md ring-1 ring-inset">
+                    <ButtonContent>Messages</ButtonContent>
+                    <ButtonBadge :count="12" />
                 </Button>
             </DemoItem>
         </DemoSection>
@@ -177,10 +226,18 @@ function onFiles(event: Event) {
             title="Disabled"
             description="The disabled prop: dimmed, not clickable, not-allowed cursor."
         >
-            <Button color="black" disabled class="rounded-md">black</Button>
-            <Button color="white" disabled class="rounded-md ring-1 ring-inset">white</Button>
-            <Button color="sky" disabled class="rounded-md">sky</Button>
-            <Button color="rose" variant="light" disabled class="rounded-md"> rose (light) </Button>
+            <Button color="black" disabled class="rounded-md">
+                <ButtonContent>black</ButtonContent>
+            </Button>
+            <Button color="white" disabled class="rounded-md ring-1 ring-inset">
+                <ButtonContent>white</ButtonContent>
+            </Button>
+            <Button color="sky" disabled class="rounded-md">
+                <ButtonContent>sky</ButtonContent>
+            </Button>
+            <Button color="rose" variant="light" disabled class="rounded-md">
+                <ButtonContent>rose (light)</ButtonContent>
+            </Button>
         </DemoSection>
 
         <DemoSection
@@ -188,22 +245,24 @@ function onFiles(event: Event) {
             description="The loading prop swaps the content for a spinner while keeping the width, and sets aria-busy."
         >
             <DemoItem label="loading">
-                <Button color="black" class="rounded-md" loading> Save changes </Button>
+                <Button color="black" class="rounded-md" loading>
+                    <ButtonContent>Save changes</ButtonContent>
+                </Button>
             </DemoItem>
 
-            <DemoItem label="#loader slot">
+            <DemoItem label="ButtonLoader">
                 <Button color="white" class="rounded-md ring-1 ring-inset" loading>
-                    Save changes
-                    <template #loader>Saving…</template>
+                    <ButtonContent>Save changes</ButtonContent>
+                    <ButtonLoader>Saving…</ButtonLoader>
                 </Button>
             </DemoItem>
 
             <DemoItem label="click to toggle">
                 <Button color="emerald" class="rounded-md" :loading="sending" @click="send">
-                    <template #icon>
+                    <ButtonIcon>
                         <iconify-icon icon="lucide:send"></iconify-icon>
-                    </template>
-                    Send
+                    </ButtonIcon>
+                    <ButtonContent>Send</ButtonContent>
                 </Button>
             </DemoItem>
         </DemoSection>
@@ -219,10 +278,10 @@ function onFiles(event: Event) {
                     color="white"
                     class="rounded-md ring-1 ring-inset"
                 >
-                    Read the docs
-                    <template #icon-right>
+                    <ButtonContent>Read the docs</ButtonContent>
+                    <ButtonIcon>
                         <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
-                    </template>
+                    </ButtonIcon>
                 </Button>
             </DemoItem>
 
@@ -234,16 +293,18 @@ function onFiles(event: Event) {
                     color="white"
                     class="rounded-md ring-1 ring-inset"
                 >
-                    <template #icon>
+                    <ButtonIcon>
                         <iconify-icon icon="lucide:file-down"></iconify-icon>
-                    </template>
-                    Invoice
+                    </ButtonIcon>
+                    <ButtonContent>Invoice</ButtonContent>
                 </Button>
             </DemoItem>
 
             <DemoItem label='type="submit"'>
                 <form @submit.prevent>
-                    <Button type="submit" color="black" class="rounded-md"> Submit </Button>
+                    <Button type="submit" color="black" class="rounded-md">
+                        <ButtonContent>Submit</ButtonContent>
+                    </Button>
                 </form>
             </DemoItem>
         </DemoSection>
@@ -267,9 +328,9 @@ function onFiles(event: Event) {
                         class="rounded-md ring-1 ring-inset"
                         :aria-label="item.label"
                     >
-                        <template #icon>
+                        <ButtonIcon>
                             <iconify-icon :icon="item.icon"></iconify-icon>
-                        </template>
+                        </ButtonIcon>
                     </Button>
                 </template>
                 <template #tooltip>{{ item.label }}</template>
@@ -278,21 +339,20 @@ function onFiles(event: Event) {
 
         <DemoSection
             title="Toggle buttons"
-            description="Put a checkbox or radio in the input slot: the button becomes a label and color-checked / variant-checked style the checked state. v-model goes on the input."
+            description='Use tag="label" and put a checkbox or radio inside: color-checked / variant-checked style the checked state. v-model goes on the input.'
         >
             <DemoItem :label="`checkbox: ${formats.join(', ') || 'none'}`">
                 <div class="flex gap-2">
                     <Button
+                        tag="label"
                         v-for="option in ['Bold', 'Italic', 'Underline']"
                         :key="option"
                         color="white"
                         color-checked="black"
                         class="rounded-md ring-1 ring-inset"
                     >
-                        <template #input>
-                            <input v-model="formats" type="checkbox" :value="option" />
-                        </template>
-                        {{ option }}
+                        <input v-model="formats" type="checkbox" :value="option" />
+                        <ButtonContent>{{ option }}</ButtonContent>
                     </Button>
                 </div>
             </DemoItem>
@@ -300,21 +360,15 @@ function onFiles(event: Event) {
             <DemoItem :label="`radio: ${size}`">
                 <div class="flex gap-2">
                     <Button
+                        tag="label"
                         v-for="option in ['S', 'M', 'L', 'XL']"
                         :key="option"
                         color="white"
                         color-checked="black"
                         class="rounded-md ring-1 ring-inset"
                     >
-                        <template #input>
-                            <input
-                                v-model="size"
-                                type="radio"
-                                name="button-radio"
-                                :value="option"
-                            />
-                        </template>
-                        {{ option }}
+                        <input v-model="size" type="radio" name="button-radio" :value="option" />
+                        <ButtonContent>{{ option }}</ButtonContent>
                     </Button>
                 </div>
             </DemoItem>
@@ -326,15 +380,14 @@ function onFiles(event: Event) {
         >
             <DemoMatrix v-slot="{ color, column: variant }" :colors="checkedColors">
                 <Button
+                    tag="label"
                     color="white"
                     :color-checked="color"
                     :variant-checked="variant"
                     class="rounded-md"
                 >
-                    <template #input>
-                        <input type="checkbox" :value="`${color}-${variant}`" checked />
-                    </template>
-                    Button
+                    <input type="checkbox" :value="`${color}-${variant}`" checked />
+                    <ButtonContent>Button</ButtonContent>
                 </Button>
             </DemoMatrix>
         </DemoSection>
@@ -343,16 +396,15 @@ function onFiles(event: Event) {
             <DemoItem :label="period">
                 <div class="flex rounded-lg bg-gray-100 p-1 *:rounded-md *:has-checked:shadow-sm">
                     <Button
+                        tag="label"
                         v-for="option in ['Day', 'Week', 'Month', 'Year']"
                         :key="option"
                         color="transparent"
                         color-checked="white"
                         class="not-has-checked:text-gray-500 hover:text-gray-900"
                     >
-                        <template #input>
-                            <input v-model="period" type="radio" name="segment" :value="option" />
-                        </template>
-                        {{ option }}
+                        <input v-model="period" type="radio" name="segment" :value="option" />
+                        <ButtonContent>{{ option }}</ButtonContent>
                     </Button>
                 </div>
             </DemoItem>
@@ -360,6 +412,7 @@ function onFiles(event: Event) {
             <DemoItem :label="view">
                 <div class="flex rounded-full bg-gray-100 p-1 *:rounded-full">
                     <Button
+                        tag="label"
                         v-for="option in [
                             { icon: 'lucide:list', label: 'List' },
                             { icon: 'lucide:layout-grid', label: 'Grid' },
@@ -370,17 +423,15 @@ function onFiles(event: Event) {
                         size="sm"
                         :aria-label="option.label"
                     >
-                        <template #input>
-                            <input
-                                v-model="view"
-                                type="radio"
-                                name="segment-view"
-                                :value="option.label"
-                            />
-                        </template>
-                        <template #icon>
+                        <input
+                            v-model="view"
+                            type="radio"
+                            name="segment-view"
+                            :value="option.label"
+                        />
+                        <ButtonIcon>
                             <iconify-icon :icon="option.icon"></iconify-icon>
-                        </template>
+                        </ButtonIcon>
                     </Button>
                 </div>
             </DemoItem>
@@ -391,57 +442,65 @@ function onFiles(event: Event) {
             description="Attach buttons by collapsing borders and radius."
         >
             <div class="flex -space-x-px *:first:rounded-l-md *:last:rounded-r-md">
-                <Button color="white" class="ring-1 ring-inset">Years</Button>
-                <Button color="white" class="ring-1 ring-inset">Months</Button>
-                <Button color="white" class="ring-1 ring-inset">Days</Button>
+                <Button color="white" class="ring-1 ring-inset">
+                    <ButtonContent>Years</ButtonContent>
+                </Button>
+                <Button color="white" class="ring-1 ring-inset">
+                    <ButtonContent>Months</ButtonContent>
+                </Button>
+                <Button color="white" class="ring-1 ring-inset">
+                    <ButtonContent>Days</ButtonContent>
+                </Button>
             </div>
 
             <div class="flex -space-x-px *:first:rounded-l-md *:last:rounded-r-md">
-                <Button color="black">Merge pull request</Button>
+                <Button color="black">
+                    <ButtonContent>Merge pull request</ButtonContent>
+                </Button>
                 <Button
                     color="black"
                     class="border-l border-white/20"
                     aria-label="More merge options"
                 >
-                    <template #icon>
+                    <ButtonIcon>
                         <iconify-icon icon="lucide:chevron-down"></iconify-icon>
-                    </template>
+                    </ButtonIcon>
                 </Button>
             </div>
         </DemoSection>
 
         <DemoSection
             title="File picker"
-            description="A file input in the input slot turns the button into an upload trigger."
+            description='With tag="label", a file input inside turns the button into an upload trigger.'
         >
             <DemoItem :label="files.length ? files.join(', ') : 'no file selected'">
-                <Button color="white" class="rounded-md ring-1 ring-inset">
-                    <template #input>
-                        <input type="file" name="upload" multiple @change="onFiles" />
-                    </template>
-                    <template #icon>
+                <Button tag="label" color="white" class="rounded-md ring-1 ring-inset">
+                    <input type="file" name="upload" multiple @change="onFiles" />
+                    <ButtonIcon>
                         <iconify-icon icon="lucide:upload"></iconify-icon>
-                    </template>
-                    Select files
+                    </ButtonIcon>
+                    <ButtonContent>Select files</ButtonContent>
                 </Button>
             </DemoItem>
         </DemoSection>
 
         <DemoSection
             title="Copy to clipboard"
-            description="ButtonCopy copies its value and exposes copied to its icon and tooltip slots for 2 seconds."
+            description="ButtonCopy copies its value and exposes copied to its default and tooltip slots for 2 seconds."
         >
             <ButtonCopy
                 copy="composer require elegantly/blade-kit"
                 color="white"
                 class="rounded-md ring-1 ring-inset"
             >
-                <template #icon="{ copied }">
-                    <iconify-icon
-                        :icon="copied ? 'lucide:check' : 'lucide:clipboard'"
-                    ></iconify-icon>
+                <template #default="{ copied }">
+                    <ButtonIcon>
+                        <iconify-icon
+                            :icon="copied ? 'lucide:check' : 'lucide:clipboard'"
+                        ></iconify-icon>
+                    </ButtonIcon>
+                    <ButtonContent>Copy install command</ButtonContent>
                 </template>
-                Copy install command
                 <template #tooltip="{ copied }">{{ copied ? "Copied!" : "Copy" }}</template>
             </ButtonCopy>
 
@@ -452,23 +511,36 @@ function onFiles(event: Event) {
                 class="rounded-md"
                 aria-label="Copy key"
             >
-                <template #icon="{ copied }">
-                    <iconify-icon
-                        :icon="copied ? 'lucide:check' : 'lucide:clipboard'"
-                    ></iconify-icon>
+                <template #default="{ copied }">
+                    <ButtonIcon>
+                        <iconify-icon
+                            :icon="copied ? 'lucide:check' : 'lucide:clipboard'"
+                        ></iconify-icon>
+                    </ButtonIcon>
                 </template>
                 <template #tooltip="{ copied }">{{ copied ? "Copied!" : "Copy key" }}</template>
             </ButtonCopy>
         </DemoSection>
 
-        <DemoSection title="Full width" description="Add w-full and justify-center to stretch.">
+        <DemoSection
+            title="Full width"
+            description="Add w-full to stretch, then justify-center to center the content or ml-auto on the icon to push it to the right."
+        >
             <div class="flex w-full max-w-sm flex-col gap-2">
-                <Button color="black" class="w-full justify-center rounded-md"> Sign in </Button>
+                <Button color="black" class="w-full justify-center rounded-md">
+                    <ButtonContent>Sign in</ButtonContent>
+                </Button>
                 <Button color="white" class="w-full justify-center rounded-md ring-1 ring-inset">
-                    <template #icon>
+                    <ButtonIcon>
                         <iconify-icon icon="logos:google-icon"></iconify-icon>
-                    </template>
-                    Continue with Google
+                    </ButtonIcon>
+                    <ButtonContent>Continue with Google</ButtonContent>
+                </Button>
+                <Button color="white" class="w-full rounded-md ring-1 ring-inset">
+                    <ButtonContent>View all orders</ButtonContent>
+                    <ButtonIcon class="ml-auto">
+                        <iconify-icon icon="lucide:arrow-right"></iconify-icon>
+                    </ButtonIcon>
                 </Button>
             </div>
         </DemoSection>

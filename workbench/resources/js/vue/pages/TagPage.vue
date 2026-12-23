@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Button, Tag, Tooltip } from "@/vue/index";
+import { Button, ButtonContent, ButtonIcon, Tag, TagContent, TagIcon, Tooltip } from "@/vue/index";
 import DemoItem from "../demo/DemoItem.vue";
 import DemoMatrix from "../demo/DemoMatrix.vue";
 import DemoPage from "../demo/DemoPage.vue";
 import DemoSection from "../demo/DemoSection.vue";
 
-const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
+const sizes = ["2xs", "xs", "sm", "md", "lg", "xl"];
 
 const initialTags = ["design", "laravel", "vue", "tailwind"];
 const tags = ref([...initialTags]);
@@ -28,8 +28,8 @@ function toggleFilter(filter: string, checked: boolean) {
 <template>
     <DemoPage
         title="Tag"
-        description="A compact label for statuses, categories and filters, with optional icons and a trailing button. Size 2xs by default."
-        :tags="['Tag', 'TagIcon']"
+        description="A compact label for statuses, categories and filters, composed like a button. Size 2xs by default."
+        :tags="['Tag', 'TagIcon', 'TagContent']"
     >
         <DemoSection
             title="Colors"
@@ -37,10 +37,10 @@ function toggleFilter(filter: string, checked: boolean) {
         >
             <DemoMatrix v-slot="{ color, column: variant }">
                 <Tag :color="color" :variant="variant" class="rounded-md">
-                    <template #icon>
+                    <TagIcon>
                         <iconify-icon icon="lucide:tag"></iconify-icon>
-                    </template>
-                    Tag
+                    </TagIcon>
+                    <TagContent>Tag</TagContent>
                 </Tag>
             </DemoMatrix>
         </DemoSection>
@@ -48,68 +48,69 @@ function toggleFilter(filter: string, checked: boolean) {
         <DemoSection title="Sizes">
             <DemoItem v-for="size in sizes" :key="size" :label="size">
                 <Tag :size="size" color="sky" variant="light" class="rounded-md">
-                    <template #icon>
+                    <TagIcon>
                         <iconify-icon icon="lucide:tag"></iconify-icon>
-                    </template>
-                    Tag
+                    </TagIcon>
+                    <TagContent>Tag</TagContent>
                 </Tag>
             </DemoItem>
         </DemoSection>
 
         <DemoSection title="Shapes">
-            <Tag color="gray">rounded-none</Tag>
-            <Tag color="gray" class="rounded">rounded</Tag>
-            <Tag color="gray" class="rounded-md">rounded-md</Tag>
-            <Tag color="gray" class="rounded-full">rounded-full</Tag>
-            <Tag color="white" class="rounded-full ring-1 ring-inset">ring-1</Tag>
+            <Tag color="gray">
+                <TagContent>rounded-none</TagContent>
+            </Tag>
+            <Tag color="gray" class="rounded">
+                <TagContent>rounded</TagContent>
+            </Tag>
+            <Tag color="gray" class="rounded-md">
+                <TagContent>rounded-md</TagContent>
+            </Tag>
+            <Tag color="gray" class="rounded-full">
+                <TagContent>rounded-full</TagContent>
+            </Tag>
+            <Tag color="white" class="rounded-full ring-1 ring-inset">
+                <TagContent>ring-1</TagContent>
+            </Tag>
         </DemoSection>
 
         <DemoSection
-            title="Icons"
-            description='icon and icon-right slots. :offset="false" removes the negative margin around icons.'
+            title="Composition"
+            description="Compose TagIcon and TagContent in any order: the tag handles the spacing."
         >
-            <DemoItem label="#icon">
+            <DemoItem label="icon + content">
                 <Tag color="emerald" variant="light" class="rounded-full">
-                    <template #icon>
+                    <TagIcon>
                         <iconify-icon icon="lucide:circle-check"></iconify-icon>
-                    </template>
-                    Paid
+                    </TagIcon>
+                    <TagContent>Paid</TagContent>
                 </Tag>
             </DemoItem>
 
-            <DemoItem label="#icon-right">
+            <DemoItem label="content + icon">
                 <Tag color="white" class="rounded-full ring-1 ring-inset">
-                    Sort
-                    <template #icon-right>
+                    <TagContent>Sort</TagContent>
+                    <TagIcon>
                         <iconify-icon icon="lucide:arrow-up-down"></iconify-icon>
-                    </template>
+                    </TagIcon>
                 </Tag>
             </DemoItem>
 
             <DemoItem label="status dot">
                 <Tag color="white" class="rounded-full ring-1 ring-inset">
-                    <template #icon>
+                    <TagIcon>
                         <span class="flex size-full items-center justify-center">
                             <span class="size-2 rounded-full bg-emerald-500"></span>
                         </span>
-                    </template>
-                    Online
-                </Tag>
-            </DemoItem>
-
-            <DemoItem label=':offset="false"'>
-                <Tag color="emerald" variant="light" :offset="false" class="rounded-full">
-                    <template #icon>
-                        <iconify-icon icon="lucide:circle-check"></iconify-icon>
-                    </template>
-                    Paid
+                    </TagIcon>
+                    <TagContent>Online</TagContent>
                 </Tag>
             </DemoItem>
         </DemoSection>
 
         <DemoSection
             title="Removable"
-            description="The button slot sits flush against the edge, ideal for a remove action."
+            description="A Button directly in the tag sits flush against the edge, ideal for a remove action."
         >
             <div class="flex flex-wrap gap-2">
                 <Tag
@@ -119,20 +120,18 @@ function toggleFilter(filter: string, checked: boolean) {
                     size="xs"
                     class="rounded-full ring-1 ring-inset"
                 >
-                    {{ tag }}
-                    <template #button>
-                        <Button
-                            color="transparent"
-                            size="xs"
-                            class="rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-900"
-                            :aria-label="`Remove ${tag}`"
-                            @click="remove(tag)"
-                        >
-                            <template #icon>
-                                <iconify-icon icon="lucide:x"></iconify-icon>
-                            </template>
-                        </Button>
-                    </template>
+                    <TagContent>{{ tag }}</TagContent>
+                    <Button
+                        color="transparent"
+                        size="xs"
+                        class="rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-900"
+                        :aria-label="`Remove ${tag}`"
+                        @click="remove(tag)"
+                    >
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:x"></iconify-icon>
+                        </ButtonIcon>
+                    </Button>
                 </Tag>
                 <Button
                     v-if="!tags.length"
@@ -141,21 +140,21 @@ function toggleFilter(filter: string, checked: boolean) {
                     class="rounded-full ring-1 ring-inset"
                     @click="tags = [...initialTags]"
                 >
-                    Reset
+                    <ButtonContent>Reset</ButtonContent>
                 </Button>
             </div>
         </DemoSection>
 
         <DemoSection
             title="Truncate"
-            description="truncate lets a long label shrink with an ellipsis inside a constrained width."
+            description="Add truncate to the content to cut a long label with an ellipsis. The tag shrinks to fit its parent."
         >
             <div class="flex w-48 gap-2 rounded-md border border-dashed border-gray-300 p-2">
-                <Tag color="purple" variant="light" truncate class="min-w-0 rounded-md">
-                    <template #icon>
+                <Tag color="purple" variant="light" class="rounded-md">
+                    <TagIcon>
                         <iconify-icon icon="lucide:file"></iconify-icon>
-                    </template>
-                    quarterly-report-final-v3.pdf
+                    </TagIcon>
+                    <TagContent class="truncate">quarterly-report-final-v3.pdf</TagContent>
                 </Tag>
             </div>
         </DemoSection>
@@ -171,7 +170,7 @@ function toggleFilter(filter: string, checked: boolean) {
                 variant="light"
                 class="rounded-md hover:underline"
             >
-                #laravel
+                <TagContent>#laravel</TagContent>
             </Tag>
             <Tooltip>
                 <template #default="{ trigger }">
@@ -182,10 +181,10 @@ function toggleFilter(filter: string, checked: boolean) {
                         variant="light"
                         class="rounded-md"
                     >
-                        <template #icon>
+                        <TagIcon>
                             <iconify-icon icon="lucide:clock"></iconify-icon>
-                        </template>
-                        Pending
+                        </TagIcon>
+                        <TagContent>Pending</TagContent>
                     </Tag>
                 </template>
                 <template #tooltip>Waiting for review since 2 days</template>
@@ -212,7 +211,7 @@ function toggleFilter(filter: string, checked: boolean) {
                     :checked="activeFilters.includes(filter)"
                     @change="toggleFilter(filter, ($event.target as HTMLInputElement).checked)"
                 />
-                {{ filter }}
+                <TagContent>{{ filter }}</TagContent>
             </Tag>
             <p class="w-full font-mono text-xs text-gray-500">filters: {{ activeFilters }}</p>
         </DemoSection>

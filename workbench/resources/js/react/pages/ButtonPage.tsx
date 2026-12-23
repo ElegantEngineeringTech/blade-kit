@@ -1,11 +1,21 @@
 import { useState } from "react";
-import { Button, ButtonCopy, Tooltip } from "@/react/index";
+import {
+    Button,
+    ButtonBadge,
+    ButtonContent,
+    ButtonCopy,
+    ButtonIcon,
+    ButtonLoader,
+    Tag,
+    TagContent,
+    Tooltip,
+} from "@/react/index";
 import DemoItem from "../demo/DemoItem";
 import DemoMatrix from "../demo/DemoMatrix";
 import DemoPage from "../demo/DemoPage";
 import DemoSection from "../demo/DemoSection";
 
-const sizes = ["2xs", "xs", "sm", "base", "lg", "xl"];
+const sizes = ["2xs", "xs", "sm", "md", "lg", "xl"];
 
 const formatting = [
     { icon: "lucide:bold", label: "Bold (⌘B)" },
@@ -50,7 +60,14 @@ export default function ButtonPage() {
         <DemoPage
             title="Button"
             description="Buttons, links, toggles and file pickers sharing one API. Radius and ring are left to you through utility classes, except on white and elevated, which have their own ring."
-            tags={["Button", "ButtonCopy"]}
+            tags={[
+                "Button",
+                "ButtonIcon",
+                "ButtonContent",
+                "ButtonBadge",
+                "ButtonLoader",
+                "ButtonCopy",
+            ]}
         >
             <DemoSection
                 title="Colors"
@@ -59,7 +76,7 @@ export default function ButtonPage() {
                 <DemoMatrix>
                     {(color, variant) => (
                         <Button color={color} variant={variant} className="rounded-md">
-                            Button
+                            <ButtonContent>Button</ButtonContent>
                         </Button>
                     )}
                 </DemoMatrix>
@@ -68,13 +85,11 @@ export default function ButtonPage() {
             <DemoSection title="Sizes" description="Controls padding, font size and icon size.">
                 {sizes.map((s) => (
                     <DemoItem key={s} label={s}>
-                        <Button
-                            size={s}
-                            color="white"
-                            className="rounded-md ring-1 ring-inset"
-                            icon={<iconify-icon icon="lucide:sparkles" />}
-                        >
-                            Button
+                        <Button size={s} color="white" className="rounded-md ring-1 ring-inset">
+                            <ButtonIcon>
+                                <iconify-icon icon="lucide:sparkles" />
+                            </ButtonIcon>
+                            <ButtonContent>Button</ButtonContent>
                         </Button>
                     </DemoItem>
                 ))}
@@ -84,59 +99,60 @@ export default function ButtonPage() {
                 title="Shapes"
                 description="Shape is pure utility classes: radius, ring and shadow."
             >
-                <Button color="black">rounded-none</Button>
+                <Button color="black">
+                    <ButtonContent>rounded-none</ButtonContent>
+                </Button>
                 <Button color="black" className="rounded">
-                    rounded
+                    <ButtonContent>rounded</ButtonContent>
                 </Button>
                 <Button color="black" className="rounded-lg">
-                    rounded-lg
+                    <ButtonContent>rounded-lg</ButtonContent>
                 </Button>
                 <Button color="black" className="rounded-full">
-                    rounded-full
+                    <ButtonContent>rounded-full</ButtonContent>
                 </Button>
                 <Button color="white" className="rounded-md ring-1 ring-inset">
-                    ring-1
+                    <ButtonContent>ring-1</ButtonContent>
                 </Button>
                 <Button color="white" className="rounded-md shadow-sm ring-1 ring-inset">
-                    shadow-sm
+                    <ButtonContent>shadow-sm</ButtonContent>
                 </Button>
                 <Button color="sky" className="rounded-md shadow-lg">
-                    colored shadow
+                    <ButtonContent>colored shadow</ButtonContent>
                 </Button>
             </DemoSection>
 
             <DemoSection
-                title="Icons"
-                description="Use the icon and iconRight props. Icons are offset by default so the button keeps optical balance."
+                title="Composition"
+                description="Compose ButtonIcon, ButtonContent and tags in any order: the button handles the spacing. With only an icon, it is square."
             >
-                <DemoItem label="icon">
-                    <Button
-                        color="white"
-                        className="rounded-md ring-1 ring-inset"
-                        icon={<iconify-icon icon="lucide:download" />}
-                    >
-                        Download
+                <DemoItem label="icon + content">
+                    <Button color="white" className="rounded-md ring-1 ring-inset">
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:download" />
+                        </ButtonIcon>
+                        <ButtonContent>Download</ButtonContent>
                     </Button>
                 </DemoItem>
 
-                <DemoItem label="iconRight">
-                    <Button
-                        color="white"
-                        className="rounded-md ring-1 ring-inset"
-                        iconRight={<iconify-icon icon="lucide:arrow-right" />}
-                    >
-                        Continue
+                <DemoItem label="content + icon">
+                    <Button color="white" className="rounded-md ring-1 ring-inset">
+                        <ButtonContent>Continue</ButtonContent>
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:arrow-right" />
+                        </ButtonIcon>
                     </Button>
                 </DemoItem>
 
-                <DemoItem label="both">
-                    <Button
-                        color="white"
-                        className="rounded-md ring-1 ring-inset"
-                        icon={<iconify-icon icon="lucide:globe" />}
-                        iconRight={<iconify-icon icon="lucide:chevrons-up-down" />}
-                    >
-                        English
+                <DemoItem label="icon + content + icon">
+                    <Button color="white" className="rounded-md ring-1 ring-inset">
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:globe" />
+                        </ButtonIcon>
+                        <ButtonContent>English</ButtonContent>
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:chevrons-up-down" />
+                        </ButtonIcon>
                     </Button>
                 </DemoItem>
 
@@ -145,43 +161,63 @@ export default function ButtonPage() {
                         color="white"
                         className="rounded-md ring-1 ring-inset"
                         aria-label="Edit"
-                        icon={<iconify-icon icon="lucide:pencil" />}
-                    />
+                    >
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:pencil" />
+                        </ButtonIcon>
+                    </Button>
                 </DemoItem>
 
                 <DemoItem label="icon only, round">
-                    <Button
-                        color="black"
-                        className="rounded-full"
-                        aria-label="Add"
-                        icon={<iconify-icon icon="lucide:plus" />}
-                    />
+                    <Button color="black" className="rounded-full" aria-label="Add">
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:plus" />
+                        </ButtonIcon>
+                    </Button>
                 </DemoItem>
 
-                <DemoItem label="offset={false}">
-                    <Button
-                        color="white"
-                        offset={false}
-                        className="gap-1 rounded-md ring-1 ring-inset"
-                        icon={<iconify-icon icon="lucide:download" />}
-                    >
-                        Download
+                <DemoItem label="icon + content + tag">
+                    <Button color="white" className="rounded-md ring-1 ring-inset">
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:inbox" />
+                        </ButtonIcon>
+                        <ButtonContent>Inbox</ButtonContent>
+                        <Tag color="sky" variant="light" className="rounded-full">
+                            <TagContent>12</TagContent>
+                        </Tag>
+                    </Button>
+                </DemoItem>
+
+                <DemoItem label='content className="truncate"'>
+                    <Button color="white" className="w-44 rounded-md ring-1 ring-inset">
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:file" />
+                        </ButtonIcon>
+                        <ButtonContent className="truncate">
+                            quarterly-report-2026.pdf
+                        </ButtonContent>
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:x" />
+                        </ButtonIcon>
                     </Button>
                 </DemoItem>
             </DemoSection>
 
             <DemoSection
                 title="Badge"
-                description="The badge prop renders a Badge on the icon, or on the label when there is no icon."
+                description="Put ButtonBadge in the icon to pin it there, or in the button to pin it to the corner. It is hidden when the count is 0."
             >
                 <DemoItem label="dot">
                     <Button
                         color="white"
                         className="rounded-full ring-1 ring-inset"
-                        badge={1}
                         aria-label="Notifications"
-                        icon={<iconify-icon icon="lucide:bell" />}
-                    />
+                    >
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:bell" />
+                            <ButtonBadge count={1} />
+                        </ButtonIcon>
+                    </Button>
                 </DemoItem>
 
                 <DemoItem label="count on icon">
@@ -189,15 +225,19 @@ export default function ButtonPage() {
                         color="white"
                         size="lg"
                         className="rounded-full ring-1 ring-inset"
-                        badge={4}
                         aria-label="Cart"
-                        icon={<iconify-icon icon="lucide:shopping-bag" />}
-                    />
+                    >
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:shopping-bag" />
+                            <ButtonBadge count={4} />
+                        </ButtonIcon>
+                    </Button>
                 </DemoItem>
 
-                <DemoItem label="count on label">
-                    <Button color="white" className="rounded-md ring-1 ring-inset" badge={12}>
-                        <span className="pr-4">Messages</span>
+                <DemoItem label="count on the corner">
+                    <Button color="white" className="rounded-md ring-1 ring-inset">
+                        <ButtonContent>Messages</ButtonContent>
+                        <ButtonBadge count={12} />
                     </Button>
                 </DemoItem>
             </DemoSection>
@@ -207,16 +247,16 @@ export default function ButtonPage() {
                 description="The disabled prop: dimmed, not clickable, not-allowed cursor."
             >
                 <Button color="black" disabled className="rounded-md">
-                    black
+                    <ButtonContent>black</ButtonContent>
                 </Button>
                 <Button color="white" disabled className="rounded-md ring-1 ring-inset">
-                    white
+                    <ButtonContent>white</ButtonContent>
                 </Button>
                 <Button color="sky" disabled className="rounded-md">
-                    sky
+                    <ButtonContent>sky</ButtonContent>
                 </Button>
                 <Button color="rose" variant="light" disabled className="rounded-md">
-                    rose (light)
+                    <ButtonContent>rose (light)</ButtonContent>
                 </Button>
             </DemoSection>
 
@@ -226,30 +266,23 @@ export default function ButtonPage() {
             >
                 <DemoItem label="loading">
                     <Button color="black" className="rounded-md" loading>
-                        Save changes
+                        <ButtonContent>Save changes</ButtonContent>
                     </Button>
                 </DemoItem>
 
-                <DemoItem label="loader prop">
-                    <Button
-                        color="white"
-                        className="rounded-md ring-1 ring-inset"
-                        loading
-                        loader="Saving…"
-                    >
-                        Save changes
+                <DemoItem label="ButtonLoader">
+                    <Button color="white" className="rounded-md ring-1 ring-inset" loading>
+                        <ButtonContent>Save changes</ButtonContent>
+                        <ButtonLoader>Saving…</ButtonLoader>
                     </Button>
                 </DemoItem>
 
                 <DemoItem label="click to toggle">
-                    <Button
-                        color="emerald"
-                        className="rounded-md"
-                        loading={sending}
-                        onClick={send}
-                        icon={<iconify-icon icon="lucide:send" />}
-                    >
-                        Send
+                    <Button color="emerald" className="rounded-md" loading={sending} onClick={send}>
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:send" />
+                        </ButtonIcon>
+                        <ButtonContent>Send</ButtonContent>
                     </Button>
                 </DemoItem>
             </DemoSection>
@@ -264,9 +297,11 @@ export default function ButtonPage() {
                         href="#links-and-tags"
                         color="white"
                         className="rounded-md ring-1 ring-inset"
-                        iconRight={<iconify-icon icon="lucide:arrow-up-right" />}
                     >
-                        Read the docs
+                        <ButtonContent>Read the docs</ButtonContent>
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:arrow-up-right" />
+                        </ButtonIcon>
                     </Button>
                 </DemoItem>
 
@@ -277,16 +312,18 @@ export default function ButtonPage() {
                         download="invoice.txt"
                         color="white"
                         className="rounded-md ring-1 ring-inset"
-                        icon={<iconify-icon icon="lucide:file-down" />}
                     >
-                        Invoice
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:file-down" />
+                        </ButtonIcon>
+                        <ButtonContent>Invoice</ButtonContent>
                     </Button>
                 </DemoItem>
 
                 <DemoItem label='type="submit"'>
                     <form onSubmit={(event) => event.preventDefault()}>
                         <Button type="submit" color="black" className="rounded-md">
-                            Submit
+                            <ButtonContent>Submit</ButtonContent>
                         </Button>
                     </form>
                 </DemoItem>
@@ -304,8 +341,11 @@ export default function ButtonPage() {
                                 color="white"
                                 className="rounded-md ring-1 ring-inset"
                                 aria-label={item.label}
-                                icon={<iconify-icon icon={item.icon} />}
-                            />
+                            >
+                                <ButtonIcon>
+                                    <iconify-icon icon={item.icon} />
+                                </ButtonIcon>
+                            </Button>
                         )}
                     </Tooltip>
                 ))}
@@ -313,35 +353,32 @@ export default function ButtonPage() {
 
             <DemoSection
                 title="Toggle buttons"
-                description="Pass a checkbox or radio as the input prop: the button becomes a label and colorChecked / variantChecked style the checked state. checked and onChange go on the input."
+                description='Use tag="label" and put a checkbox or radio inside: colorChecked / variantChecked style the checked state. checked and onChange go on the input.'
             >
                 <DemoItem label={`checkbox: ${formats.join(", ") || "none"}`}>
                     <div className="flex gap-2">
                         {formatOptions.map((option) => (
                             <Button
                                 key={option}
+                                tag="label"
                                 color="white"
                                 colorChecked="black"
                                 className="rounded-md ring-1 ring-inset"
-                                input={
-                                    <input
-                                        type="checkbox"
-                                        value={option}
-                                        checked={formats.includes(option)}
-                                        onChange={(event) => {
-                                            const checked = event.target.checked;
-                                            setFormats((previous) =>
-                                                checked
-                                                    ? [...previous, option]
-                                                    : previous.filter(
-                                                          (format) => format !== option,
-                                                      ),
-                                            );
-                                        }}
-                                    />
-                                }
                             >
-                                {option}
+                                <input
+                                    type="checkbox"
+                                    value={option}
+                                    checked={formats.includes(option)}
+                                    onChange={(event) => {
+                                        const checked = event.target.checked;
+                                        setFormats((previous) =>
+                                            checked
+                                                ? [...previous, option]
+                                                : previous.filter((format) => format !== option),
+                                        );
+                                    }}
+                                />
+                                <ButtonContent>{option}</ButtonContent>
                             </Button>
                         ))}
                     </div>
@@ -352,20 +389,19 @@ export default function ButtonPage() {
                         {sizeOptions.map((option) => (
                             <Button
                                 key={option}
+                                tag="label"
                                 color="white"
                                 colorChecked="black"
                                 className="rounded-md ring-1 ring-inset"
-                                input={
-                                    <input
-                                        type="radio"
-                                        name="button-radio"
-                                        value={option}
-                                        checked={size === option}
-                                        onChange={() => setSize(option)}
-                                    />
-                                }
                             >
-                                {option}
+                                <input
+                                    type="radio"
+                                    name="button-radio"
+                                    value={option}
+                                    checked={size === option}
+                                    onChange={() => setSize(option)}
+                                />
+                                <ButtonContent>{option}</ButtonContent>
                             </Button>
                         ))}
                     </div>
@@ -379,19 +415,14 @@ export default function ButtonPage() {
                 <DemoMatrix colors={checkedColors}>
                     {(color, variant) => (
                         <Button
+                            tag="label"
                             color="white"
                             colorChecked={color}
                             variantChecked={variant}
                             className="rounded-md"
-                            input={
-                                <input
-                                    type="checkbox"
-                                    value={`${color}-${variant}`}
-                                    defaultChecked
-                                />
-                            }
                         >
-                            Button
+                            <input type="checkbox" value={`${color}-${variant}`} defaultChecked />
+                            <ButtonContent>Button</ButtonContent>
                         </Button>
                     )}
                 </DemoMatrix>
@@ -403,20 +434,19 @@ export default function ButtonPage() {
                         {periods.map((option) => (
                             <Button
                                 key={option}
+                                tag="label"
                                 color="transparent"
                                 colorChecked="white"
                                 className="not-has-checked:text-gray-500 hover:text-gray-900"
-                                input={
-                                    <input
-                                        type="radio"
-                                        name="segment"
-                                        value={option}
-                                        checked={period === option}
-                                        onChange={() => setPeriod(option)}
-                                    />
-                                }
                             >
-                                {option}
+                                <input
+                                    type="radio"
+                                    name="segment"
+                                    value={option}
+                                    checked={period === option}
+                                    onChange={() => setPeriod(option)}
+                                />
+                                <ButtonContent>{option}</ButtonContent>
                             </Button>
                         ))}
                     </div>
@@ -427,21 +457,23 @@ export default function ButtonPage() {
                         {views.map((option) => (
                             <Button
                                 key={option.label}
+                                tag="label"
                                 color="transparent"
                                 colorChecked="black"
                                 size="sm"
                                 aria-label={option.label}
-                                input={
-                                    <input
-                                        type="radio"
-                                        name="segment-view"
-                                        value={option.label}
-                                        checked={view === option.label}
-                                        onChange={() => setView(option.label)}
-                                    />
-                                }
-                                icon={<iconify-icon icon={option.icon} />}
-                            />
+                            >
+                                <input
+                                    type="radio"
+                                    name="segment-view"
+                                    value={option.label}
+                                    checked={view === option.label}
+                                    onChange={() => setView(option.label)}
+                                />
+                                <ButtonIcon>
+                                    <iconify-icon icon={option.icon} />
+                                </ButtonIcon>
+                            </Button>
                         ))}
                     </div>
                 </DemoItem>
@@ -453,70 +485,74 @@ export default function ButtonPage() {
             >
                 <div className="flex -space-x-px *:first:rounded-l-md *:last:rounded-r-md">
                     <Button color="white" className="ring-1 ring-inset">
-                        Years
+                        <ButtonContent>Years</ButtonContent>
                     </Button>
                     <Button color="white" className="ring-1 ring-inset">
-                        Months
+                        <ButtonContent>Months</ButtonContent>
                     </Button>
                     <Button color="white" className="ring-1 ring-inset">
-                        Days
+                        <ButtonContent>Days</ButtonContent>
                     </Button>
                 </div>
 
                 <div className="flex -space-x-px *:first:rounded-l-md *:last:rounded-r-md">
-                    <Button color="black">Merge pull request</Button>
+                    <Button color="black">
+                        <ButtonContent>Merge pull request</ButtonContent>
+                    </Button>
                     <Button
                         color="black"
                         className="border-l border-white/20"
                         aria-label="More merge options"
-                        icon={<iconify-icon icon="lucide:chevron-down" />}
-                    />
+                    >
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:chevron-down" />
+                        </ButtonIcon>
+                    </Button>
                 </div>
             </DemoSection>
 
             <DemoSection
                 title="File picker"
-                description="A file input as the input prop turns the button into an upload trigger."
+                description='With tag="label", a file input inside turns the button into an upload trigger.'
             >
                 <DemoItem label={files.length ? files.join(", ") : "no file selected"}>
-                    <Button
-                        color="white"
-                        className="rounded-md ring-1 ring-inset"
-                        input={
-                            <input
-                                type="file"
-                                name="upload"
-                                multiple
-                                onChange={(event) =>
-                                    setFiles(
-                                        Array.from(event.target.files ?? []).map(
-                                            (file) => file.name,
-                                        ),
-                                    )
-                                }
-                            />
-                        }
-                        icon={<iconify-icon icon="lucide:upload" />}
-                    >
-                        Select files
+                    <Button tag="label" color="white" className="rounded-md ring-1 ring-inset">
+                        <input
+                            type="file"
+                            name="upload"
+                            multiple
+                            onChange={(event) =>
+                                setFiles(
+                                    Array.from(event.target.files ?? []).map((file) => file.name),
+                                )
+                            }
+                        />
+                        <ButtonIcon>
+                            <iconify-icon icon="lucide:upload" />
+                        </ButtonIcon>
+                        <ButtonContent>Select files</ButtonContent>
                     </Button>
                 </DemoItem>
             </DemoSection>
 
             <DemoSection
                 title="Copy to clipboard"
-                description="ButtonCopy copies its value and passes copied to its icon and tooltip render props for 2 seconds."
+                description="ButtonCopy copies its value and passes copied to its children and tooltip functions for 2 seconds."
             >
                 <ButtonCopy
                     copy="composer require elegantly/blade-kit"
                     color="white"
                     className="rounded-md ring-1 ring-inset"
-                    icon={(copied) => (
-                        <iconify-icon icon={copied ? "lucide:check" : "lucide:clipboard"} />
-                    )}
                     tooltip={(copied) => (copied ? "Copied!" : "Copy")}
                 >
-                    Copy install command
+                    {({ copied }) => (
+                        <>
+                            <ButtonIcon>
+                                <iconify-icon icon={copied ? "lucide:check" : "lucide:clipboard"} />
+                            </ButtonIcon>
+                            <ButtonContent>Copy install command</ButtonContent>
+                        </>
+                    )}
                 </ButtonCopy>
 
                 <ButtonCopy
@@ -525,24 +561,38 @@ export default function ButtonPage() {
                     size="sm"
                     className="rounded-md"
                     aria-label="Copy key"
-                    icon={(copied) => (
-                        <iconify-icon icon={copied ? "lucide:check" : "lucide:clipboard"} />
-                    )}
                     tooltip={(copied) => (copied ? "Copied!" : "Copy key")}
-                />
+                >
+                    {({ copied }) => (
+                        <ButtonIcon>
+                            <iconify-icon icon={copied ? "lucide:check" : "lucide:clipboard"} />
+                        </ButtonIcon>
+                    )}
+                </ButtonCopy>
             </DemoSection>
 
-            <DemoSection title="Full width" description="Add w-full and justify-center to stretch.">
+            <DemoSection
+                title="Full width"
+                description="Add w-full to stretch, then justify-center to center the content or ml-auto on the icon to push it to the right."
+            >
                 <div className="flex w-full max-w-sm flex-col gap-2">
                     <Button color="black" className="w-full justify-center rounded-md">
-                        Sign in
+                        <ButtonContent>Sign in</ButtonContent>
                     </Button>
                     <Button
                         color="white"
                         className="w-full justify-center rounded-md ring-1 ring-inset"
-                        icon={<iconify-icon icon="logos:google-icon" />}
                     >
-                        Continue with Google
+                        <ButtonIcon>
+                            <iconify-icon icon="logos:google-icon" />
+                        </ButtonIcon>
+                        <ButtonContent>Continue with Google</ButtonContent>
+                    </Button>
+                    <Button color="white" className="w-full rounded-md ring-1 ring-inset">
+                        <ButtonContent>View all orders</ButtonContent>
+                        <ButtonIcon className="ml-auto">
+                            <iconify-icon icon="lucide:arrow-right" />
+                        </ButtonIcon>
                     </Button>
                 </div>
             </DemoSection>

@@ -7,7 +7,7 @@ type SelectProps = Omit<ComponentProps<"select">, "size"> & {
     variant?: string;
 };
 export default function Select({
-    size = "base",
+    size = "md",
     color = "white",
     variant = "solid",
     className,
