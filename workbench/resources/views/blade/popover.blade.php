@@ -220,10 +220,10 @@
                         <x-kit::button.copy copy="https://example.com/p/42"
                             x-tooltip="{ content: copied ? 'Copied!' : 'Copy', hideOnClick: false }"
                             size="xs" color="white" class="rounded ring-1 ring-inset">
-                            <x-kit::button.icon>
-                                <iconify-icon icon="lucide:clipboard" x-show="!copied"></iconify-icon>
-                                <iconify-icon icon="lucide:check" x-show="copied" x-cloak></iconify-icon>
-                            </x-kit::button.icon>
+                            <x-kit::button.copy.icon>
+                                <iconify-icon icon="lucide:clipboard"></iconify-icon>
+                                <iconify-icon icon="lucide:check"></iconify-icon>
+                            </x-kit::button.copy.icon>
                             <x-kit::button.content>Copy</x-kit::button.content>
                         </x-kit::button.copy>
                     </x-kit::input>

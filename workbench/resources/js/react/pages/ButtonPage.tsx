@@ -4,6 +4,7 @@ import {
     ButtonBadge,
     ButtonContent,
     ButtonCopy,
+    ButtonCopyIcon,
     ButtonIcon,
     ButtonLoader,
     Tag,
@@ -67,6 +68,7 @@ export default function ButtonPage() {
                 "ButtonBadge",
                 "ButtonLoader",
                 "ButtonCopy",
+                "ButtonCopyIcon",
             ]}
         >
             <DemoSection
@@ -537,7 +539,7 @@ export default function ButtonPage() {
 
             <DemoSection
                 title="Copy to clipboard"
-                description="ButtonCopy copies its value and passes copied to its children and tooltip functions for 2 seconds."
+                description="ButtonCopy copies its value and passes copied to its children and tooltip functions for 2 seconds. Put two icons in ButtonCopyIcon to swap them with an animation."
             >
                 <ButtonCopy
                     copy="composer require elegantly/blade-kit"
@@ -545,14 +547,11 @@ export default function ButtonPage() {
                     className="rounded-md ring-1 ring-inset"
                     tooltip={(copied) => (copied ? "Copied!" : "Copy")}
                 >
-                    {({ copied }) => (
-                        <>
-                            <ButtonIcon>
-                                <iconify-icon icon={copied ? "lucide:check" : "lucide:clipboard"} />
-                            </ButtonIcon>
-                            <ButtonContent>Copy install command</ButtonContent>
-                        </>
-                    )}
+                    <ButtonCopyIcon>
+                        <iconify-icon icon="lucide:clipboard" />
+                        <iconify-icon icon="lucide:check" />
+                    </ButtonCopyIcon>
+                    <ButtonContent>Copy install command</ButtonContent>
                 </ButtonCopy>
 
                 <ButtonCopy
@@ -563,11 +562,10 @@ export default function ButtonPage() {
                     aria-label="Copy key"
                     tooltip={(copied) => (copied ? "Copied!" : "Copy key")}
                 >
-                    {({ copied }) => (
-                        <ButtonIcon>
-                            <iconify-icon icon={copied ? "lucide:check" : "lucide:clipboard"} />
-                        </ButtonIcon>
-                    )}
+                    <ButtonCopyIcon>
+                        <iconify-icon icon="lucide:clipboard" />
+                        <iconify-icon icon="lucide:check" />
+                    </ButtonCopyIcon>
                 </ButtonCopy>
             </DemoSection>
 

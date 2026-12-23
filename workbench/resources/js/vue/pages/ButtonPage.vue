@@ -5,6 +5,7 @@ import {
     ButtonBadge,
     ButtonContent,
     ButtonCopy,
+    ButtonCopyIcon,
     ButtonIcon,
     ButtonLoader,
     Tag,
@@ -57,6 +58,7 @@ function onFiles(event: Event) {
             'ButtonBadge',
             'ButtonLoader',
             'ButtonCopy',
+            'ButtonCopyIcon',
         ]"
     >
         <DemoSection
@@ -486,19 +488,18 @@ function onFiles(event: Event) {
 
         <DemoSection
             title="Copy to clipboard"
-            description="ButtonCopy copies its value and exposes copied to its default and tooltip slots for 2 seconds."
+            description="ButtonCopy copies its value and exposes copied to its default and tooltip slots for 2 seconds. Put two icons in ButtonCopyIcon to swap them with an animation."
         >
             <ButtonCopy
                 copy="composer require elegantly/blade-kit"
                 color="white"
                 class="rounded-md ring-1 ring-inset"
             >
-                <template #default="{ copied }">
-                    <ButtonIcon>
-                        <iconify-icon
-                            :icon="copied ? 'lucide:check' : 'lucide:clipboard'"
-                        ></iconify-icon>
-                    </ButtonIcon>
+                <template #default>
+                    <ButtonCopyIcon>
+                        <iconify-icon icon="lucide:clipboard"></iconify-icon>
+                        <iconify-icon icon="lucide:check"></iconify-icon>
+                    </ButtonCopyIcon>
                     <ButtonContent>Copy install command</ButtonContent>
                 </template>
                 <template #tooltip="{ copied }">{{ copied ? "Copied!" : "Copy" }}</template>
@@ -511,12 +512,11 @@ function onFiles(event: Event) {
                 class="rounded-md"
                 aria-label="Copy key"
             >
-                <template #default="{ copied }">
-                    <ButtonIcon>
-                        <iconify-icon
-                            :icon="copied ? 'lucide:check' : 'lucide:clipboard'"
-                        ></iconify-icon>
-                    </ButtonIcon>
+                <template #default>
+                    <ButtonCopyIcon>
+                        <iconify-icon icon="lucide:clipboard"></iconify-icon>
+                        <iconify-icon icon="lucide:check"></iconify-icon>
+                    </ButtonCopyIcon>
                 </template>
                 <template #tooltip="{ copied }">{{ copied ? "Copied!" : "Copy key" }}</template>
             </ButtonCopy>

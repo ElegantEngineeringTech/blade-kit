@@ -5,6 +5,7 @@ import {
     Button,
     ButtonContent,
     ButtonCopy,
+    ButtonCopyIcon,
     ButtonIcon,
     InputGroup,
     InputIcon,
@@ -420,12 +421,11 @@ const menu = [
                                 color="white"
                                 class="rounded ring-1 ring-inset"
                             >
-                                <template #default="{ copied }">
-                                    <ButtonIcon>
-                                        <iconify-icon
-                                            :icon="copied ? 'lucide:check' : 'lucide:clipboard'"
-                                        ></iconify-icon>
-                                    </ButtonIcon>
+                                <template #default>
+                                    <ButtonCopyIcon>
+                                        <iconify-icon icon="lucide:clipboard"></iconify-icon>
+                                        <iconify-icon icon="lucide:check"></iconify-icon>
+                                    </ButtonCopyIcon>
                                     <ButtonContent>Copy</ButtonContent>
                                 </template>
                                 <template #tooltip="{ copied }">

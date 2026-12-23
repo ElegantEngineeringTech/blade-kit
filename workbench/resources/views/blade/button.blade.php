@@ -13,6 +13,7 @@
         'x-kit::button.loader',
         'x-kit::button.loaders',
         'x-kit::button.copy',
+        'x-kit::button.copy.icon',
     ]">
 
     <x-demo.section title="Colors"
@@ -384,24 +385,24 @@
     </x-demo.section>
 
     <x-demo.section title="Copy to clipboard"
-        description="x-kit::button.copy copies its value and sets the Alpine variable copied for 2 seconds. Use it to swap the icon and the tooltip.">
+        description="x-kit::button.copy copies its value and sets the Alpine variable copied for 2 seconds. Use it to swap the tooltip. Put two icons in x-kit::button.copy.icon to swap them with an animation.">
         <x-kit::button.copy copy="composer require elegantly/blade-kit"
             x-tooltip="{ content: copied ? 'Copied!' : 'Copy', hideOnClick: false }"
             color="white" class="rounded-md ring-1 ring-inset">
-            <x-kit::button.icon>
-                <iconify-icon icon="lucide:clipboard" x-show="!copied"></iconify-icon>
-                <iconify-icon icon="lucide:check" x-show="copied" x-cloak></iconify-icon>
-            </x-kit::button.icon>
+            <x-kit::button.copy.icon>
+                <iconify-icon icon="lucide:clipboard"></iconify-icon>
+                <iconify-icon icon="lucide:check"></iconify-icon>
+            </x-kit::button.copy.icon>
             <x-kit::button.content>Copy install command</x-kit::button.content>
         </x-kit::button.copy>
 
         <x-kit::button.copy copy="sk_test_1234"
             x-tooltip="{ content: copied ? 'Copied!' : 'Copy key', hideOnClick: false }"
             color="gray" size="sm" class="rounded-md" aria-label="Copy key">
-            <x-kit::button.icon>
-                <iconify-icon icon="lucide:clipboard" x-show="!copied"></iconify-icon>
-                <iconify-icon icon="lucide:check" x-show="copied" x-cloak></iconify-icon>
-            </x-kit::button.icon>
+            <x-kit::button.copy.icon>
+                <iconify-icon icon="lucide:clipboard"></iconify-icon>
+                <iconify-icon icon="lucide:check"></iconify-icon>
+            </x-kit::button.copy.icon>
         </x-kit::button.copy>
     </x-demo.section>
 

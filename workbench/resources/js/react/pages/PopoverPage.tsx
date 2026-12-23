@@ -4,6 +4,7 @@ import {
     Button,
     ButtonContent,
     ButtonCopy,
+    ButtonCopyIcon,
     ButtonIcon,
     InputGroup,
     InputIcon,
@@ -451,18 +452,11 @@ export default function PopoverPage() {
                                     className="rounded ring-1 ring-inset"
                                     tooltip={(copied) => (copied ? "Copied!" : "Copy")}
                                 >
-                                    {({ copied }) => (
-                                        <>
-                                            <ButtonIcon>
-                                                <iconify-icon
-                                                    icon={
-                                                        copied ? "lucide:check" : "lucide:clipboard"
-                                                    }
-                                                />
-                                            </ButtonIcon>
-                                            <ButtonContent>Copy</ButtonContent>
-                                        </>
-                                    )}
+                                    <ButtonCopyIcon>
+                                        <iconify-icon icon="lucide:clipboard" />
+                                        <iconify-icon icon="lucide:check" />
+                                    </ButtonCopyIcon>
+                                    <ButtonContent>Copy</ButtonContent>
                                 </ButtonCopy>
                             </InputGroup>
                         </div>

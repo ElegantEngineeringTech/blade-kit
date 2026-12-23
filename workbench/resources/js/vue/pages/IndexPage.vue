@@ -11,6 +11,7 @@ import {
     ButtonBadge,
     ButtonContent,
     ButtonCopy,
+    ButtonCopyIcon,
     ButtonIcon,
     Checkbox,
     Field,
@@ -126,12 +127,11 @@ const plans = [
                         class="rounded-full ring-1 ring-inset"
                         aria-label="Copy"
                     >
-                        <template #default="{ copied }">
-                            <ButtonIcon>
-                                <iconify-icon
-                                    :icon="copied ? 'lucide:check' : 'lucide:clipboard'"
-                                ></iconify-icon>
-                            </ButtonIcon>
+                        <template #default>
+                            <ButtonCopyIcon>
+                                <iconify-icon icon="lucide:clipboard"></iconify-icon>
+                                <iconify-icon icon="lucide:check"></iconify-icon>
+                            </ButtonCopyIcon>
                         </template>
                         <template #tooltip="{ copied }">{{ copied ? "Copied!" : "Copy" }}</template>
                     </ButtonCopy>

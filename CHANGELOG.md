@@ -2,6 +2,24 @@
 
 All notable changes to `blade-kit` will be documented in this file.
 
+## Unreleased
+
+### Animated icon in the copy button
+
+Put two icons in the new `x-kit::button.copy.icon` / `ButtonCopyIcon`. The second one replaces the first one with an animation while `copied`, so you don't need `x-show` or `copied` for the icon anymore.
+
+```blade
+<x-kit::button.copy copy="secret">
+    <x-kit::button.copy.icon>
+        <iconify-icon icon="lucide:clipboard"></iconify-icon>
+        <iconify-icon icon="lucide:check"></iconify-icon>
+    </x-kit::button.copy.icon>
+</x-kit::button.copy>
+```
+
+- The copy button has a `data-copied` attribute while `copied`, to style anything else in it.
+- Icons in `button.icon` / `ButtonIcon` still work as before, without an animation.
+
 ## v4.0.0
 
 ### Buttons are now composed from parts

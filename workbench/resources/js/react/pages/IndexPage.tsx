@@ -11,6 +11,7 @@ import {
     ButtonBadge,
     ButtonContent,
     ButtonCopy,
+    ButtonCopyIcon,
     ButtonIcon,
     Checkbox,
     Field,
@@ -148,13 +149,10 @@ export default function IndexPage() {
                                 aria-label="Copy"
                                 tooltip={(copied) => (copied ? "Copied!" : "Copy")}
                             >
-                                {({ copied }) => (
-                                    <ButtonIcon>
-                                        <iconify-icon
-                                            icon={copied ? "lucide:check" : "lucide:clipboard"}
-                                        />
-                                    </ButtonIcon>
-                                )}
+                                <ButtonCopyIcon>
+                                    <iconify-icon icon="lucide:clipboard" />
+                                    <iconify-icon icon="lucide:check" />
+                                </ButtonCopyIcon>
                             </ButtonCopy>
                         </div>
                     </DemoCell>

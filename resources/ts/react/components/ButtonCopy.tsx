@@ -30,7 +30,7 @@ export default function ButtonCopy({
     return (
         <Tooltip tooltip={tooltip?.(copied)}>
             {({ trigger }) => (
-                <Button {...props} {...trigger} onClick={onCopy}>
+                <Button {...props} {...trigger} data-copied={copied || undefined} onClick={onCopy}>
                     {renderSlot(children, { copied })}
                 </Button>
             )}

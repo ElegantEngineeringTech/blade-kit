@@ -63,3 +63,15 @@ it('renders the copy button with its parts', function () {
         ->toContain("this.copy('secret')")
         ->toContain('<span class="el-button-content">Copy</span>');
 });
+
+it('renders both icons of the copy button and exposes its copied state', function () {
+    $html = renderBlade(<<<'BLADE'
+        <x-kit::button.copy copy="secret">
+            <x-kit::button.copy.icon class="ml-auto"><i>copy</i><i>check</i></x-kit::button.copy.icon>
+        </x-kit::button.copy>
+        BLADE);
+
+    expect($html)
+        ->toContain("['x-bind:data-copied']")
+        ->toContain('<span class="el-button-icon el-button-copy-icon el-icon ml-auto"><i>copy</i><i>check</i></span>');
+});

@@ -36,7 +36,11 @@ function onCopy() {
 <template>
     <Tooltip>
         <template v-slot:default="{ trigger }">
-            <Button v-bind="{ ...trigger, ...$attrs }" v-on:click="onCopy">
+            <Button
+                v-bind="{ ...trigger, ...$attrs }"
+                :data-copied="copied || null"
+                v-on:click="onCopy"
+            >
                 <slot :copied="copied" />
             </Button>
         </template>

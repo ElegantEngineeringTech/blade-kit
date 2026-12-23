@@ -6,6 +6,7 @@ import ButtonContent from "./components/ButtonContent";
 import ButtonIcon from "./components/ButtonIcon";
 import ButtonLoader from "./components/ButtonLoader";
 import ButtonCopy from "./components/ButtonCopy";
+import ButtonCopyIcon from "./components/ButtonCopyIcon";
 import Radio from "./components/Radio";
 import Switch from "./components/Switch";
 import Textarea from "./components/Textarea";
@@ -47,6 +48,7 @@ export {
     ButtonIcon,
     ButtonLoader,
     ButtonCopy,
+    ButtonCopyIcon,
     Radio,
     Switch,
     Textarea,

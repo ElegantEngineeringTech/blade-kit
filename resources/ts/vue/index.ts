@@ -6,6 +6,7 @@ import ButtonContent from "./components/ButtonContent.vue";
 import ButtonIcon from "./components/ButtonIcon.vue";
 import ButtonLoader from "./components/ButtonLoader.vue";
 import ButtonCopy from "./components/ButtonCopy.vue";
+import ButtonCopyIcon from "./components/ButtonCopyIcon.vue";
 import Radio from "./components/Radio.vue";
 import Switch from "./components/Switch.vue";
 import Textarea from "./components/Textarea.vue";
@@ -47,6 +48,7 @@ export {
     ButtonIcon,
     ButtonLoader,
     ButtonCopy,
+    ButtonCopyIcon,
     Radio,
     Switch,
     Textarea,

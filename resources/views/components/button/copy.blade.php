@@ -13,6 +13,9 @@
         ['x-on:click']() {
             this.copy({{ Js::from($copy) }});
         },
+        ['x-bind:data-copied']() {
+            return this.copied;
+        },
     },
 }" x-bind="trigger">
     {{ $slot }}

@@ -76,6 +76,20 @@
                 @apply relative;
             }
 
+            /* Both icons are in the same place, and only one of them shows */
+            & .el-button-copy-icon {
+                @apply grid;
+
+                & > * {
+                    @apply [grid-area:1/1] transition-[opacity,scale,visibility] duration-200 ease-out motion-reduce:transition-none;
+                }
+            }
+
+            &:not([data-copied]) .el-button-copy-icon > :nth-child(2),
+            &[data-copied] .el-button-copy-icon > :first-child {
+                @apply invisible scale-50 opacity-0;
+            }
+
             @media (hover: hover) {
                 &:hover {
                     --el-lift: 6px;
