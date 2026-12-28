@@ -4,6 +4,8 @@ composer.lock
 
 # Frontend Assets
 /node_modules
+/dist
+/public/vendor/blade-kit
 
 # Logs
 npm-debug.log
