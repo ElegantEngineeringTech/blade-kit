@@ -109,12 +109,6 @@
 
                 &:where(:not([data-color-checked="white"])) {
                     --el-color-border: var(--el-color-bg, transparent);
-
-                    /* This background is translucent: over itself, its color would show as a darker edge */
-                    @variant el-light {
-                        --el-color-ring: transparent;
-                        --el-color-border: transparent;
-                    }
                 }
             }
 

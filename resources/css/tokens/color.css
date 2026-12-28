@@ -96,12 +96,16 @@
             --el-select-icon: var(--background-image-select-white);
 
             @variant el-light {
-                --el-color-bg: color-mix(in oklab, var(--el-color-400) 20%, transparent);
+                --el-color-bg: color-mix(in oklab, var(--el-color-400) 25%, var(--color-white));
                 --el-color-fg: var(--el-color-800);
                 --el-color-placeholder: color-mix(in oklab, var(--el-color-800) 40%, transparent);
                 --el-color-ring: color-mix(in oklab, var(--el-color-800) 10%, transparent);
                 --el-color-border: var(--el-color-500);
-                --el-color-hover-bg: color-mix(in oklab, var(--el-color-400) 40%, transparent);
+                --el-color-hover-bg: color-mix(
+                    in oklab,
+                    var(--el-color-400) 45%,
+                    var(--color-white)
+                );
                 --el-color-hover-fg: var(--el-color-800);
                 --el-select-icon: initial;
             }
@@ -198,11 +202,15 @@
             --el-select-icon: initial;
 
             @variant el-light {
-                --el-color-bg: color-mix(in oklab, var(--color-gray-400) 20%, transparent);
+                --el-color-bg: color-mix(in oklab, var(--color-gray-400) 25%, var(--color-white));
                 --el-color-fg: var(--color-gray-800);
                 --el-color-ring: var(--color-gray-100);
                 --el-color-border: var(--color-gray-100);
-                --el-color-hover-bg: color-mix(in oklab, var(--color-gray-400) 40%, transparent);
+                --el-color-hover-bg: color-mix(
+                    in oklab,
+                    var(--color-gray-400) 45%,
+                    var(--color-white)
+                );
                 --el-color-hover-fg: var(--color-gray-800);
                 --el-color-icon: color-mix(in oklab, var(--color-gray-800) 40%, transparent);
             }
