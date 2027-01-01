@@ -220,6 +220,22 @@
                 </div>
             </x-demo.cell>
 
+            <x-demo.cell title="Choice" :href="route('blade.show', 'choice')">
+                <x-kit::choice class="w-full max-w-64 rounded-lg bg-white ring-1 ring-gray-200">
+                    @foreach (['Standard' => '4–6 days', 'Express' => '2–3 days'] as $name => $delay)
+                        <x-kit::choice.item>
+                            <x-kit::choice.control>
+                                <x-kit::radio name="index-choice" :value="$name" :checked="$loop->last" />
+                                <x-kit::choice.content>
+                                    <x-kit::choice.label>{{ $name }}</x-kit::choice.label>
+                                    <x-kit::choice.help>{{ $delay }}</x-kit::choice.help>
+                                </x-kit::choice.content>
+                            </x-kit::choice.control>
+                        </x-kit::choice.item>
+                    @endforeach
+                </x-kit::choice>
+            </x-demo.cell>
+
             <x-demo.cell title="Field" :href="route('blade.show', 'field')">
                 <x-kit::field
                     class="w-full max-w-64">

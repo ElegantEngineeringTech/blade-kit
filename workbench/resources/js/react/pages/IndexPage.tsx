@@ -14,6 +14,12 @@ import {
     ButtonCopyIcon,
     ButtonIcon,
     Checkbox,
+    Choice,
+    ChoiceContent,
+    ChoiceControl,
+    ChoiceHelp,
+    ChoiceItem,
+    ChoiceLabel,
     Field,
     FieldHelp,
     FieldLabel,
@@ -49,6 +55,11 @@ const faq = [
         question: "Does it need Alpine?",
         answer: "Only the Blade flavor, for interactive components.",
     },
+];
+
+const choices = [
+    { name: "Standard", delay: "4–6 days" },
+    { name: "Express", delay: "2–3 days" },
 ];
 
 const plans = [
@@ -387,6 +398,26 @@ export default function IndexPage() {
                                 </InputCard>
                             ))}
                         </div>
+                    </DemoCell>
+
+                    <DemoCell title="Choice" href={url("choice")}>
+                        <Choice className="w-full max-w-64 rounded-lg bg-white ring-1 ring-gray-200">
+                            {choices.map((option, i) => (
+                                <ChoiceItem key={option.name}>
+                                    <ChoiceControl>
+                                        <Radio
+                                            name="index-choice"
+                                            value={option.name}
+                                            defaultChecked={i === 1}
+                                        />
+                                        <ChoiceContent>
+                                            <ChoiceLabel>{option.name}</ChoiceLabel>
+                                            <ChoiceHelp>{option.delay}</ChoiceHelp>
+                                        </ChoiceContent>
+                                    </ChoiceControl>
+                                </ChoiceItem>
+                            ))}
+                        </Choice>
                     </DemoCell>
 
                     <DemoCell title="Field" href={url("field")}>

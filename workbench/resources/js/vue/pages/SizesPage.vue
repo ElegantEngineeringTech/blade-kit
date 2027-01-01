@@ -6,9 +6,16 @@ import {
     Button,
     ButtonContent,
     ButtonIcon,
+    Choice,
+    ChoiceContent,
+    ChoiceControl,
+    ChoiceHelp,
+    ChoiceItem,
+    ChoiceLabel,
     Input,
     InputGroup,
     InputIcon,
+    Radio,
     Select,
     Tag,
     TagContent,
@@ -26,7 +33,7 @@ const sizes = { "2xs": 24, xs: 28, sm: 32, md: 36, lg: 40, xl: 44 };
     <DemoPage
         title="Sizes"
         description="Every component with a size, side by side. At the same size, they all have the same height."
-        :tags="['Button', 'Tag', 'Input', 'InputGroup', 'Select', 'Textarea', 'Alert']"
+        :tags="['Button', 'Tag', 'Input', 'InputGroup', 'Select', 'Textarea', 'Alert', 'Choice']"
     >
         <DemoSection
             title="Same height"
@@ -96,6 +103,18 @@ const sizes = { "2xs": 24, xs: 28, sm: 32, md: 36, lg: 40, xl: 44 };
                             </AlertIcon>
                             <AlertContent>Alert</AlertContent>
                         </Alert>
+
+                        <Choice :size="size" class="shrink-0 bg-white">
+                            <ChoiceItem>
+                                <ChoiceControl>
+                                    <Radio :name="`vue-size-choice-${size}`" default-checked />
+                                    <ChoiceContent>
+                                        <ChoiceLabel>Choice</ChoiceLabel>
+                                        <ChoiceHelp>Help</ChoiceHelp>
+                                    </ChoiceContent>
+                                </ChoiceControl>
+                            </ChoiceItem>
+                        </Choice>
                     </div>
                 </div>
             </div>

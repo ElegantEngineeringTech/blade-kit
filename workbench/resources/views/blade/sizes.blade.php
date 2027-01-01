@@ -5,7 +5,7 @@
 
 <x-demo.page title="Sizes"
     description="Every component with a size, side by side. At the same size, they all have the same height."
-    :tags="['x-kit::button', 'x-kit::tag', 'x-kit::input.base', 'x-kit::input', 'x-kit::select', 'x-kit::textarea', 'x-kit::alert']">
+    :tags="['x-kit::button', 'x-kit::tag', 'x-kit::input.base', 'x-kit::input', 'x-kit::select', 'x-kit::textarea', 'x-kit::alert', 'x-kit::choice']">
 
     <x-demo.section title="Same height" description="The blue band is the expected height: a component that is too tall or too short doesn't line up with it.">
         <div class="flex w-full flex-col gap-6 overflow-x-auto">
@@ -55,6 +55,18 @@
                             </x-kit::alert.icon>
                             <x-kit::alert.content>Alert</x-kit::alert.content>
                         </x-kit::alert>
+
+                        <x-kit::choice :size="$size" class="shrink-0 bg-white">
+                            <x-kit::choice.item>
+                                <x-kit::choice.control>
+                                    <x-kit::radio :name="'size-choice-' . $size" checked />
+                                    <x-kit::choice.content>
+                                        <x-kit::choice.label>Choice</x-kit::choice.label>
+                                        <x-kit::choice.help>Help</x-kit::choice.help>
+                                    </x-kit::choice.content>
+                                </x-kit::choice.control>
+                            </x-kit::choice.item>
+                        </x-kit::choice>
                     </div>
                 </div>
             @endforeach

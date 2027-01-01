@@ -22,6 +22,12 @@ import Tooltip from "./components/Tooltip.vue";
 import Input from "./components/Input.vue";
 import InputGroup from "./components/InputGroup.vue";
 import InputCard from "./components/InputCard.vue";
+import Choice from "./components/Choice.vue";
+import ChoiceItem from "./components/ChoiceItem.vue";
+import ChoiceControl from "./components/ChoiceControl.vue";
+import ChoiceContent from "./components/ChoiceContent.vue";
+import ChoiceLabel from "./components/ChoiceLabel.vue";
+import ChoiceHelp from "./components/ChoiceHelp.vue";
 import InputIcon from "./components/InputIcon.vue";
 import TagContent from "./components/TagContent.vue";
 import TagIcon from "./components/TagIcon.vue";
@@ -66,6 +72,12 @@ export {
     Input,
     InputGroup,
     InputCard,
+    Choice,
+    ChoiceItem,
+    ChoiceControl,
+    ChoiceContent,
+    ChoiceLabel,
+    ChoiceHelp,
     InputIcon,
     TagContent,
     TagIcon,

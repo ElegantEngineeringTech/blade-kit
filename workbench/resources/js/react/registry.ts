@@ -23,6 +23,7 @@ export const components: DemoComponent[] = [
     { slug: "switch", name: "Switch", page: lazy(() => import("./pages/SwitchPage")) },
     { slug: "range", name: "Range", page: lazy(() => import("./pages/RangePage")) },
     { slug: "input-card", name: "Input card", page: lazy(() => import("./pages/InputCardPage")) },
+    { slug: "choice", name: "Choice", page: lazy(() => import("./pages/ChoicePage")) },
     { slug: "field", name: "Field", page: lazy(() => import("./pages/FieldPage")) },
     { slug: "alert", name: "Alert", page: lazy(() => import("./pages/AlertPage")) },
     { slug: "badge", name: "Badge", page: lazy(() => import("./pages/BadgePage")) },

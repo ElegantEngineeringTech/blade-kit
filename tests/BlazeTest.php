@@ -43,6 +43,7 @@ it('renders the same with and without Blaze', function (string $template) {
         <x-kit::button.icon :class="$value" :title="$text" /><x-kit::button.content id="a-{{ $value }}" :hidden="$on" />
         <x-kit::input.icon :class="$value" :title="$text" /><x-kit::field.label for="a-{{ $value }}" :hidden="$on" />
         <x-kit::alert.icon :$text /><x-kit::input.card @class(['a', 'b' => $on]) /><x-kit::input.base :value="$text" />
+        <x-kit::choice.control :class="$value"><x-kit::choice.content :class="$value"><x-kit::choice.label :for="$value">{{ $text }}</x-kit::choice.label><x-kit::choice.help :title="$text">{{ $text }}</x-kit::choice.help></x-kit::choice.content></x-kit::choice.control>
         <x-kit::field.error error="email" :class="$value" :title="$text" /><x-kit::field.error :error="$value" />
         BLADE,
     // Only one thing is dynamic in each, so the components are folded unless it makes it unsafe
@@ -51,6 +52,7 @@ it('renders the same with and without Blaze', function (string $template) {
         <x-kit::button :color="$value" /><x-kit::button :type="$value" /><x-kit::select :color="$value" /><x-kit::select :title="$text">{{ $text }}</x-kit::select>
         <x-kit::tag :color="$value">{{ $text }}</x-kit::tag><x-kit::tag :size="$value" /><x-kit::input.base :color="$value" /><x-kit::textarea :color="$value">{{ $text }}</x-kit::textarea>
         <x-kit::checkbox :value="$value" /><x-kit::radio :title="$text" /><x-kit::switch :role="$value" /><x-kit::range.input :title="$text" /><x-kit::popover.backdrop :title="$text" />
+        <x-kit::choice.label :for="$value">{{ $text }}</x-kit::choice.label><x-kit::choice.label :tag="$on ? 'p' : 'span'">{{ $text }}</x-kit::choice.label>
         BLADE,
     'enums' => '<x-kit::button :value="Monolog\Level::Info" /><x-kit::input.base :value="Monolog\Level::Info" /><x-kit::tag :data-level="Monolog\Level::Info" />',
     'dynamic slots' => <<<'BLADE'

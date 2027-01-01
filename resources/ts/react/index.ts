@@ -22,6 +22,12 @@ import Tooltip from "./components/Tooltip";
 import Input from "./components/Input";
 import InputGroup from "./components/InputGroup";
 import InputCard from "./components/InputCard";
+import Choice from "./components/Choice";
+import ChoiceItem from "./components/ChoiceItem";
+import ChoiceControl from "./components/ChoiceControl";
+import ChoiceContent from "./components/ChoiceContent";
+import ChoiceLabel from "./components/ChoiceLabel";
+import ChoiceHelp from "./components/ChoiceHelp";
 import InputIcon from "./components/InputIcon";
 import TagContent from "./components/TagContent";
 import TagIcon from "./components/TagIcon";
@@ -66,6 +72,12 @@ export {
     Input,
     InputGroup,
     InputCard,
+    Choice,
+    ChoiceItem,
+    ChoiceControl,
+    ChoiceContent,
+    ChoiceLabel,
+    ChoiceHelp,
     InputIcon,
     TagContent,
     TagIcon,

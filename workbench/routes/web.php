@@ -20,6 +20,7 @@ $components = [
     'switch' => 'Switch',
     'range' => 'Range',
     'input-card' => 'Input card',
+    'choice' => 'Choice',
     'field' => 'Field',
     'alert' => 'Alert',
     'badge' => 'Badge',

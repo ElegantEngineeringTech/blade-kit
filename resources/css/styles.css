@@ -33,6 +33,7 @@
 @import "./components/addon.css";
 @import "./components/input.css";
 @import "./components/input-card.css";
+@import "./components/choice.css";
 @import "./components/textarea.css";
 @import "./components/checkbox-radio.css";
 @import "./components/select.css";

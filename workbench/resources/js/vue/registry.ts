@@ -23,6 +23,7 @@ export const components: DemoComponent[] = [
     { slug: "switch", name: "Switch", page: () => import("./pages/SwitchPage.vue") },
     { slug: "range", name: "Range", page: () => import("./pages/RangePage.vue") },
     { slug: "input-card", name: "Input card", page: () => import("./pages/InputCardPage.vue") },
+    { slug: "choice", name: "Choice", page: () => import("./pages/ChoicePage.vue") },
     { slug: "field", name: "Field", page: () => import("./pages/FieldPage.vue") },
     { slug: "alert", name: "Alert", page: () => import("./pages/AlertPage.vue") },
     { slug: "badge", name: "Badge", page: () => import("./pages/BadgePage.vue") },
